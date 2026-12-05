@@ -32,5 +32,19 @@ store = json.loads((data / 'store.json').read_text())
 assert store['products'] == [] and store['generalKnowledgeEnabled'] is False
 assert store['provenance']['postsFullyReviewed'] is False
 assert store['provenance']['commentsReviewed'] is False
-assert len(json.loads((data / 'nomadic-faq.json').read_text())) == 5
+footwear = json.loads((data / 'felt-footwear-knowledge.json').read_text())['records']
+assert json.loads((data / 'nomadic-faq.json').read_text()) == footwear
+assert len(footwear) == manifest['feltFootwear']['records']
+sources = {s['id'] for s in json.loads((data / 'nomadic-sources.json').read_text())}
+assert len({r['id'] for r in footwear}) == len(footwear)
+assert all(set(r['sourceIds']) <= sources for r in footwear)
+assert all(not r['isActualCustomerComment'] for r in footwear)
+assert [json.loads(line) for line in (data / 'felt-footwear-knowledge.jsonl').read_text().splitlines()] == footwear
+with (data / 'felt-footwear-knowledge.csv').open(encoding='utf-8-sig', newline='') as f:
+    footwear_csv = list(csv.DictReader(f))
+assert [r['answer'] for r in footwear_csv] == [r['answer'] for r in footwear]
+products = json.loads((data / 'nomadic-products.json').read_text())
+assert all(p['price'] is None and p['stock'] is None and p['sizes'] is None for p in products)
+assert all(set(p['sourceIds']) <= sources for p in products)
+print(f'OK: {len(footwear)} footwear records and {len(products)} visual product groups; sources resolve.')
 print(f'OK: {len(records)} records, JSON/JSONL/CSV agree; previous business identity absent.')

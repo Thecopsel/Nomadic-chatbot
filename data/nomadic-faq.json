@@ -1,37 +1,1581 @@
 [
   {
-    "id": "nomadic-1",
-    "question": "Танай нэр юу вэ?",
-    "answer": "Nomadicstep Wool brand / эсгий урлал",
-    "source": "https://www.facebook.com/profile.php?id=100063886036432",
-    "status": "page_listing"
+    "id": "felt-001",
+    "category": "brand",
+    "question": "Nomadicstep юу хийдэг вэ?",
+    "aliases": [
+      "nomadicstep",
+      "номадикстеп",
+      "юу хийдэг",
+      "esgii gutal"
+    ],
+    "answer": "Nomadicstep нь эсгийгээр гутал хийдэг. Хэрэглэгчийн мэдээлснээр өөрсдөө 100% гараар оёж үйлдвэрлэдэг.",
+    "sourceIds": [
+      "user-manufacturing"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
   },
   {
-    "id": "nomadic-2",
-    "question": "Холбоо барих утас хэд вэ?",
-    "answer": "+976 9152 0402",
-    "source": "https://www.facebook.com/profile.php?id=100063886036432",
-    "status": "page_listing"
+    "id": "felt-002",
+    "category": "manufacturing",
+    "question": "Гараар хийдэг үү?",
+    "aliases": [
+      "гар хийц",
+      "100 хувь",
+      "garaar",
+      "handmade"
+    ],
+    "answer": "Тийм. Хэрэглэгчийн өгсөн мэдээллээр өөрсдөө 100% гараар оёж хийдэг.",
+    "sourceIds": [
+      "user-manufacturing"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
   },
   {
-    "id": "nomadic-3",
-    "question": "Хаана байрладаг вэ?",
-    "answer": "Баянзүрх дүүрэг, Улаанбаатар, Монгол гэж хуудаст бүртгэжээ. Яг хаяг, байршлыг утсаар лавлаарай.",
-    "source": "https://www.facebook.com/profile.php?id=100063886036432",
-    "status": "page_listing"
+    "id": "felt-003",
+    "category": "material",
+    "question": "Ямар материалаар хийдэг вэ?",
+    "aliases": [
+      "материал",
+      "эсгий",
+      "felt",
+      "material"
+    ],
+    "answer": "Үндсэн материал нь эсгий. Ул, утас, наалт, дотор хэсгийн тус бүрийн найрлагыг ажилтнаас лавлана.",
+    "sourceIds": [
+      "user-manufacturing"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
   },
   {
-    "id": "nomadic-4",
-    "question": "Ажиллах цаг хэд вэ?",
-    "answer": "Facebook хуудсанд Always open гэж бүртгэсэн. Очихын өмнө +976 9152 0402 дугаараар тухайн өдрийн цагийг лавлаарай.",
-    "source": "https://www.facebook.com/profile.php?id=100063886036432",
-    "status": "page_listing"
+    "id": "felt-004",
+    "category": "material",
+    "question": "100% ноосон уу?",
+    "aliases": [
+      "ноосны хувь",
+      "100% wool",
+      "найрлага"
+    ],
+    "answer": "100% гараар хийдэг гэдэг нь гар ажиллагааны тайлбар. Ноосны хувь болон ул, чимэглэл зэрэг бусад эд ангийн найрлага тусдаа баталгаажна. Гуравдагч нийтлэлд хонины байгалийн ноос ашигладаг гэж дурдсан.",
+    "sourceIds": [
+      "user-manufacturing",
+      "maker-profile"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
   },
   {
-    "id": "nomadic-5",
+    "id": "felt-005",
+    "category": "contact",
+    "question": "Утас хэд вэ?",
+    "aliases": [
+      "утас",
+      "utas",
+      "dugaar",
+      "phone"
+    ],
+    "answer": "+976 9152 0402.",
+    "sourceIds": [
+      "facebook-profile",
+      "image-3"
+    ],
+    "status": "page_listing",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-006",
+    "category": "contact",
+    "question": "Хаана байдаг вэ?",
+    "aliases": [
+      "хаяг",
+      "hayag",
+      "байршил"
+    ],
+    "answer": "Баянзүрх дүүрэг, Улаанбаатар гэж хуудаст бүртгэсэн. Очихын өмнө яг хаяг, байршлын холбоосыг +976 9152 0402 дугаараар лавлаарай.",
+    "sourceIds": [
+      "facebook-profile"
+    ],
+    "status": "page_listing",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-007",
+    "category": "contact",
+    "question": "Хэдээс хэд хүртэл ажилладаг вэ?",
+    "aliases": [
+      "цаг",
+      "ajillah tsag"
+    ],
+    "answer": "Facebook дээр Always open гэж бүртгэсэн ч бодит дэлгүүрийн цаг баталгаажаагүй. Очих өдрийн цагийг утсаар лавлана.",
+    "sourceIds": [
+      "facebook-profile"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-008",
+    "category": "delivery",
     "question": "Хүргэлттэй юу?",
-    "answer": "Facebook хуудсанд Contactless delivery гэж бүртгэсэн. Үнэ, хүргэх бүс, хугацааг +976 9152 0402 дугаараар баталгаажуулна.",
-    "source": "https://www.facebook.com/profile.php?id=100063886036432",
-    "status": "page_listing"
+    "aliases": [
+      "hurgelt",
+      "хүргэлт"
+    ],
+    "answer": "Хуудаст Contactless delivery гэж бүртгэсэн. Үнэ, бүс, хугацааг ажилтнаар баталгаажуулна.",
+    "sourceIds": [
+      "facebook-profile"
+    ],
+    "status": "page_listing",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-009",
+    "category": "design",
+    "question": "Балерина загвар бий юу?",
+    "aliases": [
+      "балерина",
+      "balerina"
+    ],
+    "answer": "Илгээсэн танилцуулгад балерина загвар гэж бичсэн. Одоогийн өнгө, размер, бэлэн байдлыг ажилтнаас шалгуулна.",
+    "sourceIds": [
+      "image-3"
+    ],
+    "status": "advertisement_claim",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-010",
+    "category": "design",
+    "question": "Зуузайтай юу?",
+    "aliases": [
+      "зуузай",
+      "зузаатай",
+      "zuuzai"
+    ],
+    "answer": "Зурагт давхар зуузайтай болон зуузайгүй гэсэн сонголт дурдсан. Таны сонгосон загварт аль нь боломжтойг лавлана.",
+    "sourceIds": [
+      "image-3"
+    ],
+    "status": "advertisement_claim",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-011",
+    "category": "design",
+    "question": "Хэдэн өнгө загвар байдаг вэ?",
+    "aliases": [
+      "өнгө",
+      "загвар",
+      "20+",
+      "ungu"
+    ],
+    "answer": "Танилцуулгын зурагт 20+ өнгө загварын сонголт гэж бичсэн. Энэ нь 20 өнгө тус бүр өнөөдөр бэлэн гэсэн баталгаа биш.",
+    "sourceIds": [
+      "image-3"
+    ],
+    "status": "advertisement_claim",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-012",
+    "category": "design",
+    "question": "Уяатай загвар байна уу?",
+    "aliases": [
+      "уяатай",
+      "үдээс",
+      "uyatai"
+    ],
+    "answer": "Тавиурын зурагт уяатай загварууд харагдана. Тэдгээрийн үнэ, улны материал, размер, бэлэн байдлыг лавлана.",
+    "sourceIds": [
+      "image-4"
+    ],
+    "status": "visual_observation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-013",
+    "category": "design",
+    "question": "Ямар чимэглэл харагдаж байна вэ?",
+    "aliases": [
+      "наалт",
+      "чимэглэл",
+      "эрвээхэй"
+    ],
+    "answer": "Зургууд дээр сансрын нисэгч, эрвээхэй, зөгий, соно болон бичигтэй наалт чимэглэлүүд харагдана. Захиалгаар сонгох боломжийг ажилтан батална.",
+    "sourceIds": [
+      "image-1",
+      "image-2",
+      "image-4"
+    ],
+    "status": "visual_observation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-014",
+    "category": "care",
+    "question": "Хэрхэн хатаах вэ?",
+    "aliases": [
+      "хатаах",
+      "паар",
+      "радиатор"
+    ],
+    "answer": "Ноосон эдлэлийн ерөнхий зөвлөгөөгөөр шууд нар, радиатор, хүчтэй халаалтаас хол байлгана. Энэ гутлын ул, наалттай хийцэд тохирох аргыг үйлдвэрлэгчээс баталгаажуулна.",
+    "sourceIds": [
+      "wool-care"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-015",
+    "category": "care",
+    "question": "Угаалгын машинд хийж болох уу?",
+    "aliases": [
+      "угаах",
+      "машин",
+      "угаалга",
+      "ugaah"
+    ],
+    "answer": "Үйлдвэрлэгчийн зааваргүйгээр машинд угааж болно гэж амлахгүй. Арчилгааны шошго болон гутлын ул, наалт, өнгөнд тохирсон зааврыг эхэлж асуугаарай.",
+    "sourceIds": [
+      "care-label"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-016",
+    "category": "care",
+    "question": "Хатаагчид хийж болох уу?",
+    "aliases": [
+      "хатаагч",
+      "dryer"
+    ],
+    "answer": "Хатаагч зөвшөөрсөн үйлдвэрлэгчийн заавар байхгүй бол бүү хэрэглээрэй. Ноос, ул, наалттай гутлын арчилгаа тусдаа баталгаажна.",
+    "sourceIds": [
+      "wool-care",
+      "care-label"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-017",
+    "category": "pricing",
+    "question": "Үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загварын зураг, размер, тоо ширхгээ хэлж үнийн саналыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-018",
+    "category": "pricing",
+    "question": "Хямдралтай юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Одоогийн хямдралын хугацаа, хамрах загвар, үлдэгдлийг шалгуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-019",
+    "category": "pricing",
+    "question": "Бөөний үнэ байдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тоо ширхэг, размерын задаргаа, хэрэгтэй хугацаагаа өгч бөөний нөхцөлийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-020",
+    "category": "pricing",
+    "question": "НӨАТ-ын баримт өгдөг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Баримтын төрөл болон байгууллагын худалдан авалтын нөхцөлийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-021",
+    "category": "sizing",
+    "question": "Ямар размертай вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн загварын размерын хүрээ, см-ээр хэмжсэн дотор уртыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-022",
+    "category": "sizing",
+    "question": "Хүүхдийн размер хийдэг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хүүхдийн хөлийн урт, өргөн, насыг хэлж хийх боломжийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-023",
+    "category": "sizing",
+    "question": "Том размер хийдэг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хөлийн бодит хэмжээс, загварын зургаа өгч боломжийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-024",
+    "category": "sizing",
+    "question": "Өргөн хөлд таарах уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хөлийн урт, өргөн, өлмийн тойрог болон өмсөх оймсоо харгалзаж ажилтантай тулгана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-025",
+    "category": "sizing",
+    "question": "Өндөр өлмийд таарах уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Өлмийн тойрог, өмсөж үзэх боломжийг ажилтнаас асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-026",
+    "category": "sizing",
+    "question": "Хоёр размерын дунд байвал яах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн загварын дотор урт, сул зай, оймс, өмсөж үзэх боломжийг лавлана; зөвхөн ердийн размерт тулгуурлахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-027",
+    "category": "construction",
+    "question": "Ул нь ямар материалтай вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Сонгосон загварын улны найрлага, зузаан, бэхэлгээг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-028",
+    "category": "construction",
+    "question": "Халтирдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн улны туршилт, ашиглах гадаргуу, нойтон болон мөстэй нөхцөлийн зааврыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-029",
+    "category": "construction",
+    "question": "Ус нэвтэрдэг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Усны хамгаалалтын туршилт эсвэл үйлдвэрлэгчийн зааврыг асууна; эсгий гэдгээр ус нэвтрэхгүй гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-030",
+    "category": "construction",
+    "question": "Гадаа өмсөж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Яг загварын зориулалт, ул, цаг агаарын зааврыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-031",
+    "category": "construction",
+    "question": "Гэрт өмсөх зориулалттай юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн загварын зориулалтыг ажилтнаар баталгаажуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-032",
+    "category": "construction",
+    "question": "Өвөл гадаа өмсөж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Температурын хязгаар, мөс цас, чийг болон улны зориулалтыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-033",
+    "category": "construction",
+    "question": "Хэдэн градуст өмсөх вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Температурын баталгаажсан үзүүлэлт болон өмсөх нөхцөлийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-034",
+    "category": "construction",
+    "question": "Хэдэн мм зузаантай вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Эсгий, доторлогоо, улны зузааныг тус бүр асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-035",
+    "category": "construction",
+    "question": "Доторлогоотой юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Яг загварын дотор хэсгийн материал, давхаргыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-036",
+    "category": "construction",
+    "question": "Улавч нь салдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн загварын улавч салдаг эсэх, солих нөхцөлийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-037",
+    "category": "construction",
+    "question": "Жин хэд вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Өөрийн размерын нэг хосын жинг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-038",
+    "category": "construction",
+    "question": "Меринос ноос уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Ноосны төрөл болон найрлагын баримтыг үйлдвэрлэгчээс лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-039",
+    "category": "construction",
+    "question": "Цавуу хэрэглэдэг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Ул, чимэглэлийн бэхэлгээ бүрд цавуу ашигласан эсэхийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-040",
+    "category": "custom_order",
+    "question": "Өөрийн өнгөөр захиалж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хүссэн өнгө, размер, загварын зурагтайгаар боломжийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-041",
+    "category": "custom_order",
+    "question": "Нэр бичүүлж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Үсгийн бичвэр, байрлал, хэмжээг өгч хийх боломж, нэмэлт төлбөрийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-042",
+    "category": "custom_order",
+    "question": "Лого тавиулж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Лого ашиглах эрхтэй зураг, хэмжээ, тоо ширхэг, хугацааг өгч боломжийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-043",
+    "category": "custom_order",
+    "question": "Өөрийн зургаар чимэглүүлж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Зургийн эрх, хийц, байрлал, үнийг урьдчилан тохирно.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-044",
+    "category": "custom_order",
+    "question": "Хосоор ижил загвар хийлгэж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хүн тус бүрийн размер, өнгө, тоо, хугацааг хэлж боломжийг шалгуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-045",
+    "category": "custom_order",
+    "question": "Байгууллагын захиалга авдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тоо, размерын задаргаа, лого, хүргэх хугацаа, баримтын шаардлагаа өгнө.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-046",
+    "category": "custom_order",
+    "question": "Хэд хоногт хийх вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загвар, хэмжээ, материалын бэлэн байдал, ачааллаас хамаарах бодит хугацааг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-047",
+    "category": "custom_order",
+    "question": "Яаралтай хийлгэж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хэрэгтэй огноо, цаг, загвараа өгч амжих эсэхийг баталгаажуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-048",
+    "category": "ordering",
+    "question": "Яаж захиалах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. +976 9152 0402 дугаарт загварын зураг, өнгө, размер, тоо ширхэгээ хэлж захиалах аргыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-049",
+    "category": "ordering",
+    "question": "Төлбөрийн данс хэд вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Данс, эзэмшигчийн нэр, дүнг албан сувгаар ажилтнаас баталгаажуулж авна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-050",
+    "category": "ordering",
+    "question": "Урьдчилгаа хэд вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Урьдчилгаа, үлдэгдэл, цуцлалтын нөхцөлийг захиалга батлахаас өмнө асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-051",
+    "category": "ordering",
+    "question": "Картаар төлж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Зөвшөөрөх төлбөрийн аргуудыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-052",
+    "category": "ordering",
+    "question": "Хувааж төлөх боломжтой юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Үйлчилгээ, шимтгэл, нөхцөл байгаа эсэхийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-053",
+    "category": "ordering",
+    "question": "Бэлэн бараа байна уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загвар, размер, өнгө бүрийн үлдэгдлийг ажилтнаар шалгуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-054",
+    "category": "ordering",
+    "question": "Захиалгын явцаа яаж мэдэх вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Захиалгын дугаар, баталгаажуулсан сувгаар ажилтнаас явцыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-055",
+    "category": "ordering",
+    "question": "Захиалгаа өөрчилж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Захиалгын дугаар, өөрчлөх зүйлээ хэлж үйлдвэрлэл эхэлсэн эсэх болон нөхцөлийг шалгуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-056",
+    "category": "ordering",
+    "question": "Цуцалж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Үйлдвэрлэлийн үе шат, урьдчилгаа буцаах нөхцөлийг ажилтнаас асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-057",
+    "category": "delivery",
+    "question": "Хүргэлтийн үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Дүүрэг, хороо эсвэл аймаг, сумыг хэлж хүргэлтийн үнийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-058",
+    "category": "delivery",
+    "question": "Орон нутагт явуулдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Аймаг, сум, авах цэг, тээвэр, төлбөр, эрсдэлийн нөхцөлийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-059",
+    "category": "delivery",
+    "question": "Гадаад руу илгээдэг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Улс, хот, тээвэр, гааль, буцаалтын нөхцөлийг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-060",
+    "category": "delivery",
+    "question": "Өнөөдөр хүргэх үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Яг загварын бэлэн байдал, хүргэх газар, цагийг ажилтнаар баталгаажуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-061",
+    "category": "delivery",
+    "question": "Өөрөө очиж авч болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Авах цэг, ажлын цаг, бэлэн болсон эсэхийг баталгаажуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-062",
+    "category": "after_sales",
+    "question": "Размер таарахгүй бол сольж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Худалдан авахаас өмнө солих хугацаа, өмссөн эсэх, хүргэлтийн зардлыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-063",
+    "category": "after_sales",
+    "question": "Буцаалт авдаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Бэлэн болон тусгай захиалгын буцаалтын нөхцөл, хугацаа, төлбөрийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-064",
+    "category": "after_sales",
+    "question": "Баталгаа хэдэн сар вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Баталгааны хугацаа, хамрах гэмтэл, ашиглалтын нөхцөлийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-065",
+    "category": "after_sales",
+    "question": "Оёдол задарвал засах уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Гэмтлийн зураг, худалдан авалтын мэдээллийг ажилтанд өгч засварын боломж, зардлыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-066",
+    "category": "after_sales",
+    "question": "Ул сольдог уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загвар, элэгдлийн зурагтайгаар ул солих үйлчилгээний боломжийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-067",
+    "category": "after_sales",
+    "question": "Наалт унавал яах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Өөрөө халуун индүү, цавуу хэрэглэхээс өмнө үйлдвэрлэгчээс засах аргыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-068",
+    "category": "care",
+    "question": "Норгосон бол яах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загварын арчилгааны зааврыг ажилтнаас асууна; машин, халаагч хэрэглэх зөвшөөрөл гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-069",
+    "category": "care",
+    "question": "Толбыг яаж арилгах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Толбоны төрөл, ул, чимэглэлийг хэлж үйлдвэрлэгчийн тохирох зааврыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-070",
+    "category": "care",
+    "question": "Хэрхэн хадгалах вэ?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн хийцийн хадгалах зааврыг асууна; чийгтэй чигээр савлахгүй байх ерөнхий зарчмыг баримтална.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-071",
+    "category": "care",
+    "question": "Агшсан гутлыг сунгаж болох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хүчээр сунгах, дахин норгохоос өмнө үйлдвэрлэгчээс боломжийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-072",
+    "category": "care",
+    "question": "Өнгө гардаг уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Будгийн тогтвор, цэвэрлэгээний зөвшөөрсөн аргыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-073",
+    "category": "suitability",
+    "question": "Харшилтай хүнд тохирох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Ноос, будаг, цавуу, чимэглэлийн найрлагыг лавлана. Харшил өгөхгүй гэсэн амлалт байхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-074",
+    "category": "suitability",
+    "question": "Ортопед гутал уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Ортопед баталгаажуулалт, тусгай дэмжлэгийн үзүүлэлтийг асууна; эмчилгээний гутал гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-075",
+    "category": "suitability",
+    "question": "Хөл хөлөрдөг хүнд тохирох уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Гутлын бүтэн хийц, оймс, ашиглах нөхцөлийг харгалзана; хөл огт хөлрөхгүй гэж амлахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-076",
+    "category": "suitability",
+    "question": "Хүүхдэд аюулгүй юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хэмжээ, ул, жижиг чимэглэлийн бэхэлгээ болон хүүхдийн хэрэглээнд зориулсан эсэхийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-077",
+    "category": "suitability",
+    "question": "Веган уу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Ноос нь амьтны гаралтай. Ул, цавуу болон бусад хэсгийн найрлагыг тусад нь шалгана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-078",
+    "category": "suitability",
+    "question": "Экологийн сертификаттай юу?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Сертификат, стандартын нэр, хүчинтэй баримтыг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-079",
+    "category": "suitability",
+    "question": "Бэлгэнд савлаж өгдөг үү?",
+    "aliases": [],
+    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Савлагаа, хайрцаг, мэндчилгээ, нэмэлт төлбөрийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "needs_confirmation",
+    "requiresStaffConfirmation": true,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-080",
+    "category": "sizing",
+    "question": "Хөлийн хэмжээгээ яаж бэлдэх вэ?",
+    "aliases": [],
+    "answer": "Хоёр хөлийн өсгийгөөс хамгийн урт хуруу хүртэлх урт, хамгийн өргөн хэсгийн хэмжээг см-ээр бэлдэж, ямар оймстой өмсөхөө хэлээрэй. Яг нэмэх сул зайг үйлдвэрлэгчийн размерын хүснэгтээр тогтооно.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-081",
+    "category": "ordering",
+    "question": "Захиалга лавлахдаа юу бичих вэ?",
+    "aliases": [],
+    "answer": "Загварын зураг эсвэл холбоос, өнгө, хөлийн урт/өргөн, ердийн размер, тоо ширхэг, хэрэгтэй өдөр, авах эсвэл хүргүүлэх бүсээ бэлдэнэ. Үнэ, бэлэн байдал, хугацааг ажилтан батална.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-082",
+    "category": "design",
+    "question": "Зурган дээрх загварыг яаж асуух вэ?",
+    "aliases": [],
+    "answer": "Таалагдсан гутлаа зураг дээр тэмдэглэж илгээгээрэй. visual-group гэсэн дугаарууд нь энэ сангийн ажиглалтын дугаар болохоос үйлдвэрийн барааны код биш.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-083",
+    "category": "brand",
+    "question": "Мэдээллийг ямар эх сурвалжаас авсан бэ?",
+    "aliases": [],
+    "answer": "Хэрэглэгчийн үйлдвэрлэлийн тайлбар, 4 зураг, өмнө уншсан Facebook танилцуулга, гуравдагч нийтлэл, ноосон эдлэлийн ерөнхий арчилгааны эх сурвалжийг тусад нь бүртгэсэн.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-084",
+    "category": "brand",
+    "question": "Бүх пост сэтгэгдлийг шалгасан уу?",
+    "aliases": [],
+    "answer": "Үгүй. Facebook-ийн бүх пост, сэтгэгдэл, хариултыг бүрэн шалгаагүй. Энэ сангийн асуултууд нь бодит сэтгэгдлийн хуулбар биш, чатботын бэлтгэсэн асуулт-хариулт юм.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-085",
+    "category": "sizing",
+    "question": "Яагаад хоёр хөлөө хэмжих хэрэгтэй вэ?",
+    "aliases": [],
+    "answer": "Хоёр хөлний хэмжээ ялгаатай байж болно. Хоёр талын урт, өргөнийг тусад нь тэмдэглэж үйлдвэрлэгчийн хүснэгттэй тулгана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-086",
+    "category": "sizing",
+    "question": "Сантиметрээр хэмжих нь размертай адил уу?",
+    "aliases": [],
+    "answer": "Үгүй. Размерын дугаар, хөлийн урт, гутлын дотор урт нь өөр ойлголт. Нэг брэндийн дугаарыг шууд нөгөө загварт шилжүүлэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-087",
+    "category": "sizing",
+    "question": "Хөлийн урт ба гутлын дотор урт юугаараа ялгаатай вэ?",
+    "aliases": [],
+    "answer": "Хөлийн урт нь өсгийгөөс урт хуруу хүртэлх хэмжээ; дотор урт нь гутлын ашиглах дотоод зай. Тохирох сул зайг загварын заавраар тогтооно.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-088",
+    "category": "sizing",
+    "question": "Өргөнийг яаж тэмдэглэх вэ?",
+    "aliases": [],
+    "answer": "Зогссон үеийн хөлийн хамгийн өргөн хэсгийг хэмжиж хоёр талын хэмжээг см-ээр тэмдэглэнэ. Яг хэмжих аргыг үйлдвэрлэгчээс тулгана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-089",
+    "category": "sizing",
+    "question": "Оймсны зузаан нөлөөлөх үү?",
+    "aliases": [],
+    "answer": "Өмсөх оймсны зузаан дотоод зайд нөлөөлнө. Хэмжээ лавлахдаа ямар оймстой өмсөхөө хэлж, өмсөж үзэхдээ тэр оймсоо ашиглаарай.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-090",
+    "category": "sizing",
+    "question": "Зөвхөн өндөр жингээр размер сонгож болох уу?",
+    "aliases": [],
+    "answer": "Хөлийн хэмжээ нь өндөр, жинтэй нэг утгаар таардаггүй. Бодит урт, өргөн болон тухайн загварын хүснэгт хэрэгтэй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-091",
+    "category": "fitting",
+    "question": "Өмсөж үзэхдээ юуг шалгах вэ?",
+    "aliases": [],
+    "answer": "Хуруу хавчигдахгүй, өсгий хэт сугарахгүй, өлмий дарагдахгүй эсэхийг шалгана. Өвдөж байгаа гутлыг заавал таарна гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-092",
+    "category": "fitting",
+    "question": "Алхаж үзэхэд юуг анзаарах вэ?",
+    "aliases": [],
+    "answer": "Тэгш аюулгүй гадаргууд алхаж өсгий сугарах, хажуу тийш гулгах, оёдол үрэх, хуруу тулж байгаа эсэхийг анзаараарай.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-093",
+    "category": "fitting",
+    "question": "Эсгий сунаад таарна гэж үзэж болох уу?",
+    "aliases": [],
+    "answer": "Суналтын хэмжээ нь хийц, материал, давхаргаас хамаарна. Бариу гутал заавал сунаж таарна гэж амлахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-094",
+    "category": "fitting",
+    "question": "Зуузай гэж юу вэ?",
+    "aliases": [],
+    "answer": "Гутлын өсгий, ар хэсгийн хийцийг хэлэхэд хэрэглэгддэг нэр. Энэ брэндийн давхар зуузайн яг бүтэц, материалыг зургаар тайлбарлуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-095",
+    "category": "construction",
+    "question": "Үдээс ямар үүрэгтэй вэ?",
+    "aliases": [],
+    "answer": "Үдээс нь үдээстэй загварын амсар, өлмийн орчмын барилтыг тохируулахад хэрэглэгдэнэ. Энэ нь буруу урттай размерыг засахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-096",
+    "category": "construction",
+    "question": "Гадна оёдол харагдах нь юу хэлэх вэ?",
+    "aliases": [],
+    "answer": "Зураг дээр эд ангийн зааг, гадна талын оёдол харагдаж болно. Зөвхөн зурагт тулгуурлан утасны найрлага, бэхэлгээний бат бөхийг тогтоохгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-097",
+    "category": "construction",
+    "question": "Улны хээ харагдвал халтирдаггүй гэсэн үг үү?",
+    "aliases": [],
+    "answer": "Үгүй. Хээний харагдах байдал нь материал, гадаргуу, чийг ба мөсний нөхцөл дэх гулсалтын туршилтыг орлохгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-098",
+    "category": "material",
+    "question": "Эсгий ба сүлжмэл ноос адил уу?",
+    "aliases": [],
+    "answer": "Эсгий нь ширхэгийг нягтруулсан бүтэцтэй; сүлжмэл нь утсан гогцоогоор бүтдэг. Гутлын яг материал, хийцийг үйлдвэрлэгчээс тодруулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-099",
+    "category": "material",
+    "question": "Бүх бор өнгө будаагүй ноос гэсэн үг үү?",
+    "aliases": [],
+    "answer": "Өнгийг хараад байгалийн өнгө эсвэл будсан эсэхийг тогтоохгүй. Будгийн болон ноосны мэдээллийг тусад нь асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-100",
+    "category": "material",
+    "question": "Гар хийцтэй бол хос бүр яг ижил үү?",
+    "aliases": [],
+    "answer": "Хосын хэмжээ, өнгө, оёдол, чимэглэлийн зөвшөөрөх ялгааг үйлдвэрлэгчтэй тохирно. Гар хийц гэдэг нь дурын зөрүүг зөвшөөрөх нөхцөл биш.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-101",
+    "category": "design",
+    "question": "Зураг дахь өнгө бодитой яг адил уу?",
+    "aliases": [],
+    "answer": "Гэрэлтүүлэг, камер, дэлгэц өнгийг өөр харагдуулж болно. Өнгө чухал бол тухайн барааны шинэ зураг эсвэл бодит дээж хүсээрэй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-102",
+    "category": "design",
+    "question": "20+ сонголт гэдгийг яаж ойлгох вэ?",
+    "aliases": [],
+    "answer": "Танилцуулга дахь өнгө, загварын нийлмэл сонголтын тайлбар. Нэг загварт 20 өнгө, бүх размерын үлдэгдэл байна гэж тайлбарлахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-103",
+    "category": "ordering",
+    "question": "Үнэ тохирохдоо юу багтсаныг асуух вэ?",
+    "aliases": [],
+    "answer": "Хосын үндсэн үнэ, чимэглэл, тусгай хэмжээ, савлагаа, хүргэлт, татвар ба нэмэлт ажлыг тусад нь тодруулж нийт дүнг баталгаажуулна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-104",
+    "category": "ordering",
+    "question": "Захиалга хэзээ баталгаажсанд тооцох вэ?",
+    "aliases": [],
+    "answer": "Үйлдвэрлэгч загвар, хэмжээ, үнэ, хугацаа, төлбөрийн нөхцөлийг хүлээн зөвшөөрсөн эсэхийг албан сувгаар шалгана. Чатботод бичсэнээр баталгаажсан гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-105",
+    "category": "ordering",
+    "question": "Захиалгын тэмдэглэлд юу хадгалах вэ?",
+    "aliases": [],
+    "answer": "Баталсан загварын зураг, өнгө, размер ба хэмжээс, тоо, нийт үнэ, төлсөн дүн, авах өдөр, хүргэлт, солих нөхцөлийг хувийн байдлаар хадгална.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-106",
+    "category": "ordering",
+    "question": "Хувийн мэдээллээ хаана өгөх вэ?",
+    "aliases": [],
+    "answer": "Захиалгад шаардлагатай утас, хүргэлтийн хаягийг дэлгүүрийн баталгаажсан хувийн сувгаар өгнө. Нийтийн сэтгэгдэлд картын мэдээлэл, нууц үг оруулахгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-107",
+    "category": "delivery",
+    "question": "Хүргүүлэн авахдаа юу шалгах вэ?",
+    "aliases": [],
+    "answer": "Хосын тоо, размер, өнгө, сонгосон чимэглэл, ил харагдах гэмтэл, савлагааг захиалгатай тулгана. Зөрүү байвал зурагтайгаар ажилтанд мэдэгдэнэ.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-108",
+    "category": "after_sales",
+    "question": "Гэмтэл мэдэгдэхдээ юу бэлдэх вэ?",
+    "aliases": [],
+    "answer": "Захиалгын дугаар, авсан өдөр, хэрэглэсэн нөхцөл, гэмтлийн ойр болон бүтэн зураг бэлдэнэ. Баримтгүйгээр үйлдвэрлэлийн гэмтэл эсвэл хэрэглээний элэгдэл гэж дүгнэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-109",
+    "category": "after_sales",
+    "question": "Засвар хийхээс өмнө яах вэ?",
+    "aliases": [],
+    "answer": "Өөрөө огтлох, цавуудах, халуун индүү хэрэглэхээс өмнө үйлдвэрлэгчтэй холбогдож зөвшөөрөх арга, баталгаанд нөлөөлөх эсэхийг асууна.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-110",
+    "category": "care",
+    "question": "Арчилгааны зааврыг яагаад эхэлж асуух вэ?",
+    "aliases": [],
+    "answer": "Гутал нь эсгий төдийгүй ул, оёдол, наалт, чимэглэлтэй. Ноосон хувцасны нэг заавар бүх хэсэгт тохирох албагүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-111",
+    "category": "care",
+    "question": "Гутлын үнэр эмчилгээ шаарддаг өвчин гэсэн үг үү?",
+    "aliases": [],
+    "answer": "Чатбот үнэрээр өвчин оношлохгүй. Арчилгаа, бүрэн хатаах зааврыг үйлдвэрлэгчээс авч, өвдөлт эсвэл арьсны зовиур байвал мэргэжлийн хүнтэй ярилцана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-112",
+    "category": "care",
+    "question": "Хуурай гутлыг хадгалахад юуг анхаарах вэ?",
+    "aliases": [],
+    "answer": "Хадгалах орчны чийг, шууд халаалт, дарагдаж хэлбэр алдах эрсдэлийг анхаарч үйлдвэрлэгчийн савлах, хэлбэр хадгалах зааврыг лавлана.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-113",
+    "category": "suitability",
+    "question": "Ноос байгальд задардаг гэдгээр бүх гутал задардаг уу?",
+    "aliases": [],
+    "answer": "Материалын шинжийг ул, цавуу, синтетик утас, наалттай бүтэн гуталд шууд шилжүүлэхгүй. Эд анги бүрийн найрлага, боловсруулах нөхцөл хэрэгтэй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-114",
+    "category": "suitability",
+    "question": "Ноосон гутал усны гутлыг орлох уу?",
+    "aliases": [],
+    "answer": "Усны хамгаалалт, улны зориулалт баталгаажаагүй бол бороо, шалбааг, нойтон цасанд зориулсан гутал гэж үзэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-115",
+    "category": "suitability",
+    "question": "Дулаахан гэдэг нь эмчилгээний нөлөөтэй гэсэн үг үү?",
+    "aliases": [],
+    "answer": "Дулаан мэдрэмж, ая тух нь эмчилгээний баталгаа биш. Өвчин эмчилнэ, цусны эргэлт засна гэх батлагдаагүй амлалт хэлэхгүй.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-116",
+    "category": "custom_order",
+    "question": "Их тооны захиалгын загвар дээж хэрэгтэй юу?",
+    "aliases": [],
+    "answer": "Боломжтой бол хэмжээ, өнгө, лого, ул, хосын тэмдэглэгээг дээжээр тохирч, дараах үйлдвэрлэлийн ижилсэл, хугацаа, хүлээлцэх аргыг бичгээр батална.",
+    "sourceIds": [
+      "advisory"
+    ],
+    "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
   }
 ]

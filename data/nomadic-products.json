@@ -1,0 +1,89 @@
+[
+  {
+    "id": "visual-group-1",
+    "idType": "internal_observation_id_not_manufacturer_sku",
+    "name": "Балерина загвар",
+    "description": "Танилцуулгад балерина, давхар зуузайтай болон зуузайгүй гэж бичсэн.",
+    "sourceIds": [
+      "image-3"
+    ],
+    "status": "visual_observation_not_live_catalog",
+    "observedColors": [
+      "бор"
+    ],
+    "price": null,
+    "sizes": null,
+    "stock": null,
+    "soleMaterial": null,
+    "outdoorSuitability": null,
+    "note": "Зурагт харагдсан өнгө, хэлбэр. Бэлэн байгаа эсэх болон яг үзүүлэлтийг ажилтнаар баталгаажуулна."
+  },
+  {
+    "id": "visual-group-2",
+    "idType": "internal_observation_id_not_manufacturer_sku",
+    "name": "Чимэглэлтэй угладаг хэлбэр",
+    "description": "Битүү хоншоор, харагдах гадна оёдол, өнгө хослуулсан гадаргуутай.",
+    "sourceIds": [
+      "image-1",
+      "image-4"
+    ],
+    "status": "visual_observation_not_live_catalog",
+    "observedColors": [
+      "ногоон",
+      "хөх",
+      "улбар шар",
+      "цэнхэр",
+      "бор",
+      "ягаан",
+      "улаан"
+    ],
+    "price": null,
+    "sizes": null,
+    "stock": null,
+    "soleMaterial": null,
+    "outdoorSuitability": null,
+    "note": "Зурагт харагдсан өнгө, хэлбэр. Бэлэн байгаа эсэх болон яг үзүүлэлтийг ажилтнаар баталгаажуулна."
+  },
+  {
+    "id": "visual-group-3",
+    "idType": "internal_observation_id_not_manufacturer_sku",
+    "name": "Бор, сансрын чимэглэлтэй хос",
+    "description": "OUTER SPACE гэсэн сансрын нисэгчийн дүрстэй наалт, хар ар хэсэгтэй.",
+    "sourceIds": [
+      "image-2"
+    ],
+    "status": "visual_observation_not_live_catalog",
+    "observedColors": [
+      "бор",
+      "хар"
+    ],
+    "price": null,
+    "sizes": null,
+    "stock": null,
+    "soleMaterial": null,
+    "outdoorSuitability": null,
+    "note": "Зурагт харагдсан өнгө, хэлбэр. Бэлэн байгаа эсэх болон яг үзүүлэлтийг ажилтнаар баталгаажуулна."
+  },
+  {
+    "id": "visual-group-4",
+    "idType": "internal_observation_id_not_manufacturer_sku",
+    "name": "Уяатай хэлбэр",
+    "description": "Тавиурын зурагт үдээстэй, хоншоор ба ар хэсэг өнгө хосолсон загварууд харагдана.",
+    "sourceIds": [
+      "image-4"
+    ],
+    "status": "visual_observation_not_live_catalog",
+    "observedColors": [
+      "хар",
+      "саарал",
+      "шар",
+      "ногоон"
+    ],
+    "price": null,
+    "sizes": null,
+    "stock": null,
+    "soleMaterial": null,
+    "outdoorSuitability": null,
+    "note": "Зурагт харагдсан өнгө, хэлбэр. Бэлэн байгаа эсэх болон яг үзүүлэлтийг ажилтнаар баталгаажуулна."
+  }
+]

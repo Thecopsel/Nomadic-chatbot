@@ -23,5 +23,36 @@
     "postsFullyReviewed": false,
     "commentsReviewed": false,
     "note": "Always open нь хуудасны бүртгэл; дэлгүүр 24 цаг ажиллах эсэх баталгаажаагүй. Хүргэлтийн үнэ, бүс, хугацаа тодорхойгүй."
+  },
+  "description": "Nomadicstep нь эсгийгээр гутал хийдэг. Хэрэглэгчийн мэдээлснээр өөрсдөө 100% гараар оёж үйлдвэрлэдэг.",
+  "manufacturing": {
+    "method": "100% гараар оёж хийдэг",
+    "sourceIds": [
+      "user-manufacturing"
+    ],
+    "status": "user_provided"
+  },
+  "material": {
+    "main": "эсгий",
+    "sourceIds": [
+      "user-manufacturing"
+    ],
+    "woolCompositionPercent": null,
+    "note": "100% гар ажиллагаа нь бүх эд ангийн найрлагыг тодорхойлохгүй."
+  },
+  "productGroups": [
+    "visual-group-1",
+    "visual-group-2",
+    "visual-group-3",
+    "visual-group-4"
+  ],
+  "catalogFile": "nomadic-products.json",
+  "activeKnowledgeFile": "felt-footwear-knowledge.json",
+  "assortmentClaim": {
+    "text": "20+ өнгө загварын сонголт",
+    "sourceIds": [
+      "image-3"
+    ],
+    "status": "undated_advertisement_not_live_stock"
   }
 }

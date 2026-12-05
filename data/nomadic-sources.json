@@ -1,0 +1,70 @@
+[
+  {
+    "id": "user-manufacturing",
+    "type": "user_statement",
+    "title": "Хэрэглэгчийн үйлдвэрлэлийн тайлбар",
+    "summary": "Эсгийгээр өөрсдөө 100% гараар оёж хийдэг.",
+    "scope": "Үйлдвэрлэх арга; бүх эд ангийн 100% ноосон найрлага гэсэн үг биш."
+  },
+  {
+    "id": "image-1",
+    "type": "user_image",
+    "title": "Олон өнгийн гутлын зураг",
+    "summary": "Ногоон, хөх, улбар шар/цэнхэр, бор, ногоон хослол; гадна оёдол, наалт чимэглэл харагдана."
+  },
+  {
+    "id": "image-2",
+    "type": "user_image",
+    "title": "OUTER SPACE чимэглэлтэй бор хос",
+    "summary": "Бор гадаргуу, хар ар хэсэг, гадна оёдол, арын татлагатай."
+  },
+  {
+    "id": "image-3",
+    "type": "user_image_advertisement",
+    "title": "Балерина загварын танилцуулга",
+    "summary": "Балерина загвар; давхар зуузайтай болон зуузайгүй; 20+ өнгө загварын сонголт; утас 9152 0402.",
+    "publishedAt": null,
+    "currentAvailabilityVerified": false
+  },
+  {
+    "id": "image-4",
+    "type": "user_image",
+    "title": "Тавиур дээрх загварууд",
+    "summary": "Уяатай ба угладаг хэлбэр; олон өнгө, эрвээхэй, зөгий, бичигтэй чимэглэл харагдана. Бодит үлдэгдэл биш."
+  },
+  {
+    "id": "facebook-profile",
+    "type": "previous_page_observation",
+    "url": "https://www.facebook.com/profile.php?id=100063886036432",
+    "title": "Nomadicstep Facebook танилцуулга",
+    "summary": "Нэр, утас, Баянзүрх дүүргийн ерөнхий байршил, Always open, Contactless delivery."
+  },
+  {
+    "id": "maker-profile",
+    "type": "third_party_article",
+    "url": "https://mongolianmade.com/nomadicstep-wool-walking-with-mongolias-felt-heritage/",
+    "title": "NomadicStep Wool: Walking with Mongolia’s Felt Heritage",
+    "summary": "Монголын эсгий гутлын брэнд; хонины байгалийн ноос ашигладаг гэж нийтэлсэн.",
+    "manufacturerVerified": false
+  },
+  {
+    "id": "wool-care",
+    "type": "general_material_reference",
+    "url": "https://www.woolmark.com/care/how-to-dry-wool/",
+    "title": "Woolmark: How do I dry wool?",
+    "summary": "Ноосон хувцсыг шууд халаалт, радиатор, нарнаас хол хатаах ерөнхий зөвлөгөө. Гутлын үйлдвэрлэгчийн заавар биш."
+  },
+  {
+    "id": "care-label",
+    "type": "general_material_reference",
+    "url": "https://www.woolmark.com/care/washing-instruction-symbols-explained/",
+    "title": "Woolmark: Washing instruction symbols explained",
+    "summary": "Арчилгааны шошго, үйлдвэрлэгчийн зааврыг түрүүлж дагана."
+  },
+  {
+    "id": "advisory",
+    "type": "editorial_guidance",
+    "title": "Эсгий гутал сонгох, лавлах асуултын загвар",
+    "summary": "Ерөнхий зөвлөмж; үйлдвэрлэгчийн баталгаа, туршилт, үйлчилгээний амлалт биш."
+  }
+]
