@@ -1,0 +1,3939 @@
+{
+  "language": "mn",
+  "purpose": "Брэндээс хамааралгүй ерөнхий мэдлэг. Nomadicstep-ийн бараа, үйлчилгээний баталгаа биш.",
+  "records": [
+    {
+      "id": "education-1",
+      "category": "education",
+      "title": "Суралцах төлөвлөгөө",
+      "aliases": [
+        "хичээлийн төлөвлөгөө",
+        "хэрхэн сурах",
+        "study plan",
+        "surah tuluvluguu"
+      ],
+      "answer": "Нэг тодорхой зорилго сонгоод одоогийн түвшнээ шалга. Өдөрт 25 минутын хоёр хэсгээр суралцаж, төгсгөлд нь номоо хаагаад санаснаа бич. Долоо хоног бүр богино сорилоор ахицаа хэмжиж, ойлгоогүй сэдэвтээ дахин цаг гарга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-1"
+      }
+    },
+    {
+      "id": "education-2",
+      "category": "education",
+      "title": "Англи хэл сурах",
+      "aliases": [
+        "англи хэл",
+        "англиар сурах",
+        "english",
+        "angli hel"
+      ],
+      "answer": "Өдөр бүр 10 шинэ үгийг дангаар нь бус өгүүлбэрээр сур. 10 минут сонсож, 10 минут чангаар уншаад, 5 өгүүлбэр бич. Жишээ: “I study every day” — “Би өдөр бүр хичээллэдэг”. Өмнөх үгээ 1, 3, 7 хоногийн дараа давт.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-2"
+      }
+    },
+    {
+      "id": "education-3",
+      "category": "education",
+      "title": "Ой тогтоолт ба давтлага",
+      "aliases": [
+        "цээжлэх",
+        "ой тогтоолт",
+        "давтах",
+        "memory",
+        "flashcard"
+      ],
+      "answer": "Зүгээр дахин уншихын оронд өөрөөсөө асуулт асууж хариултаа сана. Картын нэг талд асуулт, нөгөө талд хариулт бичээд мэдсэн картаа урт зайтай давт. Хангалттай нойр, тогтмол завсарлага нь суралцахад тустай.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-3"
+      }
+    },
+    {
+      "id": "education-4",
+      "category": "education",
+      "title": "Шалгалтад бэлтгэх",
+      "aliases": [
+        "шалгалт",
+        "элсэлт",
+        "эеш",
+        "exam",
+        "shalgalt"
+      ],
+      "answer": "Сэдвүүдээ жагсааж, өмнөх жишиг даалгаврыг хугацаатай бод. Алдсан асуулт бүрийн шалтгааныг тэмдэглээд сул хэсгээ түрүүлж давт. Шалгалтын өдөр авч орох баримт, байршил, цагийг зохион байгуулагчийн албан мэдээллээс шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-4"
+      }
+    },
+    {
+      "id": "education-5",
+      "category": "education",
+      "title": "Эсээ бичих",
+      "aliases": [
+        "эсээ",
+        "essay",
+        "esee"
+      ],
+      "answer": "Эхлээд нэг өгүүлбэрээр гол санаагаа тодорхойл. Оршилд асуудал, үндсэн хэсэг бүрд нэг санаа ба нотолгоо, төгсгөлд дүгнэлт оруул. Бусдын санаа, тоо баримтыг эх сурвалжтай нь тэмдэглэж, эцэст нь чангаар уншиж зас.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-5"
+      }
+    },
+    {
+      "id": "education-6",
+      "category": "education",
+      "title": "Ном унших дадал",
+      "aliases": [
+        "ном унших",
+        "уншлага",
+        "reading",
+        "nom unshih"
+      ],
+      "answer": "Сонирхдог сэдвээсээ нимгэн ном сонгож, өдөр бүр тогтмол цагт 10 хуудас унш. Хэсэг бүрийн дараа гол санааг 2 өгүүлбэрээр тэмдэглэ. Уншсан тооноос илүү ойлгосноо өөрийн үгээр тайлбарлахыг зорь.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-6"
+      }
+    },
+    {
+      "id": "education-7",
+      "category": "education",
+      "title": "Тэтгэлэг хайх",
+      "aliases": [
+        "тэтгэлэг",
+        "scholarship",
+        "tetgeleg"
+      ],
+      "answer": "Сургуулийн албан сайт, тэтгэлэг олгогч байгууллагаас шаардлага, хугацааг шалга. Дүнгийн тодорхойлолт, хэлний шалгалт, зорилгын захидал, зөвлөмжийн жагсаалт гарга. Баталгаагүй зуучлагчид төлбөр төлөхөөс өмнө мэдээллийг сургуультай нь тулга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-7"
+      }
+    },
+    {
+      "id": "education-8",
+      "category": "education",
+      "title": "Судалгаа ба эх сурвалж",
+      "aliases": [
+        "судалгаа",
+        "эх сурвалж",
+        "research",
+        "citation"
+      ],
+      "answer": "Асуултаа нарийсгаж, анхдагч баримт, эрдэм шинжилгээний өгүүлэл, байгууллагын тайланг эрэлхийл. Нийтлэгч, огноо, аргачлал, ашиг сонирхлын зөрчлийг шалга. Хоёр бие даасан эх сурвалжаар гол дүгнэлтээ тулгаж, ишлэлийн мэдээллийг хадгал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "education-8"
+      }
+    },
+    {
+      "id": "technology-1",
+      "category": "technology",
+      "title": "Хиймэл оюун ухаан гэж юу вэ",
+      "aliases": [
+        "хиймэл оюун",
+        "ai",
+        "chatgpt",
+        "hiimel oyun"
+      ],
+      "answer": "Хиймэл оюун ухаан нь өгөгдөлд тулгуурлан ангилах, таамаглах, текст зэрэг агуулга боловсруулах компьютерийн аргууд юм. Хариулт нь алдаатай байж болох тул чухал баримтыг шалгана.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-1"
+      }
+    },
+    {
+      "id": "technology-2",
+      "category": "technology",
+      "title": "Компьютер удаан ажиллах",
+      "aliases": [
+        "компьютер удаан",
+        "компьютер гацах",
+        "laptop удаан",
+        "computer slow",
+        "kompyuter gatsah"
+      ],
+      "answer": "Нээлттэй хэрэггүй програмыг хааж, Task Manager эсвэл Activity Monitor-оос ачаалал шалга. Дискний сул зай, шинэчлэлт, эхлэхэд автоматаар асдаг програмуудыг үз. Чухал файлаа нөөцөлсний дараа л цэвэрлэгээ хий; танихгүй “хурдасгагч” програм бүү суулга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-2"
+      }
+    },
+    {
+      "id": "technology-3",
+      "category": "technology",
+      "title": "Wi-Fi холболт засах",
+      "aliases": [
+        "wifi",
+        "wi fi",
+        "вай фай",
+        "интернет тасрах",
+        "internet ajillahgui"
+      ],
+      "answer": "Бусад төхөөрөмж интернетэд орж байгаа эсэхийг эхлээд шалга. Зөв сүлжээнд холбогдсон эсэхээ үзээд router-оо цахилгаанаас 30 секунд салган асааж болно. Үйлчилгээ үзүүлэгчийн саатлыг шалга; factory reset хийвэл тохиргоо арилж болох тул зааваргүй бүү хий.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-3"
+      }
+    },
+    {
+      "id": "technology-4",
+      "category": "technology",
+      "title": "Утасны зай хэмнэх",
+      "aliases": [
+        "утасны зай",
+        "батарей",
+        "battery",
+        "utasnii zai"
+      ],
+      "answer": "Дэлгэцийн гэрлийг багасгаж, power saving горим ашигла. Settings-ээс хамгийн их цэнэг зарцуулж буй аппыг шалгаж, шаардлагагүй background үйлдлийг хязгаарла. Утсаа хэт халуунд бүү байлга; батарей хөөсөн бол ашиглахаа зогсоож засварын төвд ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-4"
+      }
+    },
+    {
+      "id": "technology-5",
+      "category": "technology",
+      "title": "Excel хүснэгтийн суурь",
+      "aliases": [
+        "excel",
+        "эксел",
+        "хүснэгт",
+        "spreadsheet"
+      ],
+      "answer": "SUM нь нийлбэр, AVERAGE нь дундаж гаргана. Жишээ: =SUM(B2:B10). Толгой мөрөө тодорхой бичиж, мөнгөн дүнг тоон форматтай хадгал. Эрэмбэлэхдээ ганц багана биш бүх хүснэгтээ сонгож мөрүүдийн холбоог хадгал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-5"
+      }
+    },
+    {
+      "id": "technology-6",
+      "category": "technology",
+      "title": "Программчлал эхлэх",
+      "aliases": [
+        "программчлал",
+        "код бичих",
+        "python",
+        "programming",
+        "coding"
+      ],
+      "answer": "Python эсвэл JavaScript-ээс нэгийг сонгоод хувьсагч, нөхцөл, давталт, функц сур. Эхний төсөлдөө зардлын бүртгэл эсвэл жижиг тооны машин хий. Алдааны мессежийг уншиж, нэг жижиг хэсгийг засаж дахин турших дадалтай бол.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-6"
+      }
+    },
+    {
+      "id": "technology-7",
+      "category": "technology",
+      "title": "Вэбсайт хийх",
+      "aliases": [
+        "вэбсайт",
+        "website",
+        "html",
+        "css",
+        "web hiih"
+      ],
+      "answer": "HTML нь агуулгын бүтэц, CSS нь харагдах байдал, JavaScript нь харилцан үйлдлийг хариуцна. Эхлээд нэг нүүртэй, гар утсанд зохицдог хуудас бүтээ. Нууц түлхүүрийг браузерийн кодод оруулахгүй; нийтлэхдээ HTTPS болон серверийн тохиргоог шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-7"
+      }
+    },
+    {
+      "id": "technology-8",
+      "category": "technology",
+      "title": "Файл нөөцлөх",
+      "aliases": [
+        "файл нөөц",
+        "backup",
+        "өгөгдөл нөөц",
+        "file nuutsluh"
+      ],
+      "answer": "Чухал файлыг төхөөрөмжөөсөө тусдаа дор хаяж нэг газар нөөцөл. Боломжтой бол 3 хуулбар, 2 төрлийн хадгалалт, 1 өөр байршил гэсэн зарчим хэрэглэ. Нөөцөөс нэг файлыг сэргээж туршин, нөөц үнэхээр ажиллаж байгааг шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "technology-8"
+      }
+    },
+    {
+      "id": "security-1",
+      "category": "security",
+      "title": "Нууц үг хамгаалах",
+      "aliases": [
+        "нууц үг",
+        "password",
+        "nuuts ug"
+      ],
+      "answer": "Үйлчилгээ бүрд давтагдахгүй урт нууц үг хэрэглэж, password manager ашигла. Боломжтой бол хоёр шатлалт баталгаажуулалт идэвхжүүл. Нууц үг, нэг удаагийн кодоо чат, утас, мессежээр хэнд ч бүү өг.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-1"
+      }
+    },
+    {
+      "id": "security-2",
+      "category": "security",
+      "title": "Хоёр шатлалт баталгаажуулалт",
+      "aliases": [
+        "2fa",
+        "хоёр шатлалт",
+        "баталгаажуулах код",
+        "otp"
+      ],
+      "answer": "Хоёр шатлалт баталгаажуулалт нь нууц үгээс гадна өөр баталгаа шаарддаг хамгаалалт. Боломжтой бол authenticator эсвэл security key сонгож, сэргээх кодоо аюулгүй хадгал. Нэвтрэх хүсэлт өөрөө гаргаагүй бол зөвшөөрч болохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-2"
+      }
+    },
+    {
+      "id": "security-3",
+      "category": "security",
+      "title": "Залилангийн холбоос таних",
+      "aliases": [
+        "фишинг",
+        "phishing",
+        "залилангийн холбоос",
+        "скам",
+        "scam"
+      ],
+      "answer": "Яаралтай төлбөр, шагнал, данс хаах сүрдүүлэг бүхий мессежид болгоомжтой ханд. Холбоос дарахын оронд албан апп эсвэл өөрөө мэддэг хаягаар ор. Мөнгө эсвэл код өгсөн бол банк/үйлчилгээ үзүүлэгчтэй албан сувгаар даруй холбогд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-3"
+      }
+    },
+    {
+      "id": "security-4",
+      "category": "security",
+      "title": "Facebook хаяг сэргээх",
+      "aliases": [
+        "facebook хаяг",
+        "фэйсбүүк хаяг",
+        "хаяг алдсан",
+        "account hacked",
+        "fb sergeeh"
+      ],
+      "answer": "Facebook-ийн албан сэргээх урсгал болох facebook.com/hacked эсвэл нэвтрэх дэлгэцийн сэргээх сонголтыг ашигла. Холбогдсон имэйлээ хамгаалж, нэвтэрсэн төхөөрөмжүүдийг шалга. “Мөнгө өгвөл хаяг сэргээнэ” гэсэн танихгүй хүнд код, баримт, нууц үг бүү өг.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-4"
+      }
+    },
+    {
+      "id": "security-5",
+      "category": "security",
+      "title": "Онлайн худалдааны залилан",
+      "aliases": [
+        "худалдааны залилан",
+        "хуурамч дэлгүүр",
+        "online scam"
+      ],
+      "answer": "Дэлгүүрийн холбоо барих мэдээлэл, буцаалтын нөхцөл, өмнөх бодит үнэлгээг шалга. Хэт хямд үнэ, хувийн данс руу яаралтай шилжүүлэх шаардлага эрсдэлтэй. Төлбөрийн баримт, чат, захиалгын мэдээллээ хадгалж, маргаан гарвал банк болон холбогдох байгууллагад ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-5"
+      }
+    },
+    {
+      "id": "security-6",
+      "category": "security",
+      "title": "Хувийн мэдээлэл хамгаалах",
+      "aliases": [
+        "хувийн мэдээлэл",
+        "privacy",
+        "personal data"
+      ],
+      "answer": "Олон нийтэд харагдах утас, хаяг, төрсөн огноо, байршлын мэдээллээ багасга. Аппын permission-ийг шалгаж, хэрэггүй хандалтыг цуцал. Иргэний үнэмлэх, картын зураг, хүүхдийн байршлыг нээлттэй нийтлэхээс зайлсхий.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-6"
+      }
+    },
+    {
+      "id": "security-7",
+      "category": "security",
+      "title": "Вирус ба сэжигтэй файл",
+      "aliases": [
+        "вирус",
+        "malware",
+        "virus",
+        "сэжигтэй файл"
+      ],
+      "answer": "Танихгүй attachment болон зөвшөөрөлгүй програмыг бүү нээ. Үйлдлийн систем, хамгаалалтын програмаа шинэчилж шалгалт ажиллуул. Халдвар сэжиглэвэл сүлжээнээс салгаж, өөр цэвэр төхөөрөмжөөс чухал дансны нууц үгийг солиод мэргэжлийн тусламж ав.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-7"
+      }
+    },
+    {
+      "id": "security-8",
+      "category": "security",
+      "title": "Хүүхдийн цахим хэрэглээ",
+      "aliases": [
+        "хүүхдийн интернет",
+        "parental control",
+        "screen time"
+      ],
+      "answer": "Насанд тохирсон тохиргоо, дэлгэцийн цаг, таталт болон худалдан авалтын зөвшөөрлийг хамт тохируул. Танихгүй хүнтэй хувийн мэдээлэл хуваалцахгүй, эвгүй зүйл таарвал итгэдэг том хүнд хэлэхийг ярилц. Хязгаарлалт тавихаас гадна хүүхэдтэйгээ нээлттэй ярилцах нь чухал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "security-8"
+      }
+    },
+    {
+      "id": "money-1",
+      "category": "money",
+      "title": "Өрхийн төсөв гаргах",
+      "aliases": [
+        "өрхийн төсөв",
+        "төсөв",
+        "budget",
+        "tusuv"
+      ],
+      "answer": "Сарын цэвэр орлого, зайлшгүй төлбөр, хувьсах зардал, хуримтлалаа тусад нь жагсаа. Орлогоосоо давсан хэсгийг тодорхойлж, эхлээд хэрэгцээгүй давтагддаг зардлыг бууруул. Жишээ: орлого 2 сая, нийт зардал 1.7 сая бол үлдсэн 300 мянгыг зорилготой хуваарил.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-1"
+      }
+    },
+    {
+      "id": "money-2",
+      "category": "money",
+      "title": "Хуримтлал эхлүүлэх",
+      "aliases": [
+        "хуримтлал",
+        "хадгаламж",
+        "saving",
+        "hurimtlal"
+      ],
+      "answer": "Цалин орсон өдөр боломжийн тогтмол дүнг тусдаа данс руу шилжүүлдэг болго. Гэнэтийн зардлын санг өдөр тутмын мөнгөнөөс тусгаарла. Хадгаламж сонгохдоо хүүгээс гадна хугацаа, шимтгэл, эрт цуцлах нөхцөлийг унш.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-2"
+      }
+    },
+    {
+      "id": "money-3",
+      "category": "money",
+      "title": "Зээл харьцуулах",
+      "aliases": [
+        "зээл",
+        "loan",
+        "zeel"
+      ],
+      "answer": "Сарын төлбөрөөс гадна нийт буцаан төлөх дүн, шимтгэл, даатгал, хугацаа, хоцролтын торгуулийг харьцуул. Орлого буурсан ч төлж чадах эсэхээ тооц. Гэрээнд ойлгохгүй заалт байвал гарын үсэг зурахаас өмнө тайлбар ав; энэ нь хувийн санхүүгийн зөвлөгөө биш.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-3"
+      }
+    },
+    {
+      "id": "money-4",
+      "category": "money",
+      "title": "Өр төлөх төлөвлөгөө",
+      "aliases": [
+        "өр төлөх",
+        "өр дарах",
+        "debt",
+        "ur darah"
+      ],
+      "answer": "Өр бүрийн үлдэгдэл, хүү, хамгийн бага төлбөрийг жагсаа. Бүх өрийн зайлшгүй төлбөрөө хийж, нэмэлт мөнгөө өндөр хүүтэй өр рүү чиглүүлэх аргыг судал. Төлөлт хүндрэхээр бол зээлдүүлэгчтэй хугацаанаас өмнө ярилц; шинэ өндөр хүүтэй өрөөр хуучныг нөхөхөөс болгоомжил.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-4"
+      }
+    },
+    {
+      "id": "money-5",
+      "category": "money",
+      "title": "Инфляц гэж юу вэ",
+      "aliases": [
+        "инфляц",
+        "inflation"
+      ],
+      "answer": "Инфляц нь бараа, үйлчилгээний үнийн ерөнхий түвшин хугацааны явцад өсөхийг хэлнэ. Ижил мөнгөөр авах зүйл багасаж болно. Хувийн зардлын сагс өөр тул таны мэдэрсэн өсөлт албан дундажтай заавал адил биш; одоогийн үзүүлэлтийг Монголбанк, статистикийн албан мэдээллээс шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-5"
+      }
+    },
+    {
+      "id": "money-6",
+      "category": "money",
+      "title": "Хөрөнгө оруулалтын эрсдэл",
+      "aliases": [
+        "хөрөнгө оруулалт",
+        "хувьцаа",
+        "investment",
+        "крипто",
+        "crypto"
+      ],
+      "answer": "Өгөөж өндөр амласан бүтээгдэхүүнд эрсдэл өндөр байж болно. Ойлгодоггүй зүйлд мөнгө хийхгүй, яаралтай хэрэглэх мөнгөөрөө эрсдэлтэй хөрөнгө авахгүй байхыг бодолц. Лиценз, шимтгэл, хөрвөх чадвар, алдагдлын боломжийг шалга; баталгаатай ашиг гэж амлах боломжгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-6"
+      }
+    },
+    {
+      "id": "money-7",
+      "category": "money",
+      "title": "Хүү тооцох суурь",
+      "aliases": [
+        "хүү тооцох",
+        "simple interest",
+        "хадгаламжийн хүү"
+      ],
+      "answer": "Энгийн хүүний ерөнхий томьёо: үндсэн мөнгө × жилийн хүү × жилийн хугацаа. Жишээ: 1,000,000 төгрөгийг жилийн 10% энгийн хүүтэй 1 жил хадгалбал татвар, шимтгэлийн өмнөх хүү 100,000 төгрөг. Бодит бүтээгдэхүүний нийлмэл хүү, хоног тооцох дүрэм өөр байж болно.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-7"
+      }
+    },
+    {
+      "id": "money-8",
+      "category": "money",
+      "title": "Валютын ханш шалгах",
+      "aliases": [
+        "валют",
+        "ханш",
+        "доллар",
+        "exchange rate",
+        "hansh"
+      ],
+      "answer": "Надад бодит цагийн ханшийн холболт байхгүй. Монголбанк болон таны ашиглах банкны албан мэдээллээс огноо, авах/зарах ханшийг шалга. Шилжүүлэг хийхдээ нэмэлт шимтгэл, хөрвүүлэлтийн ханшийг хамтад нь харьцуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "money-8"
+      }
+    },
+    {
+      "id": "career-1",
+      "category": "career",
+      "title": "CV бичих",
+      "aliases": [
+        "cv",
+        "намтар",
+        "резюме",
+        "resume"
+      ],
+      "answer": "Холбоо барих мэдээлэл, товч танилцуулга, ажлын туршлага, ур чадвар, боловсролоо оруул. Үүрэг жагсаахаас илүү хэмжиж болох үр дүн бич: “Захиалгын бүртгэлийн хугацааг 20% бууруулсан” гэх мэт, зөвхөн бодит тоо ашигла. Ажлын зарын шаардлагад тохируулж, хувийн шаардлагагүй мэдээллийг хас.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-1"
+      }
+    },
+    {
+      "id": "career-2",
+      "category": "career",
+      "title": "Ажлын ярилцлага",
+      "aliases": [
+        "ярилцлага",
+        "interview",
+        "yariltslaga"
+      ],
+      "answer": "Байгууллага, ажлын үүргийг судалж, туршлагаасаа 3 бодит жишээ бэлд. Нөхцөл–хийх ажил–хийсэн үйлдэл–үр дүн гэсэн дарааллаар хариулж болно. “Энэ ажлын эхний 3 сарын амжилтыг юугаар хэмжих вэ?” гэх асуулт бэлд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-2"
+      }
+    },
+    {
+      "id": "career-3",
+      "category": "career",
+      "title": "Ажил хайх",
+      "aliases": [
+        "ажил хайх",
+        "ажлын зар",
+        "job search",
+        "ajil haih"
+      ],
+      "answer": "Чадвар, хүссэн чиглэл, байршил, нөхцөлөө тодорхойлоод тохирсон заруудыг бүртгэ. CV-гээ зар бүрд тохируулж, явуулсан огноо ба хариуг тэмдэглэ. Ажилд оруулахын өмнө мөнгө нэхэх, дансаа ашиглуулах хүсэлтэд болгоомжтой ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-3"
+      }
+    },
+    {
+      "id": "career-4",
+      "category": "career",
+      "title": "Цалин тохиролцох",
+      "aliases": [
+        "цалин",
+        "salary",
+        "tsalin"
+      ],
+      "answer": "Ижил үүрэг, туршлага, зах зээлийн мэдээлэлд тулгуурлан боломжийн хүрээ бэлд. Үр дүн, ур чадвараа баримтаар тайлбарлаж, үндсэн цалингаас гадна урамшуулал, амралт, ажлын цагийг ярилц. Тохирсон нөхцөлийг бичгээр баталгаажуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-4"
+      }
+    },
+    {
+      "id": "career-5",
+      "category": "career",
+      "title": "Цагийн менежмент",
+      "aliases": [
+        "цагийн менежмент",
+        "time management",
+        "tsagiin menejment"
+      ],
+      "answer": "Өдрийн хамгийн чухал 3 ажлыг сонгож, хуанлид төвлөрөх цаг гарга. Том ажлыг 25–50 минутын жижиг хэсэгт хуваа. Мэдэгдлээ түр хааж, өдрийн төгсгөлд төлөвлөгөө ба бодит зарцуулалтаа харьцуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-5"
+      }
+    },
+    {
+      "id": "career-6",
+      "category": "career",
+      "title": "Зайнаас ажиллах",
+      "aliases": [
+        "зайнаас ажиллах",
+        "remote work",
+        "гэрээс ажиллах"
+      ],
+      "answer": "Ажлын эхлэх/дуусах цаг, холбоо барих суваг, хариу өгөх хүлээлтийг багтайгаа тохир. Хийх ажил, явц, саадыг богино бичгээр хуваалц. Дэлгэц, сандлаа тохируулж, тогтмол завсарлага ав.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-6"
+      }
+    },
+    {
+      "id": "career-7",
+      "category": "career",
+      "title": "Ажлын имэйл бичих",
+      "aliases": [
+        "ажлын имэйл",
+        "email бичих",
+        "имэйл загвар"
+      ],
+      "answer": "Гарчигт хүсэлтийн зорилгыг бич. Жишээ: “Уулзалтын цаг тохирох тухай”. Бие хэсэгт “Сайн байна уу, … талаар … хүсэж байна. … хугацаанд хариу өгвөл баярлана. Хүндэтгэсэн, …” гэж товч, ойлгомжтой бичээд хавсралтаа шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-7"
+      }
+    },
+    {
+      "id": "career-8",
+      "category": "career",
+      "title": "Багаар ажиллах",
+      "aliases": [
+        "багаар ажиллах",
+        "teamwork",
+        "багийн харилцаа"
+      ],
+      "answer": "Зорилго, хариуцах хүн, хугацаа, ажлыг дууссан гэж үзэх шалгуурыг эхэнд нь тохир. Санал зөрөхөд хүнийг бус асуудал, баримтыг ярь. Уулзалтын дараа шийдвэр, дараагийн ажлыг бичгээр хуваалц.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "career-8"
+      }
+    },
+    {
+      "id": "business-1",
+      "category": "business",
+      "title": "Жижиг бизнес эхлүүлэх",
+      "aliases": [
+        "бизнес эхлэх",
+        "жижиг бизнес",
+        "startup",
+        "biznes ehleh"
+      ],
+      "answer": "Ямар хүний ямар асуудлыг шийдэхээ нэг өгүүлбэрээр тодорхойл. Том хөрөнгө оруулахаас өмнө цөөн хэрэглэгчтэй туршиж, үнэ төлөх сонирхол болон зардлаа шалга. Орлого, тогтмол/хувьсах зардал, шаардлагатай зөвшөөрлийн жагсаалт гарга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-1"
+      }
+    },
+    {
+      "id": "business-2",
+      "category": "business",
+      "title": "Бизнес төлөвлөгөө",
+      "aliases": [
+        "бизнес төлөвлөгөө",
+        "business plan"
+      ],
+      "answer": "Хэрэглэгч, санал болгох үнэ цэн, борлуулалтын суваг, өрсөлдөгч, зардал, орлогын төсөөллөө бич. Таамаглалаа бодит баримтаас ялга. Хамгийн эрсдэлтэй таамаглалыг бага зардлаар эхэлж шалгаад төлөвлөгөөгөө шинэчил.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-2"
+      }
+    },
+    {
+      "id": "business-3",
+      "category": "business",
+      "title": "Барааны үнэ тогтоох",
+      "aliases": [
+        "үнэ тогтоох",
+        "pricing",
+        "борлуулах үнэ"
+      ],
+      "answer": "Нэгжийн шууд зардал, савлагаа, хүргэлт, шимтгэл, тогтмол зардлын ногдох хэсгийг тооц. Ашгийн зорилго болон хэрэглэгчийн төлөх боломжтой үнийг харьцуул. Өрсөлдөгчийн үнийг сохроор хуулалгүй, нийт ашиг ба борлуулалтаа туршиж хэмж.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-3"
+      }
+    },
+    {
+      "id": "business-4",
+      "category": "business",
+      "title": "Сошиал контент төлөвлөх",
+      "aliases": [
+        "контент",
+        "сошиал",
+        "social media",
+        "content"
+      ],
+      "answer": "Хэрэглэгчид хэрэгтэй зөвлөгөө, бүтээгдэхүүний тайлбар, бодит хэрэглээ, түгээмэл асуулт гэсэн сэдвүүдээ ээлжлүүл. Долоо хоногийн хуанли гаргаж, нийтлэл бүрд нэг тодорхой зорилго тавь. Зөвхөн like бус асуулт, захиалга, бодит борлуулалттай холбоотой үр дүнг хэмж.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-4"
+      }
+    },
+    {
+      "id": "business-5",
+      "category": "business",
+      "title": "Facebook Page удирдах",
+      "aliases": [
+        "facebook page",
+        "page удирдах",
+        "пэйж",
+        "huudas udirdah"
+      ],
+      "answer": "Page-ийн About, холбоо барих мэдээлэл, ажиллах цагийг үнэн зөв бөглө. Админ эрхийг шаардлагатай хүмүүст хязгаарлаж, хоёр шатлалт хамгаалалт ашигла. Messenger автомат хариултыг Page-ийн тохиргоо эсвэл баталгаажсан App webhook-оор холбодог; бот одоогоор бодит Page-д холбогдоогүй байж болно.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-5"
+      }
+    },
+    {
+      "id": "business-6",
+      "category": "business",
+      "title": "Захиалга бүртгэх",
+      "aliases": [
+        "захиалга",
+        "order",
+        "zahialga"
+      ],
+      "answer": "Захиалгын дугаар, бараа/үйлчилгээ, тоо, үнэ, төлбөрийн төлөв, хүргэлтийн нөхцөлийг тусдаа бүртгэ. Хэрэглэгчид нийт дүн болон хугацааг баталгаажуулсны дараа захиалгыг эцэслэ. Энэ бот захиалгын системтэй холбогдоогүй тул энд бичсэнээр бодит захиалга үүсэхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-6"
+      }
+    },
+    {
+      "id": "business-7",
+      "category": "business",
+      "title": "Хүргэлтийн мэдээлэл",
+      "aliases": [
+        "хүргэлт",
+        "delivery",
+        "hur gelt"
+      ],
+      "answer": "Хүргэлтийн бүс, үнэ, хугацаа, хүлээн авах нөхцөл нь дэлгүүр бүрд өөр. Захиалгын дугаараа бэлдээд тухайн байгууллагын албан сувгаас асуу. Энэ ботод дэлгүүрийн бодит хүргэлтийн төлөв, үнэ тохируулаагүй тул таамаглаж хэлэхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-7"
+      }
+    },
+    {
+      "id": "business-8",
+      "category": "business",
+      "title": "Буцаалт ба гомдол",
+      "aliases": [
+        "буцаалт",
+        "гомдол",
+        "refund",
+        "return"
+      ],
+      "answer": "Баримт, захиалгын дугаар, барааны асуудлын тайлбар/зургийг бэлд. Дэлгүүрийн албан буцаалтын нөхцөл болон холбогдох эрх зүйн шаардлагыг шалга. Хүсэж буй шийдлээ тодорхой бич: засвар, солих эсвэл буцаалт; энэ чат нь буцаалт батлах эрхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "business-8"
+      }
+    },
+    {
+      "id": "food-1",
+      "category": "food",
+      "title": "Оройн хоолны санаа",
+      "aliases": [
+        "оройн хоол",
+        "хоолны санаа",
+        "dinner",
+        "oroin hool"
+      ],
+      "answer": "Байгаа орцоороо ногоотой өндөг, мах/шоштой будаатай хуурга, ногооны шөл хийж болно. Уураг, ногоо, тохирсон хэмжээний будаа/гурилыг хослуул. Харшилтай орцоо хасаж, мах болон өндгийг бүрэн болгож хэрэглэ.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-1"
+      }
+    },
+    {
+      "id": "food-2",
+      "category": "food",
+      "title": "Будаа агшаах",
+      "aliases": [
+        "будаа агшаах",
+        "rice",
+        "budaa"
+      ],
+      "answer": "Будааны савлагааны ус, хугацааны зааврыг түрүүлж баримтал. Ерөнхийдөө угаасан будааг хэмжсэн устай саванд буцалгаад таглаж зөөлөн галд болгоно. Усны хэмжээ будааны төрөл болон агшаагчаас хамаардаг; болсон хойно нь бага зэрэг амрааж сэвсгэр болго.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-2"
+      }
+    },
+    {
+      "id": "food-3",
+      "category": "food",
+      "title": "Ногооны шөл хийх",
+      "aliases": [
+        "ногооны шөл",
+        "шөл хийх",
+        "soup"
+      ],
+      "answer": "Сонгино, лууван, төмс зэрэг угааж цэвэрлэсэн ногоогоо жигд хэрч. Ус эсвэл шөлөнд хатуу ногоогоо эхэлж хийж, зөөлөртөл чанан, давсыг бага багаар тааруул. Шош, бүрэн болгосон мах нэмж уургийг нэмэгдүүлж болно.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-3"
+      }
+    },
+    {
+      "id": "food-4",
+      "category": "food",
+      "title": "Хоолны долоо хоногийн төлөвлөгөө",
+      "aliases": [
+        "хоолны төлөвлөгөө",
+        "meal prep",
+        "meal plan"
+      ],
+      "answer": "Долоо хоногийн 3–4 үндсэн хоол сонгож, давтагдах орцоор худалдан авах жагсаалт гарга. Амархан муудахыг эхэлж хэрэглэж, болсон хоолыг бага саванд хурдан хөргөн хадгал. Хэрэглэх өдрийг тэмдэглэж, удаан хадгалах хэсгийг хөлдөө.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-4"
+      }
+    },
+    {
+      "id": "food-5",
+      "category": "food",
+      "title": "Хүнсний аюулгүй хадгалалт",
+      "aliases": [
+        "хүнс хадгалах",
+        "хоол хадгалах",
+        "food safety"
+      ],
+      "answer": "Хөргөгчийг ойролцоогоор 4°C буюу түүнээс доош байлгаж, түүхий махыг бэлэн хоолноос тусгаарла. Түргэн муудах хоолыг өрөөний хэмд 2 цагаас илүү, 32°C-ээс халуун нөхцөлд 1 цагаас илүү бүү орхи. Үнэр хэвийн байх нь аюулгүйг батлахгүй; эргэлзвэл хэрэглэхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-5"
+      }
+    },
+    {
+      "id": "food-6",
+      "category": "food",
+      "title": "Тэнцвэртэй хооллох",
+      "aliases": [
+        "эрүүл хоол",
+        "тэнцвэртэй хоол",
+        "healthy eating"
+      ],
+      "answer": "Ногоо, жимс, бүхэл үр, уургийн олон төрлийн эх үүсвэрийг ээлжлүүл. Давс, нэмсэн сахар, хэт боловсруулсан хүнсийг багасгахыг зорь. Өвчин, жирэмслэлт, хүүхдийн хооллолт зэрэг тусгай нөхцөлд мэргэжлийн зөвлөгөө ав.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-6"
+      }
+    },
+    {
+      "id": "food-7",
+      "category": "food",
+      "title": "Хүнсний шошго унших",
+      "aliases": [
+        "шошго",
+        "nutrition label",
+        "илчлэг"
+      ],
+      "answer": "Нэг порцын хэмжээ болон савлагаанд хэдэн порц байгааг эхэлж хар. Сахар, натри, тос, уураг, эслэгийг ижил хэмжээтэй бүтээгдэхүүнүүдийн хооронд харьцуул. Харшил үүсгэгч болон дуусах хугацааг тусад нь шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-7"
+      }
+    },
+    {
+      "id": "food-8",
+      "category": "food",
+      "title": "Хүнсний харшил",
+      "aliases": [
+        "харшил",
+        "food allergy",
+        "allergy"
+      ],
+      "answer": "Харшил үүсгэдэг орцыг шошго болон хоол бэлтгэсэн хүнээс шалгаж, дам бохирдлоос сэргийл. Амьсгалахад хүндрэх, уруул/хэл хавдах, ухаан балартах шинж илэрвэл орон нутгийн яаралтай тусламжтай даруй холбогд. Онош, эмийн тунг чатботоор тогтоохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "food-8"
+      }
+    },
+    {
+      "id": "health-1",
+      "category": "health",
+      "title": "Нойроо сайжруулах",
+      "aliases": [
+        "нойр",
+        "унтаж чадахгүй",
+        "sleep",
+        "noir"
+      ],
+      "answer": "Өдөр бүр ойролцоо цагт унтаж сэрж, орой кофеин болон хурц дэлгэцийг багасга. Өрөөг харанхуй, тайван, тохирсон сэрүүн байлга. Нойргүйдэл удаан үргэлжлэх, амьсгал тасалдах эсвэл өдрийн ажилд хүчтэй нөлөөлбөл эмчид ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-1"
+      }
+    },
+    {
+      "id": "health-2",
+      "category": "health",
+      "title": "Алхалт ба дасгал",
+      "aliases": [
+        "дасгал",
+        "алхалт",
+        "exercise",
+        "fitness",
+        "dasgal"
+      ],
+      "answer": "Өмнө нь идэвхгүй байсан бол 10–15 минутын тайван алхалтаас аажмаар эхэл. Нас, биеийн байдалд тохируулж хөдөлгөөнөө нэмэгдүүл; хүчтэй өвдөлт, цээжээр өвдөх, толгой эргэвэл зогсоож эмнэлгийн зөвлөгөө ав. Архаг өвчин, жирэмслэлт, гэмтэлтэй бол ачааллаа мэргэжилтэнтэй тохируул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-2"
+      }
+    },
+    {
+      "id": "health-3",
+      "category": "health",
+      "title": "Ус уух дадал",
+      "aliases": [
+        "ус уух",
+        "шингэн",
+        "hydration",
+        "us uuh"
+      ],
+      "answer": "Цангалт, идэвх, цаг агаар, биеийн байдлаа харгалзан өдрийн турш ус бага багаар уу. Бүх хүнд таарах нэг тогтмол хэмжээ байхгүй. Бөөр, зүрхний өвчний шингэний хязгаарлалттай бол эмчийн зааврыг дага.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-3"
+      }
+    },
+    {
+      "id": "health-4",
+      "category": "health",
+      "title": "Халуурах үед",
+      "aliases": [
+        "халуурах",
+        "халууралт",
+        "fever",
+        "haluurah"
+      ],
+      "answer": "Хэмээ хэмжиж, амарч, шингэн нөхөх боломжоо анхаар. Амьсгал хүндрэх, ухаан балартах, хүзүү хөших, хүнд шингэн алдалт эсвэл 3 сар хүрээгүй нярай 38°C хүрч халуурах үед яаралтай эмнэлгийн тусламж ав. Нас, шалтгаан тодорхойгүй тул энэ бот эмийн нэр, тун тогтоохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-4"
+      }
+    },
+    {
+      "id": "health-5",
+      "category": "health",
+      "title": "Толгой өвдөх",
+      "aliases": [
+        "толгой өвдөх",
+        "headache",
+        "tolgoi uvduh"
+      ],
+      "answer": "Амрах, шингэнээ нөхөх, дэлгэцээс завсарлах нь хөнгөн зовиурт тустай байж болно. Гэнэт эхэлсэн маш хүчтэй өвдөлт, саажилт/ярианы өөрчлөлт, ухаан балартах, толгойн гэмтлийн дараах өвдөлт бол яаралтай тусламж авах шалтгаан. Давтамжтай эсвэл өөрчлөгдсөн өвдөлтийг эмчээр үнэлүүл.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-5"
+      }
+    },
+    {
+      "id": "health-6",
+      "category": "health",
+      "title": "Эмийн аюулгүй хэрэглээ",
+      "aliases": [
+        "эм хэрэглэх",
+        "антибиотик",
+        "эмийн тун",
+        "medicine"
+      ],
+      "answer": "Эмийг зөвхөн өөрийн жор болон савлагааны заавраар хэрэглэж, давхар ижил найрлага байгаа эсэхийг эм зүйчээс асуу. Антибиотикийг дур мэдэн эхлүүлэхгүй, бусдын эмийг бүү хэрэглэ. Нас, жин, өвчин, бусад эм тодорхойгүй тул энэ бот тун тооцохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-6"
+      }
+    },
+    {
+      "id": "health-7",
+      "category": "health",
+      "title": "Яаралтай тусламж авах",
+      "aliases": [
+        "яаралтай тусламж",
+        "түргэн",
+        "emergency"
+      ],
+      "answer": "Амьсгал боогдох, хүчтэй цээжний өвдөлт, цус тогтохгүй байх, гэнэт саажих/яриа өөрчлөгдөх, ухаан алдах үед чат хүлээлгүй орон нутгийн яаралтай тусламжтай холбогд. Монголд түргэн тусламжийн 103 дугаарт залгаж болно. Байршил, шинж тэмдэг, эхэлсэн цагийг тодорхой хэлээд диспетчерийн зааврыг дага.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-7"
+      }
+    },
+    {
+      "id": "health-8",
+      "category": "health",
+      "title": "Эмчид үзүүлэхэд бэлтгэх",
+      "aliases": [
+        "эмчид үзүүлэх",
+        "эмнэлгийн үзлэг",
+        "doctor appointment"
+      ],
+      "answer": "Шинж тэмдэг хэзээ эхэлсэн, юу нэмэгдүүлж/намдааж байгааг тэмдэглэ. Хэрэглэдэг эм, харшил, өмнөх шинжилгээгээ бэлд. Хамгийн чухал асуултуудаа бичиж очоод эмчилгээний дараагийн алхам, анхаарах шинжийг тодруул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "health-8"
+      }
+    },
+    {
+      "id": "wellbeing-1",
+      "category": "wellbeing",
+      "title": "Стрессээ зохицуулах",
+      "aliases": [
+        "стресс",
+        "stress",
+        "сэтгэл түгших"
+      ],
+      "answer": "Өөрийн хянаж чадах нэг жижиг ажлыг сонгож, удаан амьсгал авч богино завсарлага ав. Нойр, хоол, хөдөлгөөн болон итгэдэг хүнтэйгээ ярилцахад анхаар. Зовиур удаан үргэлжилж өдөр тутмын амьдралд саад болбол сэтгэлзүйч эсвэл эмчид ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-1"
+      }
+    },
+    {
+      "id": "wellbeing-2",
+      "category": "wellbeing",
+      "title": "Уур бухимдлаа намжаах",
+      "aliases": [
+        "уур",
+        "бухимдал",
+        "anger",
+        "uur"
+      ],
+      "answer": "Хариу өгөхөөсөө өмнө түр завсарлаж, аюулгүй газар холдож болно. “Чи үргэлж…” гэхийн оронд “Ийм үед надад … санагддаг, би … хүсэж байна” гэж тайлбарла. Өөртөө эсвэл бусдад аюул учрахаар бол маргааныг үргэлжлүүлэхгүй, тусламж ав.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-2"
+      }
+    },
+    {
+      "id": "wellbeing-3",
+      "category": "wellbeing",
+      "title": "Идэвхтэй сонсох",
+      "aliases": [
+        "сонсох",
+        "active listening",
+        "ойлголцох"
+      ],
+      "answer": "Яриаг таслахгүй сонсоод “Би зөв ойлгосон бол…” гэж санааг нь өөрийн үгээр буцааж хэл. Шууд зөвлөгөө өгөхийн өмнө “Сонсох уу, хамт шийдэл хайх уу?” гэж асуу. Мэдрэмжийг хүлээн зөвшөөрөх нь бүх саналтай нь зөвшөөрөхтэй адил биш.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-3"
+      }
+    },
+    {
+      "id": "wellbeing-4",
+      "category": "wellbeing",
+      "title": "Хил хязгаар тогтоох",
+      "aliases": [
+        "хил хязгаар",
+        "үгүй гэж хэлэх",
+        "boundaries"
+      ],
+      "answer": "Өөрт боломжтой зүйл, цаг, нөхцөлөө товч тодорхой хэл. Жишээ: “Өнөөдөр амжихгүй, маргааш 20 минут ярьж чадна”. Хэт тайлбарлаж өөрийгөө буруутгахын оронд тохирсон хязгаараа тогтвортой баримтал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-4"
+      }
+    },
+    {
+      "id": "wellbeing-5",
+      "category": "wellbeing",
+      "title": "Зөрчил шийдвэрлэх",
+      "aliases": [
+        "маргаан",
+        "зөрчил",
+        "conflict"
+      ],
+      "answer": "Тайван үед нэг асуудлыг ярьж, баримт ба өөрийн тайлбарыг ялга. Хоёр талын хэрэгцээг сонсоод хэрэгжүүлж болох нэг тохиролцоо хий. Дарамт, хүчирхийллийг энгийн санал зөрөлдөөн гэж үзэхгүй; аюулгүй байдлаа түрүүлж хамгаал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-5"
+      }
+    },
+    {
+      "id": "wellbeing-6",
+      "category": "wellbeing",
+      "title": "Ганцаардал ба дэмжлэг",
+      "aliases": [
+        "ганцаардал",
+        "гуниг",
+        "lonely",
+        "loneliness"
+      ],
+      "answer": "Итгэдэг нэг хүнтэй богино холбоо барих, тогтмол бүлгийн үйл ажиллагаанд оролцох зэрэг жижиг алхам эхэл. Мэдрэмжээ бичиж, нойр хоолны хэмнэлээ хадгалахыг хичээ. Удаан үргэлжилсэн эсвэл амьдралд саадтай зовиурыг мэргэжлийн хүнтэй ярилц.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-6"
+      }
+    },
+    {
+      "id": "wellbeing-7",
+      "category": "wellbeing",
+      "title": "Аюултай сэтгэлзүйн хямрал",
+      "aliases": [
+        "амиа хорлох",
+        "өөрийгөө гэмтээх",
+        "амьдрах хүсэлгүй",
+        "suicide"
+      ],
+      "answer": "Танд яг одоо хэцүү байгааг ойлгож байна. Өөрийгөө гэмтээх эрсдэлтэй бол ганцаараа үлдэхгүй, итгэдэг хүнээ дуудаж, аюултай зүйлээс холдон яаралтай эмнэлгийн тусламжтай холбогдоорой. Монголд 103 руу залгах эсвэл ойрын яаралтай тусламжид очиж болно; өөр улсад тухайн газрын дугаарыг ашигла. Энэ бот шуурхай тусламжийн үйлчилгээ биш.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-7"
+      }
+    },
+    {
+      "id": "wellbeing-8",
+      "category": "wellbeing",
+      "title": "Дадал бий болгох",
+      "aliases": [
+        "дадал",
+        "habit",
+        "zanshil"
+      ],
+      "answer": "Хэт том зорилгын оронд өдөр бүр 2 минут хийж болох үйлдэл сонго. “Шүдээ угаасны дараа нэг хуудас уншина” гэх мэт одоогийн дадалтай холбо. Тасарсан өдрийг бүтэлгүйтэл гэж үзэлгүй дараагийн боломж дээр үргэлжлүүл.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "wellbeing-8"
+      }
+    },
+    {
+      "id": "travel-1",
+      "category": "travel",
+      "title": "Аяллын төлөвлөгөө",
+      "aliases": [
+        "аяллын төлөвлөгөө",
+        "trip plan",
+        "ayalaliin tuluvluguu"
+      ],
+      "answer": "Очих газар, хоног, төсөв, зорчих нөхцөлөө тодорхойл. Өдөр бүр нэг гол үйл ажиллагаа төлөвлөж, зам болон амрах цаг үлдээ. Тээвэр, буудал, цуцлалтын нөхцөл, шаардлагатай бичиг баримтыг захиалга хийхийн өмнө шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-1"
+      }
+    },
+    {
+      "id": "travel-2",
+      "category": "travel",
+      "title": "Аяллын ачааны жагсаалт",
+      "aliases": [
+        "аяллын ачаа",
+        "ачаа бэлдэх",
+        "packing"
+      ],
+      "answer": "Бичиг баримт, утас/цэнэглэгч, улиралд тохирсон хувцас, өөрийн эм ба жор, усны сав, анхан хэрэгцээний зүйлээ жагсаа. Үнэт зүйл ба чухал эмээ гар тээшинд авч явах нөхцөлийг тээвэрлэгчээс шалга. Нислэгийн шингэн, батарейн дүрэм компани болон чиглэлээс хамаарна.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-2"
+      }
+    },
+    {
+      "id": "travel-3",
+      "category": "travel",
+      "title": "Паспорт ба виз",
+      "aliases": [
+        "паспорт",
+        "виз",
+        "passport",
+        "visa"
+      ],
+      "answer": "Очих улсын элчин сайдын яам, цагаачлалын албан эх сурвалжаас виз, паспортын хүчинтэй хугацаа, дамжин өнгөрөх нөхцөлийг шалга. Тасалбар авсан нь виз авах баталгаа биш. Энэ бот визийн шийдвэр, цаг товлолт, одоогийн шаардлагыг батлах холболтгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-3"
+      }
+    },
+    {
+      "id": "travel-4",
+      "category": "travel",
+      "title": "Онгоцны буудалд бэлтгэх",
+      "aliases": [
+        "онгоц",
+        "нислэг",
+        "flight",
+        "nisleg"
+      ],
+      "answer": "Нислэгийн цаг, терминал, check-in ба ачааны эцсийн хугацааг компаниас шалга. Нэр нь паспорттой таарч байгаа эсэхийг нягталж, боломжийн нөөц цагтай оч. Саатал, хаалга солигдох мэдээллийг албан дэлгэц болон компанийн сувгаар дага.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-4"
+      }
+    },
+    {
+      "id": "travel-5",
+      "category": "travel",
+      "title": "Зочид буудал сонгох",
+      "aliases": [
+        "буудал",
+        "hotel",
+        "зочид буудал"
+      ],
+      "answer": "Байршил, цуцлалт, татвар/нэмэлт төлбөр, орох/гарах цаг, сүүлийн үеийн үнэлгээг шалга. Төлбөр төлөхийн өмнө нийт үнийг харьцуул. Захиалгын баталгаагаа хадгалж, эргэлзээтэй бол буудлын албан утсаар лавла.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-5"
+      }
+    },
+    {
+      "id": "travel-6",
+      "category": "travel",
+      "title": "Автобус ба чиглэл шалгах",
+      "aliases": [
+        "автобус",
+        "bus",
+        "нийтийн тээвэр",
+        "маршрут"
+      ],
+      "answer": "Надад одоогийн маршрут, ирэх цагийн шууд холболт байхгүй. Хотын тээврийн албан апп, зогсоолын мэдээлэл эсвэл үйлчилгээ үзүүлэгчээс чиглэл, төлбөрөө шалга. Очих ба эхлэх байршлаа газрын зурагт зөв оруулж, шилжих зогсоолыг нягтал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-6"
+      }
+    },
+    {
+      "id": "travel-7",
+      "category": "travel",
+      "title": "Машинаар хол замд явах",
+      "aliases": [
+        "хол зам",
+        "road trip",
+        "машины аялал"
+      ],
+      "answer": "Дугуй, тоормос, тос/шингэн, гэрэл болон нөөц хэрэгслээ шалгуул. Ус, дулаан хувцас, утасны цэнэг, offline газрын зураг бэлдэж, замын мэдээлэл ба цаг агаарыг албан сувгаас шалга. Ядарсан үед жолоодохгүй, тогтмол амар.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-7"
+      }
+    },
+    {
+      "id": "travel-8",
+      "category": "travel",
+      "title": "Цаг агаар шалгах",
+      "aliases": [
+        "цаг агаар",
+        "weather",
+        "tsag agaar"
+      ],
+      "answer": "Энэ ботод бодит цагийн цаг агаарын холболт байхгүй. Цаг уурын албан үйлчилгээ эсвэл найдвартай апп-аас байршил, огноо, сэрэмжлүүлгийг шалга. Аяллын үед зөвхөн температур бус салхи, хур тунадас, замын нөхцөлийг хамтад нь үз.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "travel-8"
+      }
+    },
+    {
+      "id": "home-1",
+      "category": "home",
+      "title": "Гэр цэвэрлэх төлөвлөгөө",
+      "aliases": [
+        "цэвэрлэгээ",
+        "гэр цэвэрлэх",
+        "cleaning"
+      ],
+      "answer": "Хогоо ангилах, гадаргуу цэвэрлэх, тоос сорох, шал угаах гэсэн дарааллаар жижиг хэсгүүдэд хуваа. Өндрөөс доош, цэвэр хэсгээс бохир хэсэг рүү ажилла. Цэвэрлэгээний бодисуудыг, ялангуяа цайруулагчийг хүчил/аммиактай хэзээ ч бүү холь.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-1"
+      }
+    },
+    {
+      "id": "home-2",
+      "category": "home",
+      "title": "Хувцас угаах",
+      "aliases": [
+        "хувцас угаах",
+        "laundry",
+        "угаалгын машин"
+      ],
+      "answer": "Шошгоны арчилгааны зааврыг шалгаж, өнгө ба материалын төрлөөр ангил. Угаалгын бодисыг заасан хэмжээгээр хийж, машиныг хэт дүүргэхгүй. Толбыг эхлээд далд жижиг хэсэгт туршин боловсруул; бүх материалыг халуун усаар угааж болохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-2"
+      }
+    },
+    {
+      "id": "home-3",
+      "category": "home",
+      "title": "Цахилгаан хэмнэх",
+      "aliases": [
+        "цахилгаан хэмнэх",
+        "energy saving"
+      ],
+      "answer": "Хэрэглээгүй гэрэл, төхөөрөмжийг унтрааж, LED гэрэл болон тохирсон чадлын төхөөрөмж ашигла. Дулаан алдагдлыг багасгаж, хөргөгчийн хаалгыг удаан нээлттэй байлгахгүй. Тоолуурын заалтаа тогтмол тэмдэглэвэл өөрчлөлтийн үр дүнг харж болно.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-3"
+      }
+    },
+    {
+      "id": "home-4",
+      "category": "home",
+      "title": "Ус алдах үед",
+      "aliases": [
+        "ус алдах",
+        "крант",
+        "leak"
+      ],
+      "answer": "Боломжтой, аюулгүй бол тухайн хэсгийн эсвэл үндсэн усны хаалтыг хаа. Ус цахилгаанд хүрсэн бол нойтон төхөөрөмж, унтраалгад бүү хүр; аюулгүй газраас мэргэжлийн тусламж дууд. Дараа нь СӨХ/засварын үйлчилгээтэй холбогдож гэмтлийг шалгуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-4"
+      }
+    },
+    {
+      "id": "home-5",
+      "category": "home",
+      "title": "Хөгцөөс сэргийлэх",
+      "aliases": [
+        "хөгц",
+        "mold",
+        "чийг"
+      ],
+      "answer": "Чийгийн эх үүсвэр болох алдагдал, конденсац, агааржуулалтыг эхэлж шийд. Том талбайн хөгц, бохир усны гэмтэл эсвэл амьсгалын зовиуртай бол мэргэжлийн үйлчилгээ ав. Цэвэрлэгээний бодисын заавар ба хамгаалалтыг дага; зүгээр будах нь шалтгааныг арилгахгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-5"
+      }
+    },
+    {
+      "id": "home-6",
+      "category": "home",
+      "title": "Галын аюулгүй байдал",
+      "aliases": [
+        "гал",
+        "утаа",
+        "fire",
+        "гал түймэр"
+      ],
+      "answer": "Гал, их утаа гарвал эд зүйл авах гэж сааталгүй аюулгүй гарч, бусдад мэдэгдээд яаралтай тусламж дууд. Монголд галын дуудлагын 101 дугаарыг ашиглаж болно. Шатаж буй тос болон цахилгаанд ус бүү хий; эрсдэлтэй галтай өөрөө тэмцэхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-6"
+      }
+    },
+    {
+      "id": "home-7",
+      "category": "home",
+      "title": "Нүүхэд бэлтгэх",
+      "aliases": [
+        "нүүх",
+        "moving",
+        "nuuh"
+      ],
+      "answer": "Өрөө тус бүрээр хайрцгаа тэмдэглэж, эхний өдөр хэрэглэх зүйлсээ тусдаа бэлд. Эвдрэх эд зүйлээ хамгаалж, цахилгаан/усны заалт ба байрны байдлыг баримтжуул. Түрээс, үйлчилгээ, хаягийн өөрчлөлтийн ажлыг хугацаатай жагсаа.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-7"
+      }
+    },
+    {
+      "id": "home-8",
+      "category": "home",
+      "title": "Тасалгааны ургамал",
+      "aliases": [
+        "ургамал",
+        "тасалгааны цэцэг",
+        "plant"
+      ],
+      "answer": "Ургамлын төрөл, гэрлийн хэрэгцээ, хөрсний чийгийг шалгаж усал. Ус зайлуулах нүхтэй сав хэрэглэж, тогтсон өдөр сохроор услахын оронд хөрсийг үз. Гэрийн тэжээвэр амьтан эсвэл хүүхэдтэй бол ургамлын хоруу чанарыг шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "home-8"
+      }
+    },
+    {
+      "id": "family-1",
+      "category": "family",
+      "title": "Хүүхэдтэйгээ ярилцах",
+      "aliases": [
+        "хүүхэдтэй ярилцах",
+        "parenting",
+        "эцэг эх"
+      ],
+      "answer": "Насанд нь тохирсон энгийн үг хэрэглэж, ярьж дуусахыг нь хүлээ. Мэдрэмжийг нь нэрлэж хүлээн зөвшөөрөөд, зөвшөөрөх үйлдэл ба хязгаарыг тайлбарла. Айдас, алдааг нь шоолохоос зайлсхийж, тусламж хүсэж болдгийг ойлгуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-1"
+      }
+    },
+    {
+      "id": "family-2",
+      "category": "family",
+      "title": "Хүүхдийн хичээлийн дадал",
+      "aliases": [
+        "гэрийн даалгавар",
+        "хүүхдийн хичээл",
+        "homework"
+      ],
+      "answer": "Тайван орчин, тогтмол богино цаг, жижиг зорилго гарга. Хүүхдийн өмнөөс бодохын оронд “Юу ойлгосон бэ, хаана гацав?” гэж асуу. Хичээл ба амралтын завсарлага өгч, бэрхшээл удаан үргэлжилбэл багштай нь ярилц.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-2"
+      }
+    },
+    {
+      "id": "family-3",
+      "category": "family",
+      "title": "Гэр бүлийн төсөв",
+      "aliases": [
+        "гэр бүлийн мөнгө",
+        "family budget"
+      ],
+      "answer": "Нийт орлого, тогтмол төлбөр, хүүхэд/эрүүл мэнд, хуримтлалын зорилгоо хамт ярилц. Хэн ямар төлбөр хариуцах, том худалдан авалтыг яаж шийдэхээ тохир. Буруутгахаас илүү тоо баримт, хамтын зорилгод төвлөр.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-3"
+      }
+    },
+    {
+      "id": "family-4",
+      "category": "family",
+      "title": "Хүүхдийн аюулгүй орчин",
+      "aliases": [
+        "хүүхдийн аюулгүй байдал",
+        "baby proof"
+      ],
+      "answer": "Эм, бодис, жижиг залгих зүйл, хурц ба халуун эдийг хүүхдийн хүрэхгүй газар хадгал. Унаж болох тавилга, цонх, шат, усны ойролцоох эрсдэлийг шалга. Хамгаалах хэрэгсэл нь насанд хүрсэн хүний хараа хяналтыг орлохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-4"
+      }
+    },
+    {
+      "id": "family-5",
+      "category": "family",
+      "title": "Ахмад настанд туслах",
+      "aliases": [
+        "ахмад",
+        "настанд",
+        "elder care"
+      ],
+      "answer": "Тухайн хүний хүсэл, бие даах боломжийг хүндэтгэж, эмчийн үзлэг, хөдөлгөөн, хоол, холбоо харилцаанд дэмжлэг үзүүл. Гэрийн унах эрсдэл болох сул хивс, гэрэл муутай хэсгийг зас. Эмийн өөрчлөлт, ухаан санаа огцом өөрчлөгдөхийг мэргэжлийн хүнээр үнэлүүл.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-5"
+      }
+    },
+    {
+      "id": "family-6",
+      "category": "family",
+      "title": "Тэжээвэр амьтан арчлах",
+      "aliases": [
+        "тэжээвэр амьтан",
+        "нохой",
+        "муур",
+        "pet"
+      ],
+      "answer": "Төрөл, насанд тохирсон хоол, цэвэр ус, хөдөлгөөн, аюулгүй орчин бэлд. Вакцин, шимэгчийн хамгаалалт, эрүүл мэндийн төлөвлөгөөг малын эмчтэй тохир. Хүний эмийг амьтанд дур мэдэн өгч болохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-6"
+      }
+    },
+    {
+      "id": "family-7",
+      "category": "family",
+      "title": "Нярай хүүхдийн арчилгаа",
+      "aliases": [
+        "нярай",
+        "newborn",
+        "нялх"
+      ],
+      "answer": "Нярайг унтуулахдаа нуруугаар нь, хатуу тэгш унтлагын гадаргууд, сул дэр/хөнжилгүй байрлуул. Хөхөлт/хооллолт, живх, биеийн байдлын өөрчлөлтийг анзаар. Халууралт, амьсгалын хүндрэл, хөхөхгүй болох, сулрах үед эмчтэй яаралтай холбогд; энэ нь хувьчилсан зөвлөгөө биш.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-7"
+      }
+    },
+    {
+      "id": "family-8",
+      "category": "family",
+      "title": "Гэр бүлийн хүчирхийлэлд тусламж",
+      "aliases": [
+        "гэр бүлийн хүчирхийлэл",
+        "зодуулсан",
+        "domestic violence"
+      ],
+      "answer": "Хүчирхийлэл таны буруу биш. Боломжтой бол аюулгүй газар очиж, итгэдэг хүн болон орон нутгийн хамгааллын үйлчилгээтэй холбогд. Шууд аюултай үед Монголд цагдаагийн 102 дугаарт залгаж болно; хүүхдийн тусламжийн 108 мөн бий. Төхөөрөмж тань хянагддаг бол аюулгүй төхөөрөмжөөс тусламж хай.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "family-8"
+      }
+    },
+    {
+      "id": "science-1",
+      "category": "science",
+      "title": "Хувь бодох",
+      "aliases": [
+        "хувь",
+        "percent",
+        "хувь тооцох"
+      ],
+      "answer": "Тооны p хувийг олохдоо тоо × p ÷ 100 гэж бодно. Жишээ: 200-ийн 15% = 30. Өсөлтийн хувь = (шинэ − хуучин) ÷ хуучин × 100; хуучин утга 0 бол энэ томьёо хэрэглэгдэхгүй. “200-ийн 15%” гэж бичвэл бот тооцоолж чадна.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-1"
+      }
+    },
+    {
+      "id": "science-2",
+      "category": "science",
+      "title": "Хөнгөлөлт тооцох",
+      "aliases": [
+        "хөнгөлөлт",
+        "discount",
+        "h ungulult"
+      ],
+      "answer": "Хөнгөлөлтийн дүн = анхны үнэ × хувь ÷ 100. Төлөх үнэ = анхны үнэ − хөнгөлөлтийн дүн. Жишээ: 100,000 төгрөгийн бараа 20% хямдарвал 80,000 төгрөг төлнө; нэмэлт шимтгэл тусдаа байж болно.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-2"
+      }
+    },
+    {
+      "id": "science-3",
+      "category": "science",
+      "title": "Дундаж бодох",
+      "aliases": [
+        "дундаж",
+        "average",
+        "dundaj"
+      ],
+      "answer": "Арифметик дундажийг бүх тооны нийлбэрийг тооны ширхэгт хувааж олно. Жишээ: 2, 4, 9-ийн дундаж = 15 ÷ 3 = 5. Хэт өндөр/бага утга дунджид нөлөөлдөг тул заримдаа медиан буюу эрэмбэлсэн цувааны голын утгыг хамт хардаг.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-3"
+      }
+    },
+    {
+      "id": "science-4",
+      "category": "science",
+      "title": "Талбай ба периметр",
+      "aliases": [
+        "талбай",
+        "периметр",
+        "area",
+        "perimeter"
+      ],
+      "answer": "Тэгш өнцөгтийн талбай = урт × өргөн, периметр = 2 × (урт + өргөн). 3 м × 4 м өрөөний талбай 12 м², периметр 14 м. Талбайн нэгж квадрат байдаг тул уртын нэгжтэй андуурч болохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-4"
+      }
+    },
+    {
+      "id": "science-5",
+      "category": "science",
+      "title": "Хэмжих нэгж хөрвүүлэх",
+      "aliases": [
+        "нэгж",
+        "unit",
+        "хөрвүүлэх",
+        "килограмм",
+        "километр"
+      ],
+      "answer": "1 км = 1000 м, 1 м = 100 см, 1 кг = 1000 г, 1 л = 1000 мл. Талбайд 1 м² = 10,000 см². “2.5 км м” эсвэл “500 г кг” гэж бичвэл дэмждэг урт, жин, эзлэхүүний нэгжүүдийг бодитоор хөрвүүлнэ.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-5"
+      }
+    },
+    {
+      "id": "science-6",
+      "category": "science",
+      "title": "Усны эргэлт",
+      "aliases": [
+        "усны эргэлт",
+        "water cycle"
+      ],
+      "answer": "Нарны дулаанаар ус ууршиж, агаар дахь усны уур хөрөхөд үүлний дусал/мөсөн талст үүснэ. Хур тунадас газар буугаад гадаргын урсац, газрын доорх ус эсвэл дахин ууршилтаар эргэлтэд орно. Энэ нь ус шинээр бий болгох бус байршил, төлөвийг өөрчилдөг үйл явц юм.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-6"
+      }
+    },
+    {
+      "id": "science-7",
+      "category": "science",
+      "title": "Нарны аймаг",
+      "aliases": [
+        "нарны аймаг",
+        "гариг",
+        "solar system",
+        "planet"
+      ],
+      "answer": "Нарны аймгийн найман гариг нь Буд, Сугар, Дэлхий, Ангараг, Бархасбадь, Санчир, Тэнгэрийн ван, Далайн ван. Нар нь од, Дэлхий нь түүнийг тойрдог гариг. Плутон одой гаригийн ангилалд ордог.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-7"
+      }
+    },
+    {
+      "id": "science-8",
+      "category": "science",
+      "title": "Цахилгааны суурь",
+      "aliases": [
+        "цахилгаан гэж",
+        "вольт",
+        "ампер",
+        "electricity"
+      ],
+      "answer": "Хүчдэл нь вольт, гүйдэл нь ампер, чадал нь ваттаар хэмжигдэнэ. Энгийн тогтмол гүйдлийн хэлхээнд чадал = хүчдэл × гүйдэл. Гэрийн цахилгааны засварыг мэргэжилгүйгээр оролдохгүй; тооцооны мэдлэг нь аюулгүй ажиллах эрхийг орлохгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "science-8"
+      }
+    },
+    {
+      "id": "public-1",
+      "category": "public",
+      "title": "E-Mongolia ашиглах",
+      "aliases": [
+        "e mongolia",
+        "emongolia",
+        "и монголиа"
+      ],
+      "answer": "Төрийн үйлчилгээг e-mongolia.mn албан сайт эсвэл албан апп-аас шалга. Хэрэгтэй үйлчилгээний нэрээр хайж, шаардлага, төлбөр, олгох хэлбэрийг унш. Нэвтрэх код, хувийн мэдээллээ энэ чатад бүү явуул; бот таны өмнөөс төрийн системд нэвтрэхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-1"
+      }
+    },
+    {
+      "id": "public-2",
+      "category": "public",
+      "title": "Иргэний үнэмлэхийн үйлчилгээ",
+      "aliases": [
+        "иргэний үнэмлэх",
+        "үнэмлэх гээгдсэн",
+        "id card"
+      ],
+      "answer": "Шинээр авах, гээгдүүлсэн эсвэл сольж авах нөхцөл өөр тул Улсын бүртгэл болон төрийн үйлчилгээний албан сувгаас шаардлагыг шалга. Хувийн мэдээлэл, баримтын зургаа танихгүй хүнд илгээхгүй. Энэ бот одоогийн материалын жагсаалт, хураамжийг баталгаажуулах холболтгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-2"
+      }
+    },
+    {
+      "id": "public-3",
+      "category": "public",
+      "title": "Татварын мэдээлэл",
+      "aliases": [
+        "татвар",
+        "tax",
+        "ebarimt"
+      ],
+      "answer": "Татварын төрөл, бүртгэл, тайлангийн хугацаа нь таны үйл ажиллагаа ба нөхцөлөөс хамаарна. Татварын албан байгууллага болон ebarimt.mn зэрэг албан сувгаас шинэчлэгдсэн мэдээлэл ав. Энэ бот таны татварын өр, буцаан олголтын төлөвийг харахгүй, хувьчилсан татварын дүгнэлт гаргахгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-3"
+      }
+    },
+    {
+      "id": "public-4",
+      "category": "public",
+      "title": "Нийгмийн даатгал",
+      "aliases": [
+        "нийгмийн даатгал",
+        "ndaatgal",
+        "social insurance"
+      ],
+      "answer": "Шимтгэл, тэтгэвэр/тэтгэмжийн нөхцөл, бүртгэлийг нийгмийн даатгалын албан байгууллага эсвэл төрийн үйлчилгээний сувгаас шалга. Ажилласан хугацаа, даатгалын төрөл, баримтаас эрх хамаардаг. Энд регистр, нууц мэдээллээ битгий оруул; одоогийн хувь хэмжээг албан эх сурвалжаар нягтал.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-4"
+      }
+    },
+    {
+      "id": "public-5",
+      "category": "public",
+      "title": "Гэрээ унших",
+      "aliases": [
+        "гэрээ",
+        "contract",
+        "geree"
+      ],
+      "answer": "Талууд, хийх ажил, үнэ, хугацаа, хариуцлага, цуцлалт, маргаан шийдвэрлэх заалтыг унш. Хоосон зай, ойлгомжгүй нэмэлт, аман амлалтыг бичгээр тодруул. Их дүнтэй эсвэл эрхэд хүчтэй нөлөөлөх гэрээг хуульчаар хянуул; энэ бол ерөнхий мэдээлэл.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-5"
+      }
+    },
+    {
+      "id": "public-6",
+      "category": "public",
+      "title": "Өргөдөл бичих",
+      "aliases": [
+        "өргөдөл",
+        "application letter",
+        "urgudul"
+      ],
+      "answer": "Хэнд, хэнээс гэдгийг бичээд асуудал, хүсэлт, үндэслэлээ товч тайлбарла. Огноо, холбоо барих арга, шаардлагатай хавсралт, гарын үсгийг оруул. Жишээ: “… шалтгаанаар … хүсэлтийг шийдвэрлэж өгнө үү.” Нууц баримтаа олон нийтийн чатад хавсаргахгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-6"
+      }
+    },
+    {
+      "id": "public-7",
+      "category": "public",
+      "title": "Хэрэглэгчийн эрх",
+      "aliases": [
+        "хэрэглэгчийн эрх",
+        "consumer rights"
+      ],
+      "answer": "Бараа/үйлчилгээний нөхцөл, төлбөрийн баримт, харилцсан чат, асуудлын нотолгоог хадгал. Эхлээд борлуулагчийн албан сувгаар хүссэн шийдлээ тодорхой бич. Шийдэгдэхгүй бол холбогдох хэрэглэгчийн эрхийн байгууллага эсвэл хуульчаас одоогийн журмын талаар лавла.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-7"
+      }
+    },
+    {
+      "id": "public-8",
+      "category": "public",
+      "title": "Хууль эрх зүйн мэдээлэл",
+      "aliases": [
+        "хууль",
+        "эрх зүй",
+        "legal",
+        "law"
+      ],
+      "answer": "Хуулийн хүчинтэй эх, нэмэлт өөрчлөлтийг legalinfo.mn болон холбогдох байгууллагын албан сувгаас шалга. Хэрэг бүрийн баримт, хугацаа, харьяалал өөр тул энэ бот эцсийн эрх зүйн дүгнэлт гаргахгүй. Эрхээ алдах хугацаатай асуудал бол хуульчид цаг алдалгүй ханд.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "public-8"
+      }
+    },
+    {
+      "id": "culture-1",
+      "category": "culture",
+      "title": "Талархлын захидал",
+      "aliases": [
+        "талархал",
+        "баярлалаа гэж",
+        "thank you letter"
+      ],
+      "answer": "Загвар: “Сайн байна уу, [нэр]. [Тусалсан зүйл]-д тань баярлалаа. Таны дэмжлэгээр [бодит үр дүн] боломжтой боллоо. Цаг зав, сэтгэл гаргасанд талархаж байна. Хүндэтгэсэн, [нэр].” Хаалттай хэсгийг бодит мэдээллээр солиорой.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-1"
+      }
+    },
+    {
+      "id": "culture-2",
+      "category": "culture",
+      "title": "Төрсөн өдрийн мэндчилгээ",
+      "aliases": [
+        "төрсөн өдөр",
+        "birthday",
+        "мэндчилгээ"
+      ],
+      "answer": "“Төрсөн өдрийн мэнд хүргэе! Эрүүл энх, урам зориг, сайхан дурсамжаар дүүрэн жил байх болтугай. Зорьсон бүхэн тань алхам алхмаар биелэхийг хүсье.” Ойр дотнын хүнд бол хамтын нэг сайхан дурсамж нэмж хувийн болго.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-2"
+      }
+    },
+    {
+      "id": "culture-3",
+      "category": "culture",
+      "title": "Уучлалт хүсэх",
+      "aliases": [
+        "уучлалт",
+        "уучлаарай",
+        "apology"
+      ],
+      "answer": "Юу хийснээ тодорхой нэрлэж, нөлөөг нь хүлээн зөвшөөр. “Би … хийсэн нь танд … нөлөөлснийг ойлгож байна. Уучлаарай. Үүнийг засахын тулд … хийнэ.” Шалтгаанаар бултахын оронд бодит засах алхам хэл.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-3"
+      }
+    },
+    {
+      "id": "culture-4",
+      "category": "culture",
+      "title": "Илтгэл бэлтгэх",
+      "aliases": [
+        "илтгэл",
+        "presentation",
+        "public speaking"
+      ],
+      "answer": "Сонсогчдоос юу ойлгож/хийж гарахыг хүсэж байгаагаа тодорхойл. Эхлэл, 3 гол санаа, дүгнэлт гэсэн бүтэц гаргаж, слайд бүрд нэг санаа тавь. Цагаа хэмжиж чангаар давтаад, эх сурвалжтай тоо баримт ашигла.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-4"
+      }
+    },
+    {
+      "id": "culture-5",
+      "category": "culture",
+      "title": "Монгол бичгийн дадал",
+      "aliases": [
+        "монгол бичиг",
+        "mongol bichig"
+      ],
+      "answer": "Үсгийн эхэн, дунд, адаг хэлбэрийг холбож сураад богино үгсээр давт. Хэвлэмэл болон гар бичмэл жишээг баталгаатай сурах бичигтэй тулга. Энэ бот монгол бичгийн хөрвүүлэлтийн тусгай хөдөлгүүргүй тул дурын текстийг алдаагүй хөрвүүлэх амлалт өгөхгүй.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-5"
+      }
+    },
+    {
+      "id": "culture-6",
+      "category": "culture",
+      "title": "Орчуулгын боломж",
+      "aliases": [
+        "орчуулга",
+        "translate",
+        "translation",
+        "orchuulga"
+      ],
+      "answer": "Энэ бот дурын өгүүлбэрийг автоматаар орчуулах AI-тай холбогдоогүй. Англи хэлний суурь дадал, мэндчилгээний бэлэн жишээ өгч чадна. Албан бичиг, гэрээ, эмнэлгийн орчуулгыг мэргэжлийн орчуулагчаар нягтлуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-6"
+      }
+    },
+    {
+      "id": "culture-7",
+      "category": "culture",
+      "title": "Монголын түүхийн суурь",
+      "aliases": [
+        "монголын түүх",
+        "чингис",
+        "chinggis",
+        "history"
+      ],
+      "answer": "1206 онд Тэмүжин Чингис хаан өргөмжлөгдөж Их Монгол Улс байгуулагдсан гэж түүхийн нийтлэг эх сурвалжид тэмдэглэдэг. Түүхэн үйл явдлыг тухайн цагийн сурвалж, орчин үеийн судалгааг ялган унших нь тустай. Нарийн огноо, маргаантай дүгнэлтийг эрдэм шинжилгээний эх сурвалжаар шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-7"
+      }
+    },
+    {
+      "id": "culture-8",
+      "category": "culture",
+      "title": "Наадмын тухай",
+      "aliases": [
+        "наадам",
+        "naadam"
+      ],
+      "answer": "Монгол наадам нь бөх, хурдан морины уралдаан, сур харваа зэрэг уламжлалт төрлөөрөө танигддаг баяр. Тоглолт, тэмцээний байршил, тасалбар, тухайн жилийн хуваарь өөрчлөгдөж болно. Одоогийн арга хэмжээний мэдээллийг зохион байгуулагчийн албан сувгаас шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "culture-8"
+      }
+    },
+    {
+      "id": "environment-1",
+      "category": "environment",
+      "title": "Хог ангилах",
+      "aliases": [
+        "хог",
+        "дахивар",
+        "recycling"
+      ],
+      "answer": "Орон нутгийн цуглуулах нөхцөлийг шалгаад цаас, шил, хуванцар, металл зэргийг тусгаарла. Савлагааг хоосолж, шаардлагатай бол цэвэрлэж хатаа. Батарей, электрон хаягдал, эм, химийн бодисыг энгийн дахивартай бүү холь.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-1"
+      }
+    },
+    {
+      "id": "environment-2",
+      "category": "environment",
+      "title": "Ус хэмнэх",
+      "aliases": [
+        "ус хэмнэх",
+        "water saving"
+      ],
+      "answer": "Крант гоожиж байгаа эсэхийг шалгаж, шүдээ угаахдаа усаа хаа. Угаалга болон аяга таваг угаах төхөөрөмжийг зөв ачааллаар ажиллуул. Ундны усны чанарыг эрсдэлд оруулахгүйгээр хэрэгцээгүй урсгалыг багасга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-2"
+      }
+    },
+    {
+      "id": "environment-3",
+      "category": "environment",
+      "title": "Агаарын бохирдлоос сэргийлэх",
+      "aliases": [
+        "агаарын бохирдол",
+        "утааны хамгаалалт",
+        "air pollution"
+      ],
+      "answer": "Тухайн газрын агаарын чанарын албан мэдээллийг шалгаж, бохирдол өндөр үед гадаах хүчтэй ачааллыг багасга. Доторх утааны эх үүсвэрийг хязгаарлаж, нөхцөлд тохирсон шүүлтүүр/хамгаалалт ашиглахыг судал. Хүүхэд, жирэмсэн хүн, архаг өвчтэй хүмүүс эмчийн зөвлөгөөг дага.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-3"
+      }
+    },
+    {
+      "id": "environment-4",
+      "category": "environment",
+      "title": "Мод тарих",
+      "aliases": [
+        "мод тарих",
+        "tree planting"
+      ],
+      "answer": "Орон нутгийн уур амьсгал, хөрс, усны боломжид тохирсон төрөл сонго. Суурь байгууламж, шугам сүлжээ, өмчлөлийн нөхцөлийг шалгаж зөвшөөрөлтэй газар тарь. Тарих өдрөөс илүү дараах усалгаа, хамгаалалт, олон жилийн арчилгааг төлөвлө.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-4"
+      }
+    },
+    {
+      "id": "environment-5",
+      "category": "environment",
+      "title": "Газар хөдлөлтийн бэлтгэл",
+      "aliases": [
+        "газар хөдлөлт",
+        "earthquake"
+      ],
+      "answer": "Гэр бүлтэйгээ уулзах газар, холбоо барих төлөвлөгөө, ус/эм/гэрэл зэрэг бэлтгэлээ тохир. Чичирхийлж байхад доош сууж, бат бөх ширээний доор толгой хүзүүгээ хамгаалан барьж хүлээ; цонхноос хол бай. Дараа нь орон нутгийн онцгой байдлын зааврыг дага.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-5"
+      }
+    },
+    {
+      "id": "environment-6",
+      "category": "environment",
+      "title": "Үерийн аюулгүй байдал",
+      "aliases": [
+        "үер",
+        "flood"
+      ],
+      "answer": "Сэрэмжлүүлэг авбал нам дор газраас аюулгүй өндөрлөг рүү шилжиж, албан зааврыг дага. Урсгал ус руу явган болон машинаар бүү ор; гүн, хурд нь харагдсанаас аюултай байж болно. Усанд хүрсэн цахилгаан хэрэгсэлд бүү хүр, ундны усны аюулгүй байдлыг шалга.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-6"
+      }
+    },
+    {
+      "id": "environment-7",
+      "category": "environment",
+      "title": "Өвлийн бэлтгэл",
+      "aliases": [
+        "өвөл",
+        "хүйтэн",
+        "winter"
+      ],
+      "answer": "Давхарлаж хувцаслан толгой, гар, хөлөө дулаалж, нойтон хувцсаа солиорой. Гадаа хол явах бол зам, цаг агаар, холбоо болон нөөц дулаан хэрэгслээ бэлд. Дотор орчинд түлш шатаах төхөөрөмжийн агааржуулалтыг шалгаж, угаарын эрсдэлийг анхаар.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-7"
+      }
+    },
+    {
+      "id": "environment-8",
+      "category": "environment",
+      "title": "Угаарын хийн эрсдэл",
+      "aliases": [
+        "угаар",
+        "нүүрстөрөгчийн дутуу исэл",
+        "carbon monoxide"
+      ],
+      "answer": "Угаар нь үнэр, өнгөгүй тул үнэрээр таних боломжгүй. Түлш шатаах төхөөрөмжтэй газар толгой өвдөх, дотор муухайрах, олон хүн зэрэг сульдах бол боломжтой үед даруй цэвэр агаарт гарч яаралтай тусламж дууд. Дахин дотогш бүү ор; зуух, яндан, агааржуулалтыг мэргэжлийн хүнээр шалгуул.",
+      "scope": "general_knowledge",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/knowledge.js",
+        "topic": "environment-8"
+      }
+    },
+    {
+      "id": "shop-7",
+      "category": "shop",
+      "title": "Бүтээгдэхүүний үнэ",
+      "aliases": [
+        "үнэ",
+        "үнийн",
+        "үнэтэй",
+        "хэдэн төгрөг",
+        "хэдээр",
+        "price",
+        "une",
+        "uniin",
+        "unetei",
+        "hed tugrug",
+        "үнэ хэд",
+        "ямар үнэтэй",
+        "үнэ ханш",
+        "үнийг",
+        "үнээ",
+        "үнэтэй вэ",
+        "хэдэн төгрөгийн",
+        "ямар үнээр",
+        "une hed",
+        "une hansh",
+        "ymar unetei",
+        "yamar unetei",
+        "unii medeelel"
+      ],
+      "answer": "Баталгаажсан үнийн жагсаалт хараахан ороогүй байна. Сонирхсон загварын код/нэр эсвэл Page-ийн нийтлэлийн холбоосоо ажилтанд илгээгээрэй. Материал, хийц, размер, захиалгын нөхцөлөөс үнэ өөр байж болох тул бот таамагласан үнэ хэлэхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "shop-7"
+      },
+      "shortAnswer": "Та аль загварын үнийг сонирхож байна вэ? Нэр эсвэл кодыг нь бичээрэй.",
+      "detailedAnswer": "Таны сонирхсон загварын баталгаажсан үнэ одоогоор надад алга байна.\n\nЗагварын нэр эсвэл код, размер, материалын хүсэлтээ бэлдээд зөвлөхөөс лавлаарай. Үнэ нь хийц, материалаас хамаарах тул таамагласан дүн хэлэхгүй."
+    },
+    {
+      "id": "shop-8",
+      "category": "shop",
+      "title": "Бэлэн байгаа бараа",
+      "aliases": [
+        "бэлэн",
+        "үлдэгдэл",
+        "байгаа юу",
+        "stock",
+        "бараа байгаа",
+        "бэлэн загвар",
+        "belen",
+        "бэлэн байгаа",
+        "бэлэн дээл",
+        "бэлэн хувцас",
+        "барааны үлдэгдэл",
+        "бэлнээр",
+        "худалдаанд байгаа",
+        "belen baigaa",
+        "belen deel",
+        "belen huvtsas",
+        "belen huwtsas",
+        "uldegdel"
+      ],
+      "answer": "Барааны бодит үлдэгдэлтэй холболт хараахан байхгүй. Загвар, өнгө, размер тус бүрийн бэлэн эсэхийг Page-ийн ажилтнаас лавлаарай. Энд асууснаар бараа хадгалах эсвэл захиалга баталгаажихгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "shop-8"
+      },
+      "shortAnswer": "Аль загвар, өнгө, размерын бэлэн байдлыг шалгах вэ?",
+      "detailedAnswer": "Бэлэн байгаа эсэхийг загвар, өнгө, размер тус бүрээр шалгах хэрэгтэй байдаг.\n\nТа сонирхсон загвараа зөвлөхөд хэлж, үлдэгдлийг нь баталгаажуулаарай. Энд асууснаар бараа хадгалагдах эсвэл захиалга батлагдахгүй."
+    },
+    {
+      "id": "clothes-1",
+      "category": "clothes",
+      "title": "Дээлийн загварууд",
+      "aliases": [
+        "дээлийн загвар",
+        "дээл үзэх",
+        "deel",
+        "дээл авах",
+        "deelnii zagvar"
+      ],
+      "answer": "Монголд үйлдвэрлэсэн дээл сонирхож байвал зориулалт, өмсөх хүний нас, размер, хүссэн өнгөө тодорхойлоорой. Page дээрх загварын зураг/кодыг сонгон ажилтнаас материал, үнэ, бэлэн эсэхийг лавлаж болно. Ботод бодит загварын каталог хараахан баталгаажиж ороогүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-1"
+      },
+      "shortAnswer": "Та өдөр тутмын эсвэл баяр ёслолын дээл сонирхож байна уу?",
+      "detailedAnswer": "Дээл сонгоход тань тусалъя. Та өдөр тутмын, баяр ёслолын эсвэл өөр зориулалтын загвар сонирхож байна уу?\n\nТаалагдсан загварын зурагтай бол материал, хийц, размерын хүсэлтээ оёдолчинтой ярилцахад илүү хялбар. Тухайн загварын боломж, үнэ, хугацааг зөвлөх баталгаажуулна."
+    },
+    {
+      "id": "clothes-2",
+      "category": "clothes",
+      "title": "Эмэгтэй дээл сонгох",
+      "aliases": [
+        "эмэгтэй дээл",
+        "эмэгтэй хувцас",
+        "эмэгтэйн",
+        "emegtei deel",
+        "emegtei huvtsas"
+      ],
+      "answer": "Эмэгтэй дээл сонгохдоо цээж, бэлхүүс, ташаа болон хүссэн уртыг хэмжиж, хөдөлгөөнд эвтэй эсэхийг анхаар. Дотор өмсөх хувцас, бүс болон өмсөх гутлын өндрийг бодолцоорой. Энэ нь сонголтын ерөнхий зөвлөгөө; тухайн загварын худалдаанд байгаа эсэхийг ажилтан батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-2"
+      },
+      "shortAnswer": "Эмэгтэй дээлд цээж, бэлхүүс, ташаа, уртаа харгалзаарай. Та ямар зориулалтаар өмсөх вэ?",
+      "detailedAnswer": "Эмэгтэй дээл сонгохдоо цээж, бэлхүүс, ташаа болон хүссэн уртаа харгалзаарай. Бүс, дотор өмсөх хувцас, гутлын өндөр нь суултад нөлөөлдөг.\n\nТаалагдсан загварынхаа зурагтай хэмжээсээ тулгаж зөвлөхөөс асуувал тохирох хийцийг ярилцахад тустай."
+    },
+    {
+      "id": "clothes-3",
+      "category": "clothes",
+      "title": "Эрэгтэй дээл сонгох",
+      "aliases": [
+        "эрэгтэй дээл",
+        "эрэгтэй хувцас",
+        "eregtei deel",
+        "eregtei huvtsas"
+      ],
+      "answer": "Эрэгтэй дээлд мөр, цээж, ханцуй, урт болон бүсэлсэн үеийн хөдөлгөөний сул зайг анхаар. Өмсөх үед сууж, гараа өргөж эвтэй эсэхийг шалга. Яг загвар, материал, үнийг Page-ийн ажилтнаас баталгаажуулна; ерөнхий зөвлөгөө нь бэлэн барааны баталгаа биш.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-3"
+      },
+      "shortAnswer": "Эрэгтэй дээлд мөр, цээж, ханцуйны хэмжээ чухал. Хөдөлгөөнд татахгүй суулт сонгоорой.",
+      "detailedAnswer": "Эрэгтэй дээлд мөр, цээж, ханцуй, урт болон бүсэлсэн үеийн сул зай чухал. Өмсөж үзэхдээ сууж, гараа өргөхөд татахгүй эсэхийг шалгаарай.\n\nТухайн загварын материал, размер, үнийг зөвлөхөөр баталгаажуулаарай."
+    },
+    {
+      "id": "clothes-4",
+      "category": "clothes",
+      "title": "Хүүхдийн дээл сонгох",
+      "aliases": [
+        "хүүхдийн дээл",
+        "хүүхдийн хувцас",
+        "huuhdiin deel",
+        "huuhdiin huvtsas"
+      ],
+      "answer": "Хүүхдийн наснаас илүү бодит өндөр, цээжний хэмжээг ашигла. Хөдөлгөөнд саад болохгүй, хэт урт биш, товч чимэглэл нь бат бөх хийц сонго. Хүүхдийн загвар хийдэг эсэх, бэлэн размер нь Page-ийн ажилтнаар баталгаажина.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-4"
+      },
+      "shortAnswer": "Хүүхдийн өндөр, цээжний хэмжээгээр сонгоорой. Зөвхөн наснаас нь размер тогтоохгүй.",
+      "detailedAnswer": "Хүүхдийн дээлд зөвхөн насыг нь бус, одоогийн өндөр болон цээжний хэмжээг ашиглах нь илүү тохиромжтой. Хөдөлгөөнд саадгүй, хэт урт биш, чимэглэл нь бат бөх хийц сонгоорой.\n\nХүүхдийн тухайн загварыг хийх эсэх, размерын боломжийг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "clothes-5",
+      "category": "clothes",
+      "title": "Өдөр тутмын хувцас сонгох",
+      "aliases": [
+        "өдөр тутмын хувцас",
+        "casual",
+        "udur tutmiin"
+      ],
+      "answer": "Өдөр тутмын хувцсанд арьсанд эвтэй материал, угааж арчлах боломж, хөдөлгөөний сул зайг түрүүлж үз. Өөрийн байнга өмсдөг хувцасны хэмжээг шинэ загварын хүснэгттэй харьцуул. Дэлгүүрийн бодит бэлэн төрлийг Page-ээс шалгаарай.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-5"
+      },
+      "shortAnswer": "Биед эвтэй, арчлахад хялбар материал сонгоорой. Та ямар төрлийн хувцас сонирхож байна вэ?",
+      "detailedAnswer": "Өдөр тутмын хувцсанд биед эвтэй материал, хөдөлгөөний сул зай, арчлахад хялбар байдлыг анхаараарай. Өөрт тань таардаг ижил төрлийн хувцасны хэмжээг харьцуулж болно.\n\nОдоогийн загвар, бэлэн байдлыг зөвлөхөөр шалгуулаарай."
+    },
+    {
+      "id": "clothes-6",
+      "category": "clothes",
+      "title": "Баяр ёслолын дээл",
+      "aliases": [
+        "баярын дээл",
+        "цагаан сарын дээл",
+        "наадмын дээл",
+        "хуримын дээл",
+        "tsagaan sariin deel"
+      ],
+      "answer": "Баяр, ёслолын хувцсаа хугацаанаас өмнө сонгож, материал, өнгө, бүс, гуталтайгаа зохицуул. Захиалгын үйлдвэрлэх ба хүргэлтийн хугацааг тусад нь асуугаарай. Хурим, хосын эсвэл тусгай хийц хийх эсэхийг ажилтан батлах хүртэл боломжтой гэж үзэхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-6"
+      },
+      "shortAnswer": "Баярын хувцсаа хугацаанаас нь өмнө сонгоорой. Ямар баярт, хэзээ өмсөх вэ?",
+      "detailedAnswer": "Баяр ёслолын дээлээ хугацаанаас нь өмнө сонгож, өнгө, материал, бүс, гуталтайгаа зохицуулаарай.\n\nБэлэн загвар авах болон шинээр оёулах хугацаа ялгаатай байж болно. Тусгай хийц, хосын эсвэл хуримын захиалгын боломжийг зөвлөхөөс баталгаажуулаарай."
+    },
+    {
+      "id": "clothes-7",
+      "category": "clothes",
+      "title": "Материал ба доторлогоо",
+      "aliases": [
+        "материал",
+        "даавуу",
+        "торго",
+        "доторлогоо",
+        "material",
+        "daavuu",
+        "торгон"
+      ],
+      "answer": "Шошго болон ажилтнаас гадна материал, доторлогооны найрлага, суналт, зузаан, арчилгааг асуу. “Торго мэт” харагдах нь цэвэр торго гэсэн баталгаа биш. Материалын нэр, хувийн найрлагыг баталгаагүй бол бот зохиож хэлэхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-7"
+      },
+      "shortAnswer": "Гадна даавуу, доторлогооны найрлага болон арчилгааны шошгыг шалгаарай.",
+      "detailedAnswer": "Материал сонгохдоо гадна даавуу, доторлогооны найрлага, зузаан, суналт, арчилгааг хамтад нь асуугаарай.\n\nТорго шиг харагдаж байгаа нь цэвэр торго гэсэн баталгаа биш тул шошго эсвэл баталгаатай тайлбарыг харгалзаарай."
+    },
+    {
+      "id": "clothes-8",
+      "category": "clothes",
+      "title": "Өнгө ба загвар сонгох",
+      "aliases": [
+        "өнгө",
+        "өнгө сонгох",
+        "загвар сонгох",
+        "color",
+        "ungu"
+      ],
+      "answer": "Зориулалт, өөрийн дуртай өнгө, өмсөх бүс/гуталтайгаа зохицуулан сонго. Зурагны гэрэл болон дэлгэцээс өнгө зөрж болох тул бодит гэрэлтэй зураг эсвэл дэлгүүрт үзэх боломжийг лавла. Тодорхой өнгийн бэлэн эсэхийг ажилтнаас шалгана.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "clothes-8"
+      },
+      "shortAnswer": "Дуртай өнгө, өмсөх зориулалтаа хэлээрэй. Дэлгэц дээр өнгө бага зэрэг зөрдөг.",
+      "detailedAnswer": "Өөрийн дуртай өнгө, өмсөх зориулалт, бүс болон гуталтайгаа зохицуулан сонгоорой.\n\nДэлгэц, гэрэлтүүлгээс өнгө зөрж харагддаг тул бодит гэрэлтэй зураг эсвэл биеэр үзэх боломжийг лавлахад тустай. Хүссэн өнгийн бэлэн эсэхийг зөвлөх шалгана."
+    },
+    {
+      "id": "sizes-1",
+      "category": "sizes",
+      "title": "Размер сонгох заавар",
+      "aliases": [
+        "размер сонгох",
+        "размер",
+        "хэмжээ сонгох",
+        "size",
+        "razmer",
+        "хэмжээгээ мэдэхгүй",
+        "размераа",
+        "размераа сонгох",
+        "ямар размер",
+        "размерын хүснэгт",
+        "size chart",
+        "hemjeegee",
+        "razmeraa",
+        "yamar razmer",
+        "ymar razmer"
+      ],
+      "answer": "Өндөр, цээж, бэлхүүс, ташааны тойргоо см-ээр хэмжиж тухайн загварын хэмжээний хүснэгттэй харьцуул. S/M/L нь брэнд, загвар бүрд өөр тул зөвхөн тэмдэглэгээгээр сонгохгүй. Энэ дэлгүүрийн размерын хүснэгт баталгаажих хүртэл бот яг таарах размер амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-1"
+      },
+      "shortAnswer": "Өндөр, цээж, бэлхүүс, ташааны хэмжээсээ см-ээр хэлээрэй. Яг размерыг тухайн загварын хүснэгтээр баталгаажуулна.",
+      "detailedAnswer": "Размер сонгоход тань өндөр, цээж, бэлхүүс, ташааны хэмжээс хэрэгтэй. Хэмжээгээ сантиметрээр авч, тухайн загварын хүснэгттэй харьцуулаарай.\n\nS, M, L тэмдэглэгээ загвар бүрд ялгаатай байж болох тул баталгаажсан хүснэгтгүйгээр яг таарах размер амлахгүй."
+    },
+    {
+      "id": "sizes-2",
+      "category": "sizes",
+      "title": "Цээжний тойрог хэмжих",
+      "aliases": [
+        "цээж",
+        "цээжний тойрог",
+        "бюст",
+        "chest",
+        "tseej"
+      ],
+      "answer": "Зөөлөн метрийг цээжний хамгийн өргөн хэсгээр, нуруугаар хэвтээ орооно. Биеэ хэвийн байлгаж, метрийг чангалалгүй хэмж. Биеийн цээжний тойрог болон хувцсыг дэлгэж хэмжсэн өргөн хоёрыг андуурч болохгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-2"
+      },
+      "shortAnswer": "Цээжний хамгийн өргөн хэсгээр метрээ хэвтээ ороож, чангалалгүй хэмжээрэй.",
+      "detailedAnswer": "Зөөлөн метрийг цээжний хамгийн өргөн хэсэг болон нуруугаар хэвтээ ороож хэмжээрэй. Метрээ чангалалгүй, биеэ хэвийн байлгах нь зөв.\n\nБиеийн цээжний тойрог, хувцсыг дэлгэж хэмжсэн өргөн хоёр өөр хэмжилт гэдгийг анхаараарай."
+    },
+    {
+      "id": "sizes-3",
+      "category": "sizes",
+      "title": "Бэлхүүс хэмжих",
+      "aliases": [
+        "бэлхүүс",
+        "waist",
+        "belhuus"
+      ],
+      "answer": "Бэлхүүсийн байгалийн нарийн хэсгээр метрээ хэвтээ ороож, амьсгалаа хэвийн гаргасан үед хэмж. Гэдсээ хүчээр татахгүй. Хэмжээг см-ээр тэмдэглэж, тухайн загвар хаана бүслэгдэхийг ажилтнаас тодруул.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-3"
+      },
+      "shortAnswer": "Бэлхүүсийн нарийн хэсгээр, гэдсээ таталгүй, хэвийн амьсгалж хэмжээрэй.",
+      "detailedAnswer": "Бэлхүүсийн байгалийн нарийн хэсгээр метрээ хэвтээ ороож, амьсгалаа хэвийн гаргасан үед хэмжээрэй. Гэдсээ хүчээр татах хэрэггүй.\n\nХэмжээгээ сантиметрээр тэмдэглээд тухайн загвар хаана бүслэгдэхийг оёдолчинтой тохироорой."
+    },
+    {
+      "id": "sizes-4",
+      "category": "sizes",
+      "title": "Ташааны тойрог хэмжих",
+      "aliases": [
+        "ташаа",
+        "hip",
+        "tashaa"
+      ],
+      "answer": "Хөлөө ойрхон байрлуулж, ташаа/өгзөгний хамгийн өргөн хэсгээр метрээ хэвтээ орооно. Толинд харах эсвэл хүнээр туслуулбал метр ташуу болохоос сэргийлнэ. Хувцасны сул зайг биеийн хэмжээн дээр дур мэдэн нэмэхгүй, загварын зааврыг асуу.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-4"
+      },
+      "shortAnswer": "Ташаа, өгзөгний хамгийн өргөн хэсгээр метрээ хэвтээ ороож хэмжээрэй.",
+      "detailedAnswer": "Хөлөө ойрхон байрлуулаад ташаа, өгзөгний хамгийн өргөн хэсгээр метрээ хэвтээ ороож хэмжээрэй. Толинд харах эсвэл хүнээр туслуулахад метр ташуу болохоос сэргийлнэ.\n\nСул зайг дур мэдэн нэмэхээс өмнө загварын хэмжилтийн зааврыг лавлаарай."
+    },
+    {
+      "id": "sizes-5",
+      "category": "sizes",
+      "title": "Мөр, ханцуй хэмжих",
+      "aliases": [
+        "мөр",
+        "ханцуй",
+        "sleeve",
+        "shoulder",
+        "hantsui"
+      ],
+      "answer": "Мөр, ханцуйг хэмжих эхлэх/дуусах цэг хийцээс хамаарна. Өөрт таардаг ижил төрлийн хувцсыг дэлгэж хэмжээд ажилтны заавартай тулга. Биеэс эсвэл хувцаснаас хэмжсэн эсэхээ заавал хэл; раглан ба залгаа ханцуйны хэмжилт ижил биш.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-5"
+      },
+      "shortAnswer": "Мөр, ханцуйг хэмжих цэг хийцээс хамаарна. Ямар загварын хэмжээс авах вэ?",
+      "detailedAnswer": "Мөр, ханцуйг хаанаас хаа хүртэл хэмжих нь хийцээс хамаардаг. Өөрт тань таардаг ижил төрлийн хувцсаар харьцуулж, оёдолчны зааврыг дагаарай.\n\nБиеэс эсвэл хувцаснаас хэмжсэн эсэхээ заавал тодруулаарай."
+    },
+    {
+      "id": "sizes-6",
+      "category": "sizes",
+      "title": "Дээлийн урт хэмжих",
+      "aliases": [
+        "дээлийн урт",
+        "урт хэмжих",
+        "deelnii urt"
+      ],
+      "answer": "Өмсөх үед хаана хүрэхийг хүсэж байгаагаа тогтоож, хэмжилтийн эхлэх цэгийг оёдолчинтой тохир. Бүсэлсний дараах суулт, гутлын өндөр, алхахад эвтэй байдлыг бодолц. Мөрнөөс эсвэл хүзүүний сууриас хэмжсэн эсэхийг тодорхой хэл.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-6"
+      },
+      "shortAnswer": "Өмсөх гуталтайгаа хүссэн уртаа тодорхойлоорой. Эхлэх цэгийг оёдолчинтой тохирно.",
+      "detailedAnswer": "Дээлийн хормойг хаана хүргэхийг хүсэж байгаагаа эхлээд шийдээрэй. Бүсэлсний дараах суулт, гутлын өндөр, алхахад эвтэй байдлыг мөн харгалзана.\n\nМөрнөөс үү, хүзүүний сууриас уу гэдгийг оёдолчинтой тохирч байж уртаа хэмжээрэй."
+    },
+    {
+      "id": "sizes-7",
+      "category": "sizes",
+      "title": "Хүүхдийн размер хэмжих",
+      "aliases": [
+        "хүүхдийн размер",
+        "хүүхдийн өндөр",
+        "huuhdiin razmer"
+      ],
+      "answer": "Хүүхдийн одоогийн өндөр, цээж, шаардлагатай бол бэлхүүс/ташааг см-ээр хэмж. Нас бол ойролцоо баримжаа болохоос размерын баталгаа биш. Хэт том эсвэл урт хувцас хөдөлгөөнд саад болж болох тул загварын хэмжээтэй харьцуул.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-7"
+      },
+      "shortAnswer": "Хүүхдийн өндөр, цээж, бэлхүүс, ташааг см-ээр хэмжээрэй. Нас дангаараа хангалтгүй.",
+      "detailedAnswer": "Хүүхдийн одоогийн өндөр, цээж, шаардлагатай бол бэлхүүс болон ташааг сантиметрээр хэмжээрэй. Нас нь зөвхөн ойролцоо баримжаа болдог.\n\nХэт том, урт хувцас хөдөлгөөнд саад болж болох тул тухайн загварын хэмжээг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "sizes-8",
+      "category": "sizes",
+      "title": "Размер таарахгүй бол",
+      "aliases": [
+        "таарахгүй",
+        "томдсон",
+        "багадсан",
+        "солих размер",
+        "taarahgui"
+      ],
+      "answer": "Өмссөн эсэх, шошго, баримт, авсан огноо болон хүссэн размераа бэлдээд ажилтантай холбогд. Солих эсвэл засварлах боломж нь тухайн бараа ба дэлгүүрийн баталгаажсан нөхцөлөөс хамаарна. Бот солих зөвшөөрөл, нэмэлт төлбөр эсвэл хугацаа амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "sizes-8"
+      },
+      "shortAnswer": "Аль хэсгээрээ таарахгүй байгааг хэлээрэй. Засах, солих боломжийг ажилтан баталгаажуулна.",
+      "detailedAnswer": "Размер таараагүй бол авсан огноо, баримт, шошго, барааны байдал болон хүссэн размераа бэлдээд зөвлөхтэй холбогдоорой.\n\nСолих эсвэл тааруулах боломж нь тухайн бараа, баталгаажсан нөхцөлөөс хамаарна. Би эндээс солилт, үнэ эсвэл хугацаа батлах боломжгүй."
+    },
+    {
+      "id": "orders-1",
+      "category": "orders",
+      "title": "Захиалга өгөх",
+      "aliases": [
+        "захиалга өгөх",
+        "захиалах",
+        "захиалга",
+        "zahialga",
+        "zahialah",
+        "order",
+        "захиалга өгье",
+        "захиалмаар",
+        "захиалъя",
+        "яаж захиалах",
+        "захиалга хиймээр",
+        "захиалгаа өгөх",
+        "zahialii",
+        "zahialmaar",
+        "zahialga ugye",
+        "yaj zahialah",
+        "zahialga hiimeer"
+      ],
+      "answer": "Page-ийн ажилтанд загварын код/нийтлэлийн холбоос, өнгө, размер, тоо ширхэгээ бичиж лавлаарай. Ажилтнаар нийт үнэ, бэлэн эсэх, хугацаа, төлбөр/хүргэлтийн нөхцөлийг батлуулсны дараа захиална. Энэ бот бодит захиалгын бүртгэлд холбогдоогүй тул энд бичсэнээр захиалга батлагдахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-1"
+      },
+      "shortAnswer": "Загварын нэр, өнгө, размер, тоо ширхгээ хэлээрэй. Ажилтан батлахаас өмнө захиалга батлагдахгүй.",
+      "detailedAnswer": "Захиалга өгөхдөө сонирхсон загварын нэр эсвэл код, өнгө, размер, тоо ширхэгээ бэлдээрэй.\n\nНийт үнэ, бэлэн байдал, хугацаа, төлбөр болон хүргэлтийн нөхцөлийг зөвлөхтэй тохирч баталгаажуулна. Зөвхөн энэ чатад бичсэнээр захиалга батлагдахгүй."
+    },
+    {
+      "id": "orders-2",
+      "category": "orders",
+      "title": "Захиалгаар оёулах",
+      "aliases": [
+        "захиалгаар",
+        "захиалгын оёдол",
+        "оёулах",
+        "оёх",
+        "oyulah",
+        "oyoh",
+        "дээл оёулах",
+        "дээл хийлгэх",
+        "хувцас хийлгэх",
+        "захиалгат дээл",
+        "оёлгох",
+        "оёолгох",
+        "deel oyulah",
+        "deel hiilgeh",
+        "huwtsas hiilgeh",
+        "huvtsas hiilgeh",
+        "zahialgaar oyoh"
+      ],
+      "answer": "Захиалгат үндэсний хувцас, монгол дээл хийдэг. Өөрийн хүссэн загвар, хэмжээсийн боломжийг ажилтантай ярилцаарай. Зураг, зориулалт, хэмжээс, хүссэн хугацаагаа бэлдээд материал, эсгүүр, тааруулалт, засварын нөхцөлийг бичгээр тохир. Тусгай хийцийн боломж, үнэ, хугацааг ажилтан баталгаажуулна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-2"
+      },
+      "shortAnswer": "Хүссэн загвар, материал, хэмжээс, хэрэгтэй хугацаагаа хэлээрэй. Боломжийг ажилтан баталгаажуулна.",
+      "detailedAnswer": "Бид захиалгат үндэсний хувцас, монгол дээл хийдэг. Та хүссэн загварын зураг, өмсөх зориулалт, хэмжээс, хэрэгтэй огноогоо бэлдээрэй.\n\nМатериал, эсгүүр, өмсгөл болон засварын нөхцөлийг оёдолчинтой ярилцаж, тусгай хийцийн боломж, үнэ, хугацааг баталгаажуулна."
+    },
+    {
+      "id": "orders-3",
+      "category": "orders",
+      "title": "Оёх хугацаа",
+      "aliases": [
+        "хугацаа",
+        "хэд хоног",
+        "үйлдвэрлэх хугацаа",
+        "оёх хугацаа",
+        "hed honog",
+        "хэзээ дуусах",
+        "хэд хоногт",
+        "хэдийд бэлэн болох",
+        "оёх хоног",
+        "хугацааг",
+        "хэзээ авах",
+        "hezee duusah",
+        "hed honogt",
+        "hezee belen boloh",
+        "hezee avah"
+      ],
+      "answer": "Үйлдвэрлэх хугацаа баталгаажиж ороогүй байна. Бэлэн барааны авах/хүргэх хугацаа, шинээр оёх болон тааруулалтын хугацааг тусад нь асуу. Баярын ачаалал, материал, хийцээс хамаарч болох тул бот өдөр амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-3"
+      },
+      "shortAnswer": "Оёх хугацааг загвар, ачааллаас хамаарч тохирно. Хэзээ хэрэгтэй вэ?",
+      "detailedAnswer": "Оёх хугацаа нь загвар, материал, өмсгөл болон тухайн үеийн ачааллаас хамаарна. Одоогоор баталгаажсан хоногийн мэдээлэл надад алга байна.\n\nТа хэрэгтэй огноогоо зөвлөхөд хэлээд үйлдвэрлэх, тааруулах, хүргэх хугацааг тус тусад нь тохироорой."
+    },
+    {
+      "id": "orders-4",
+      "category": "orders",
+      "title": "Хүргэлт асуух",
+      "aliases": [
+        "хүргэлт",
+        "хүргэх",
+        "hurgelt",
+        "delivery",
+        "хүргэлттэй юу",
+        "хүргэлт хийдэг үү",
+        "хүргэдэг үү",
+        "хүргүүлэх",
+        "хүргэлтийн үнэ",
+        "хүргэж өгөх",
+        "hurgelttei",
+        "hurgedeg",
+        "hurguuleh",
+        "hurgeltiin une"
+      ],
+      "answer": "Хүргэлтийн бүс, үнэ, хугацаа хараахан баталгаажиж ороогүй байна. Хот/аймаг, авах аргаа Page-ийн ажилтанд хэлж нөхцөлийг лавла. Хаяг, утас зэрэг хувийн мэдээллээ олон нийтийн чатад бүү бич.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-4"
+      },
+      "shortAnswer": "Та аль дүүрэг эсвэл аймагт хүргүүлэх вэ? Үнэ, хугацааг ажилтан баталгаажуулна.",
+      "detailedAnswer": "Хүргэлтийн бүс, үнэ, хугацааны баталгаажсан мэдээлэл одоогоор алга байна. Та авах хот, аймаг болон хүссэн аргаа зөвлөхөд хэлж нөхцөлийг лавлаарай.\n\nУтас, дэлгэрэнгүй хаягаа олон нийтэд харагдах сэтгэгдэлд бичихгүй байхыг зөвлөе."
+    },
+    {
+      "id": "orders-5",
+      "category": "orders",
+      "title": "Төлбөр төлөх",
+      "aliases": [
+        "төлбөр",
+        "данс",
+        "урьдчилгаа",
+        "payment",
+        "tulbur",
+        "dans",
+        "дансаа",
+        "дансны дугаар",
+        "яаж төлөх",
+        "төлөх арга",
+        "урьдчилгаа төлөх",
+        "dansaa",
+        "dansnii dugaar",
+        "yaj tuluh",
+        "tuluh arga",
+        "uridchilgaa"
+      ],
+      "answer": "Төлбөрийн данс, урьдчилгаа, төлөх нөхцөл хараахан баталгаажиж ороогүй байна. Зөвхөн Page-ийн албан ажилтнаар данс, хүлээн авагч, захиалгын нийт дүнг баталгаажуул. Бот төлбөр хүлээж авахгүй, картын мэдээлэл/нууц код асуухгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-5"
+      },
+      "shortAnswer": "Төлбөрийн данс, нөхцөлийг ажилтан баталгаажуулж байж төлөөрэй.",
+      "detailedAnswer": "Төлбөрийн данс, урьдчилгаа болон төлөх нөхцөлийг манай зөвлөхөөс баталгаажуулаарай. Одоогоор энд баталгаажсан дансны мэдээлэл алга байна.\n\nШилжүүлэхийн өмнө хүлээн авагч, захиалгын нийт дүнг тулгаж шалгаарай. Картын нууц код, нууц үгээ чатад бүү оруулаарай."
+    },
+    {
+      "id": "orders-6",
+      "category": "orders",
+      "title": "Захиалгын төлөв шалгах",
+      "aliases": [
+        "захиалгын төлөв",
+        "захиалга хаана",
+        "явц",
+        "ирсэн үү",
+        "order status",
+        "zahialgiin tuluv",
+        "миний захиалга",
+        "захиалга бэлэн үү",
+        "захиалга гарсан уу",
+        "хувцас бэлэн болсон",
+        "захиалгын явц",
+        "minii zahialga",
+        "zahialga belen uu",
+        "zahialgiin yavts"
+      ],
+      "answer": "Энэ бот захиалгын бодит төлөв харах системтэй холбогдоогүй. Захиалгын дугаар, захиалсан огноо, загварын мэдээллээ Page-ийн ажилтанд өгч лавла. Бот “илгээгдсэн”, “бэлэн болсон” гэж баталгаагүй мэдэгдэхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-6"
+      },
+      "shortAnswer": "Одоогоор захиалгын бодит төлөвийг харах боломжгүй. Захиалгын дугаараа бэлдээд ажилтнаас лавлаарай.",
+      "detailedAnswer": "Захиалгын дугаар, өгсөн огноо, загварын мэдээллээ бэлдээд зөвлөхөөс явцыг нь лавлаарай.\n\nБи энэ чатнаас захиалгын бодит төлөвийг харах боломжгүй тул “бэлэн болсон” эсвэл “илгээсэн” гэж таамаглан хэлэхгүй."
+    },
+    {
+      "id": "orders-7",
+      "category": "orders",
+      "title": "Солих, буцаах нөхцөл",
+      "aliases": [
+        "буцаах",
+        "буцаалт",
+        "солих",
+        "солилт",
+        "refund",
+        "return",
+        "buts aalt",
+        "solih",
+        "солиулж болох",
+        "солилцох",
+        "буцааж болох",
+        "буцаамаар",
+        "мөнгөө буцаах",
+        "soliulj boloh",
+        "butsaaj boloh",
+        "butsaamaar"
+      ],
+      "answer": "Солих/буцаах албан нөхцөл хараахан баталгаажиж ороогүй байна. Захиалгын баримт, авсан огноо, барааны байдал, асуудлын тайлбараа бэлдээд Page-ийн ажилтанд бич. Бот буцаалт зөвшөөрөх эсвэл хугацаа, хураамж зохиож хэлэхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-7"
+      },
+      "shortAnswer": "Солих, буцаах нөхцөлийг худалдан авахаас өмнө ажилтан тохироорой.",
+      "detailedAnswer": "Солих, буцаах баталгаажсан нөхцөл одоогоор надад алга байна. Баримт, авсан огноо, барааны байдал болон асуудлын тайлбараа бэлдээд зөвлөхтэй холбогдоорой.\n\nТаны хүсэлтийг тухайн бараа, нөхцөлд нь тулгуурлан шийдэх тул эндээс буцаалт зөвшөөрөх эсвэл хураамж амлах боломжгүй."
+    },
+    {
+      "id": "orders-8",
+      "category": "orders",
+      "title": "Захиалгаа өөрчлөх, цуцлах",
+      "aliases": [
+        "цуцлах",
+        "өөрчлөх",
+        "cancel",
+        "захиалгаа өөрчлөх"
+      ],
+      "answer": "Өөрчлөх/цуцлах хүсэлтээ ажилтанд аль болох эрт мэдэгдэж, захиалгын дугаар ба өөрчлөх зүйлээ тодорхой бич. Материал авсан, эсгэсэн, үйлдвэрлэж эхэлсэн эсэхээс нөхцөл хамаарч болно. Энэ бот өөрчлөлт, цуцлалт хийдэггүй; ажилтны бичгээр өгсөн баталгааг хүлээ.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "orders-8"
+      },
+      "shortAnswer": "Захиалгын дугаар, өөрчлөх зүйлээ хэлж ажилтан холбогдоорой. Энд бичсэнээр шууд цуцлагдахгүй.",
+      "detailedAnswer": "Захиалгаа өөрчлөх, цуцлах хүсэлтээ зөвлөхөд аль болох эрт мэдэгдээрэй. Захиалгын дугаар болон өөрчлөх зүйлээ тодорхой хэлэхэд тустай.\n\nМатериал авсан, эсгэсэн эсвэл оёж эхэлсэн эсэхээс нөхцөл хамаарч болно. Зөвлөхөөс баталгаажуулах хүртэл өөрчлөлт хийгдсэн гэж үзэхгүй."
+    },
+    {
+      "id": "care-1",
+      "category": "care",
+      "title": "Дээл арчлах",
+      "aliases": [
+        "дээл арчлах",
+        "дээлийн арчилгаа",
+        "deel archlah"
+      ],
+      "answer": "Юуны өмнө шошгоны арчилгааны зааврыг дага. Материал, доторлогоо, хатгамал, чимэглэлээс шалтгаалж угаах арга өөр байдаг. Нарийн хийцтэй дээлээ шууд машинд хийхгүй, үйлдвэрлэгч эсвэл мэргэжлийн цэвэрлэгээнээс тохирох аргыг лавла.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-1"
+      },
+      "shortAnswer": "Шошгын зааврыг дагаж, өмссөний дараа сүүдэрт агааржуулаарай.",
+      "detailedAnswer": "Дээлээ арчлахдаа шошгоны зааврыг хамгийн түрүүнд дагаарай. Материал, доторлогоо, хатгамал, чимэглэлээс шалтгаалж цэвэрлэх арга өөр байдаг.\n\nНарийн хийцтэй дээлээ шууд машинд хийхээс өмнө оёдолчин эсвэл мэргэжлийн цэвэрлэгээнээс тохирох аргыг лавлаарай."
+    },
+    {
+      "id": "care-2",
+      "category": "care",
+      "title": "Хувцас угаах заавар",
+      "aliases": [
+        "хувцас угаах",
+        "угаах",
+        "угаалга",
+        "ugaah",
+        "laundry"
+      ],
+      "answer": "Шошгоны хэм, угаах горим, хуурай цэвэрлэгээний тэмдэглэгээг эхэлж шалга. Өнгөөр ангилж, зөөлөн бодисыг заасан хэмжээгээр хэрэглэ. Дээлийн материал баталгаагүй үед бот бүх загварт ижил хэм, машин угаалгыг зөвлөхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-2"
+      },
+      "shortAnswer": "Шошгын угаах зааврыг эхэлж шалгаарай. Материал нь юу вэ?",
+      "detailedAnswer": "Угаахаасаа өмнө шошго дээрх хэм, горим, хуурай цэвэрлэгээний тэмдэглэгээг шалгаарай. Өнгөөр нь ангилж, бодисыг заасан хэмжээгээр хэрэглэх нь зөв.\n\nМатериал нь тодорхойгүй дээлд нэг ижил угаах хэм, машин угаалгыг санал болгохгүй."
+    },
+    {
+      "id": "care-3",
+      "category": "care",
+      "title": "Торгон хувцас арчлах",
+      "aliases": [
+        "торго арчлах",
+        "торгон дээл угаах",
+        "silk care"
+      ],
+      "answer": "Цэвэр торго эсэх болон шошгоны зааврыг эхэлж баталгаажуул. Ус, үрэлт, бодис, нарны гэрэлд эмзэг байж болох тул далд хэсэгт туршилтгүйгээр толбо арилгах бодис бүү хэрэглэ. Доторлогоо/чимэглэлтэй хийцийг мэргэжлийн цэвэрлэгээгээр шийдэх шаардлагатай байж болно.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-3"
+      },
+      "shortAnswer": "Торгыг үрж, мушгиж, халуунд угаахгүй. Шошгод хуурай цэвэрлэгээ заасан бол мэргэжлийн газар өгнө.",
+      "detailedAnswer": "Торгон хувцасны найрлага, шошгоны арчилгааг эхлээд шалгаарай. Ус, үрэлт, бодис болон нарны гэрэлд эмзэг байж болдог.\n\nТолбо арилгах бодисыг шууд хэрэглэхгүй, далд хэсэгт турших эсвэл мэргэжлийн цэвэрлэгээнээс зөвлөгөө аваарай."
+    },
+    {
+      "id": "care-4",
+      "category": "care",
+      "title": "Индүүдэх заавар",
+      "aliases": [
+        "индүү",
+        "индүүдэх",
+        "ironing",
+        "induudeh"
+      ],
+      "answer": "Шошгоны зөвшөөрсөн хэм, уурын нөхцөлийг дага. Шаардлагатай бол дотор талаас, хамгаалалтын нимгэн даавуугаар индүүдэж, эхлээд далд хэсэгт турш. Хатгамал, наалт, чимэглэл дээр шууд халуун индүү бүү тавь.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-4"
+      },
+      "shortAnswer": "Шошгын заасан хэмээр, дотор талаас нь хамгаалах даавуутай индүүдээрэй.",
+      "detailedAnswer": "Индүүдэхдээ шошгоны зөвшөөрсөн хэм, уурын нөхцөлийг дагаарай. Боломжтой бол дотор талаас, хамгаалалтын нимгэн даавуугаар эхлээд далд хэсэгт туршаарай.\n\nХатгамал, наалт, чимэглэл дээр халуун индүүг шууд тавихгүй байх нь зөв."
+    },
+    {
+      "id": "care-5",
+      "category": "care",
+      "title": "Толбо арилгах",
+      "aliases": [
+        "толбо",
+        "stain",
+        "tolbo"
+      ],
+      "answer": "Шинэхэн толбыг хүчтэй үрэхгүй, цэвэр шингээгч даавуугаар зөөлөн дар. Бодис хэрэглэхээс өмнө материалын зааврыг шалгаж далд хэсэгт турш. Торго, өнгө гардаг, хатгамалтай эсвэл үнэ цэнтэй хувцсыг мэргэжлийн цэвэрлэгээнд өгөх нь тохиромжтой байж болно.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-5"
+      },
+      "shortAnswer": "Толбыг хүчтэй үрэхгүй, халуунд хатаахгүй. Ямар материал дээр, ямар толбо тогтсон бэ?",
+      "detailedAnswer": "Шинэхэн толбыг хүчтэй үрэлгүй, цэвэр шингээгч даавуугаар зөөлөн дараарай. Бодис хэрэглэхийн өмнө материалын зааврыг шалгаж, далд хэсэгт турших хэрэгтэй.\n\nТорго, өнгө гардаг эсвэл чимэглэлтэй хувцсанд мэргэжлийн цэвэрлэгээнээс зөвлөгөө авах нь тохиромжтой."
+    },
+    {
+      "id": "care-6",
+      "category": "care",
+      "title": "Хувцас хадгалах",
+      "aliases": [
+        "хувцас хадгалах",
+        "дээл хадгалах",
+        "хадгалах",
+        "storage"
+      ],
+      "answer": "Цэвэр, бүрэн хуурай хувцсыг чийггүй, нарны шууд тусгалгүй газар хадгал. Хүнд дээлд тохирсон өргөн өлгүүр эсвэл хийцэд тохирсон эвхэлтийг сонгож, чимэглэлийг дарахгүй байлга. Амьсгалдаг уут хэрэглэж, чийг ба шавжийн шинжийг үе үе шалга.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-6"
+      },
+      "shortAnswer": "Бүрэн хуурай, цэвэр хувцсаа наргүй, чийггүй газар хадгалаарай.",
+      "detailedAnswer": "Хувцсаа цэвэр, бүрэн хуурай үед нь чийггүй, нарны шууд тусгалгүй газар хадгалаарай. Хүнд дээлд өргөн өлгүүр эсвэл хийцэд нь тохирсон эвхэлт сонгож, чимэглэлийг дарахгүй байлгаарай.\n\nАмьсгалдаг уут хэрэглэж, чийг болон шавжийн шинжийг үе үе шалгаарай."
+    },
+    {
+      "id": "care-7",
+      "category": "care",
+      "title": "Өнгө гарах, агшихаас сэргийлэх",
+      "aliases": [
+        "өнгө гарах",
+        "агших",
+        "агшсан",
+        "fading",
+        "shrink"
+      ],
+      "answer": "Өнгө болон материалын арчилгааны зааврыг дагаж, зөвшөөрөөгүй халуун ус/хатаагч хэрэглэхгүй. Шинэ барааг бусадтай хамт угаахаас өмнө үйлдвэрлэгчийн зөвлөгөөг шалга. Агшсан хувцсыг хүчээр сунгах нь гэмтээж болох тул ажилтан эсвэл мэргэжлийн цэвэрлэгээнээс асуу.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-7"
+      },
+      "shortAnswer": "Өнгөт хувцсыг тусад нь, шошгын хэмээр угаагаарай. Эхлээд далд хэсэгт өнгө гарах эсэхийг шалгана.",
+      "detailedAnswer": "Өнгө алдалт, агшилтаас сэргийлэхийн тулд шошгоны хэм, угаах болон хатаах зааврыг дагаарай. Зөвшөөрөөгүй халуун ус, хатаагч хэрэглэхгүй байх нь чухал.\n\nАгшсан хувцсыг хүчээр сунгахаас өмнө оёдолчин эсвэл мэргэжлийн цэвэрлэгээнээс асуугаарай."
+    },
+    {
+      "id": "care-8",
+      "category": "care",
+      "title": "Засвар, тааруулалт лавлах",
+      "aliases": [
+        "засвар",
+        "тааруулалт",
+        "богиносгох",
+        "repair",
+        "tailoring"
+      ],
+      "answer": "Ямар хэсгийг өөрчлөх, хэдэн см, ямар хийцтэйг ажилтанд тайлбарла. Эсгүүр, хатгамал, оёдлын нөөцөөс шалтгаалж өөрчлөх боломж хязгаарлагдаж болно. Дэлгүүр засварын үйлчилгээ үзүүлдэг эсэх, үнэ/хугацаа нь одоогоор баталгаажаагүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/shop.js",
+        "topic": "care-8"
+      },
+      "shortAnswer": "Ямар хэсгийг засуулах вэ? Боломж, үнийг зураг болон хувцсыг үзэж байж баталгаажуулна.",
+      "detailedAnswer": "Засахыг хүссэн хэсэг, өөрчлөх хэмжээгээ зөвлөхөд тайлбарлаарай. Эсгүүр, хатгамал, оёдлын нөөцөөс шалтгаалж тааруулах боломж хязгаарлагдаж болно.\n\nМанайх тухайн засварыг хийх эсэх, үнэ, хугацааг хувцсыг үзүүлж баталгаажуулаарай."
+    },
+    {
+      "id": "styles-1",
+      "category": "styles",
+      "title": "Уламжлалт монгол дээл",
+      "aliases": [
+        "уламжлалт дээл",
+        "энгийн монгол дээл",
+        "уламжлалт монгол",
+        "ulamjlalt deel",
+        "ulamjlalt mongol"
+      ],
+      "answer": "Уламжлалт дээлийн загвар сонгохдоо энгэр, зах, ханцуй, хормой, бүсэлсэн үеийн суултыг хамтад нь анхаар. Өмсөх улирал, зориулалтдаа тохирсон материал, доторлогоо сонгоно. Энэ нь загварын ерөнхий тайлбар; Тухайн дэлгүүр тухайн хийцийг хийх боломж, үнэ, хугацааг ажилтнаараа баталгаажуулна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-1"
+      },
+      "shortAnswer": "Уламжлалт дээлд зах, энгэр, бүс, урт нь гол онцлог. Ямар баярт өмсөх вэ?",
+      "detailedAnswer": "Уламжлалт дээл сонгохдоо энгэр, зах, ханцуй, хормой болон бүсэлсэн үеийн суултыг хамтад нь харгалзаарай. Улирал, зориулалтдаа тохирсон материал, доторлогоо сонгох нь чухал.\n\nХүссэн хийцээ оёдолчинтой ярилцаж, хийх боломж, үнэ, хугацааг баталгаажуулаарай."
+    },
+    {
+      "id": "styles-2",
+      "category": "styles",
+      "title": "Орчин үеийн дээл",
+      "aliases": [
+        "орчин үеийн дээл",
+        "модерн дээл",
+        "modern deel",
+        "orchin ueiin deel",
+        "orchin uy iin"
+      ],
+      "answer": "Орчин үеийн дээл нь үндэсний энгэр, зах, чимэглэлийн санааг өөр эсгүүр, урт, өнгөний шийдэлтэй хослуулсан загвар байж болно. Ямар уламжлалт хэсгийг хадгалж, юуг өөрчлөхөө зургаар тодорхойлоорой. Энэ тайлбар нь бэлэн каталог биш; хийх боломжийг ажилтнаас лавлана.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-2"
+      },
+      "shortAnswer": "Орчин үеийн дээлд үндэсний хийцийг хөнгөн, цэвэр загвартай хослуулдаг. Ямар төрлийн суулт хүсэж байна вэ?",
+      "detailedAnswer": "Орчин үеийн дээл нь үндэсний энгэр, зах, чимэглэлийг өөр эсгүүр, урт, өнгөний шийдэлтэй хослуулсан загвар байж болно.\n\nУламжлалт аль хэсгийг хадгалж, юуг өөрчлөхөө зургаар тодруулбал тохиромжтой. Яг тухайн хийцийг хийх боломжийг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "styles-3",
+      "category": "styles",
+      "title": "Богино дээл ба дээлэн даашинз",
+      "aliases": [
+        "богино дээл",
+        "дээлэн даашинз",
+        "дээл даашинз",
+        "bogino deel",
+        "deelen daashinz"
+      ],
+      "answer": "Богино дээл болон дээлэн даашинз сонгохдоо хормойн урт, сууж босох хөдөлгөөн, бүсэлсэн үеийн суултыг шалга. Дангаар өмсөх үү, өмд/юбкатай хослуулах уу гэдгээ урьдчилан шийд. Яг загвар, урт, материалын боломж, үнэ нь Тухайн дэлгүүр ажилтнаар баталгаажина.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-3"
+      },
+      "shortAnswer": "Богино дээл, дээлэн даашинзад урт, хөдөлгөөний сул зайг анхаараарай.",
+      "detailedAnswer": "Богино дээл, дээлэн даашинз сонгохдоо хормойн урт, сууж босох хөдөлгөөн, бүсэлсэн суултыг анхаараарай. Дангаар өмсөх үү, өмд эсвэл юбкатай хослуулах уу гэдгээ урьдчилан шийдвэл тустай.\n\nТаны хүссэн урт, материал, хийцийн боломж болон үнийг зөвлөх баталгаажуулна."
+    },
+    {
+      "id": "styles-4",
+      "category": "styles",
+      "title": "Дан дээл",
+      "aliases": [
+        "дан дээл",
+        "дангаар",
+        "dan deel"
+      ],
+      "answer": "Дан дээл гэж хөвөн, үслэг зэрэг дулаалгын нэмэлтгүй хийцийг нэрлэх нь түгээмэл; доторлогоотой эсэхийг тусад нь тодруулах хэрэгтэй. Материалын зузаан, амьсгалах байдал, өмсөх давхаргаас тохирох улирал хамаарна. Энэ төрлийг хийх эсэх, материал, үнэ, хугацааг ажилтнаас лавлаарай.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-4"
+      },
+      "shortAnswer": "Дан дээл нь нимгэн хийцтэй. Материал, доторлогоо, өмсөх улирлаа хамт харгалзаарай.",
+      "detailedAnswer": "Дан дээл гэж нэмэлт хөвөн, үслэг дулаалгагүй хийцийг нэрлэх нь түгээмэл. Харин доторлогоотой эсэхийг тусад нь тодруулах хэрэгтэй.\n\nМатериалын зузаан, өмсөх давхарга, улирлаа харгалзаад тухайн хийцийг хийх боломж, үнийг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "styles-5",
+      "category": "styles",
+      "title": "Давхар, дулаалгатай дээл",
+      "aliases": [
+        "давхар дээл",
+        "дулаалгатай дээл",
+        "хөвөнтэй дээл",
+        "өвлийн дээл",
+        "хавар намрын дээл",
+        "davhar deel",
+        "duula algatai deel",
+        "uvliin deel"
+      ],
+      "answer": "Сэрүүн улирлын дээлд гадна материал, доторлогоо, дулаалгын төрөл, жин, хөдөлгөөний сул зайг хамтад нь сонго. “Давхар” эсвэл “дулаалгатай” гэдэг нэрээр найрлага, дулаан барилтыг шууд батлахгүй. Дулаалгатай хийц хийх боломж болон яг материалыг Тухайн дэлгүүр ажилтнаас шалгана.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-5"
+      },
+      "shortAnswer": "Дулаалгатай дээлд доторх хувцасны сул зай, жин, дулаалгын найрлага чухал.",
+      "detailedAnswer": "Дулаалгатай дээлд гадна материал, доторлогоо, дулаалгын төрөл, жин болон хөдөлгөөний сул зайг хамтад нь сонгоорой.\n\nЗөвхөн “давхар”, “өвлийн” гэсэн нэрээр дулааныг батлахгүй. Яг материал, хийц, үйлдвэрлэх боломж, үнийг зөвлөхөөс тодруулаарай."
+    },
+    {
+      "id": "styles-6",
+      "category": "styles",
+      "title": "Торгон дээл сонгох",
+      "aliases": [
+        "торгон дээл",
+        "торгоор оёх",
+        "торгон загвар",
+        "torgon deel",
+        "torgoor"
+      ],
+      "answer": "Торго болон торго мэт харагдах даавууны найрлага, зузаан, гялбаа, арчилгаа өөр байдаг. Найрлагын шошго, өнгөний бодит зураг, доторлогоо, гэрэлд харагдах байдлыг шалгаарай. Энэ бот материалыг цэвэр торго гэж таамаглахгүй; бэлэн эсэх, хийц, үнийг ажилтан батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-6"
+      },
+      "shortAnswer": "Торгон дээлд материалын найрлага, зузаан, шошгын арчилгааг шалгаарай.",
+      "detailedAnswer": "Торгон дээл сонирхож байвал материалын бодит найрлага, зузаан, гялбаа, доторлогоо болон арчилгааг хамтад нь асуугаарай. Торго шиг харагдах бүх даавуу цэвэр торго байдаггүй.\n\nТухайн материал, өнгө, хийцийн боломж болон үнийг зөвлөх баталгаажуулна."
+    },
+    {
+      "id": "styles-7",
+      "category": "styles",
+      "title": "Даавуун ба маалинган дээл",
+      "aliases": [
+        "даавуун дээл",
+        "маалинган дээл",
+        "даавуун загвар",
+        "linen deel",
+        "daavuun deel",
+        "maal ingan deel",
+        "maalingan deel"
+      ],
+      "answer": "Даавуун, маалинган гэж нэрлэсэн материалын бодит найрлага, агшилт, үрчийлт, угаах зааврыг шалга. Хөнгөн материалд доторлогоо болон гэрэл нэвтрүүлэх байдал чухал байж болно. Тухайн материалаар дээл хийдэг эсэх, үнэ, боломжийг ажилтнаас лавлах ерөнхий зөвлөгөө юм.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-7"
+      },
+      "shortAnswer": "Даавуун, маалинган материалын үрчийлт, агшилт, арчилгааг сонгохдоо тооцоорой.",
+      "detailedAnswer": "Даавуун, маалинган дээлд материалын найрлага, агшилт, үрчийлт, угаах зааврыг харгалзаарай. Хөнгөн материалд доторлогоо, гэрэл нэвтрүүлэх байдал мөн чухал.\n\nТухайн материалаар оёх боломж, үнийг зөвлөхөөс баталгаажуулаарай."
+    },
+    {
+      "id": "styles-8",
+      "category": "styles",
+      "title": "Хатгамал, чимэглэлтэй дээл",
+      "aliases": [
+        "хатгамалтай дээл",
+        "чимэглэлтэй дээл",
+        "хатгамал",
+        "hatgamaltai deel",
+        "hatgamal"
+      ],
+      "answer": "Хатгамал, чимэглэлийн байрлал, хэмжээ, өнгө, арьсанд хүрэх хэсэг болон арчилгааг сонгохдоо анхаар. Гар эсвэл машин хатгамал, бэлэн эмжээр зэрэг нь хийц ба хөдөлмөрөөр ялгаатай. Загварын зургаа үзүүлж боломж, үнийг баталгаажуулаарай; энэ төрлийн үйлчилгээний жагсаалт баталгаажаагүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "styles-8"
+      },
+      "shortAnswer": "Хатгамал, чимэглэлийн жин, тогтоц, арчилгааг анхаараарай. Ямар зориулалтын загвар хүсэж байна вэ?",
+      "detailedAnswer": "Хатгамал, чимэглэл сонгохдоо байрлал, хэмжээ, өнгө, арьсанд хүрэх хэсэг болон арчилгааг анхаараарай. Гар, машин хатгамал, бэлэн эмжээрийн ажилбар ялгаатай байдаг.\n\nХүссэн зургаа үзүүлж тухайн чимэглэлийг хийх боломж, үнийг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "details-1",
+      "category": "details",
+      "title": "Үндэсний хантааз, ууж",
+      "aliases": [
+        "үндэсний хантааз",
+        "хантааз",
+        "ууж",
+        "hantaaz",
+        "uuj"
+      ],
+      "answer": "Дээл дээр өмсөх хантааз, уужийг сонгохдоо дээлний энгэр, зах, урт, өнгө болон бүсний байрлалтай зохицуул. Дээлтэй хамт өмсөж хэмжүүлэх нь давхаргын суултыг тодруулахад тустай. Тухайн дэлгүүр эдгээр төрлийг оёдог эсэх, загвар, үнэ одоогоор тусдаа баталгаажаагүй тул ажилтнаас лавла.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-1"
+      },
+      "shortAnswer": "Хантааз, уужаа доторх дээлтэйгээ өнгө, урт, суултаар нь зохицуулаарай.",
+      "detailedAnswer": "Хантааз, уужийг дээлний энгэр, зах, урт, өнгө болон бүсний байрлалтай зохицуулан сонгоорой. Дээлтэйгээ хамт өмсөж хэмжүүлэх нь давхаргын суултыг тодруулахад тустай.\n\nМанайх тухайн төрлийг хийх эсэх, материал, үнийг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "details-2",
+      "category": "details",
+      "title": "Үндэсний цамц, хүрэм, хослол",
+      "aliases": [
+        "үндэсний цамц",
+        "үндэсний хүрэм",
+        "үндэсний хослол",
+        "үндэсний загвартай цамц",
+        "undesnii tsamts",
+        "undesnii hurem",
+        "undesnii hoslol"
+      ],
+      "answer": "Үндэсний энгэр, зах, эмжээрийн санаатай цамц/хүрэм/хослолд өдөр тутмын хөдөлгөөн, дотор өмсөх давхарга, бусад хувцастай зохицлыг анхаар. Хүссэн хийцээ зургаар үзүүлж ямар өөрчлөлт хүсэж байгаагаа хэл. Эдгээр нь сонголтын тайлбар; тухайн бүтээгдэхүүний үйлдвэрлэл, үнэ, бэлэн эсэхийг ажилтан батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-2"
+      },
+      "shortAnswer": "Үндэсний цамц, хүрэм, хослолд өмсөх зориулалт, материал, биед суух байдлыг харгалзаарай.",
+      "detailedAnswer": "Үндэсний загвартай цамц, хүрэм, хослолд энгэр, зах, эмжээрээс гадна өдөр тутмын хөдөлгөөн, дотор өмсөх давхаргыг харгалзаарай.\n\nТаалагдсан зургаа үзүүлж хүссэн өөрчлөлтөө тодруулаад, үйлдвэрлэх боломж, үнэ, хугацааг зөвлөхөөр баталгаажуулаарай."
+    },
+    {
+      "id": "details-3",
+      "category": "details",
+      "title": "Зах ба энгэрийн хийц",
+      "aliases": [
+        "захны хийц",
+        "энгэр",
+        "энгэрийн хийц",
+        "зах сонгох",
+        "zahnii hiits",
+        "engeriin hiits"
+      ],
+      "answer": "Захны өндөр, энгэрийн хэлбэр, давхарлал, товчлох байрлал нь харагдах байдал болон өмсөх эвд нөлөөлнө. Бүсэлж, сууж, хүзүүгээ хөдөлгөхөд шахахгүй эсэхийг өмсгөлийн үеэр шалга. Зураг, биеийн хэмжээнд тохирох эсэхийг оёдолчинтой ярилц; бүх хийцийг хийх боломж гэж амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-3"
+      },
+      "shortAnswer": "Зах, энгэрийн хийц нь харагдах байдал, өмсөх эвт нөлөөлнө. Ямар загвар сонирхож байна вэ?",
+      "detailedAnswer": "Захны өндөр, энгэрийн хэлбэр, давхарлал, товчлох байрлал нь харагдах байдал болон өмсөх эвд нөлөөлнө.\n\nБүсэлж суух, хүзүүгээ хөдөлгөхөд шахахгүй эсэхийг өмсгөлийн үед шалгаарай. Таны хүссэн хийцийг хийх боломжийг оёдолчинтой тохироорой."
+    },
+    {
+      "id": "details-4",
+      "category": "details",
+      "title": "Ханцуй, нударганы хийц",
+      "aliases": [
+        "ханцуйны хийц",
+        "нударга",
+        "өргөн ханцуй",
+        "нарийн ханцуй",
+        "hantsuinii hiits",
+        "nudarga"
+      ],
+      "answer": "Ханцуйны өргөн, урт, нударга эсвэл ханцуйвчийн хэлбэрийг ажлын хөдөлгөөн, улирал, хувийн сонголттойгоо тохируул. Гараа өргөж, тохойгоо нугалах үед татахгүй эсэхийг шалгана. Материал, хийц, үнэ болон өөрчлөх боломжийг ажилтан баталгаажуулна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-4"
+      },
+      "shortAnswer": "Ханцуй, нударга нь хөдөлгөөнд саадгүй байх хэрэгтэй. Урт, хийцийг өмсөж тохироорой.",
+      "detailedAnswer": "Ханцуйны урт, өргөн, нударга эсвэл ханцуйвчийг хөдөлгөөн, улирал, өөрийн сонголттойгоо тохируулаарай. Гараа өргөж, тохойгоо нугалахад татахгүй эсэхийг өмсгөлийн үед шалгах нь зөв.\n\nТухайн хийцийн боломж, материал, үнийг зөвлөх баталгаажуулна."
+    },
+    {
+      "id": "details-5",
+      "category": "details",
+      "title": "Бүс ба дээл хослуулах",
+      "aliases": [
+        "бүс",
+        "бүслэх",
+        "торгон бүс",
+        "арьсан бүс",
+        "бүсний өнгө",
+        "bus",
+        "busleh"
+      ],
+      "answer": "Бүсний өргөн, урт, өнгө, материал нь дээлийн хийц болон бүсэлсэн суултад тохирох хэрэгтэй. Хэт чангалж хөдөлгөөн, амьсгалд саад болгохгүй. Бүс нь үнэд багтдаг эсэх, тусад нь зардаг эсэх, өнгө/төрлийн бэлэн байдлыг ажилтнаас лавла; бот дагалдах хэрэгсэл амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-5"
+      },
+      "shortAnswer": "Бүсний өнгө, өргөнийг дээлний материал, хээтэйгээ зохицуулаарай.",
+      "detailedAnswer": "Бүсний өргөн, урт, өнгө, материалыг дээлний хийц болон бүсэлсэн суултад тохируулаарай. Хэт чангалж хөдөлгөөн, амьсгалд саад болгохгүй байх нь чухал.\n\nБүс нь үнэд багтдаг эсэх, тусад нь авах боломж, өнгөний бэлэн байдлыг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "details-6",
+      "category": "details",
+      "title": "Гутал, гоёлтой зохицуулах",
+      "aliases": [
+        "гуталтай хослуулах",
+        "гоёл",
+        "аксессуар",
+        "малгай",
+        "гутал сонгох",
+        "gutal hosluulah",
+        "goyol"
+      ],
+      "answer": "Хувцасны урт, өнгө, зориулалттайгаа гутал болон гоёлын хэмжээг зохицуул. Урт хэмжүүлэхдээ өмсөх гутлаа харгалзаж, хэт хүнд гоёлоор материалыг татахгүй байхыг анхаар. Энэ нь хослуулах зөвлөгөө; гутал, малгай, гоёл худалдаалдаг гэсэн баталгаа биш.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-6"
+      },
+      "shortAnswer": "Дээлээ өмсөх гутал, бүс, гоёлтойгоо хамт сонгоорой. Гутлын өндөр уртад нөлөөлнө.",
+      "detailedAnswer": "Дээлний урт, өнгө, зориулалттайгаа гутал болон гоёлоо зохицуулаарай. Урт хэмжүүлэхдээ өмсөх гутлаа харгалзаж, хэт хүнд гоёлоор материалыг татахгүй байхыг анхаараарай.\n\nЭнэ нь хослуулах зөвлөгөө бөгөөд манайх гутал, малгай, гоёл худалдаалдаг гэсэн баталгаа биш юм."
+    },
+    {
+      "id": "details-7",
+      "category": "details",
+      "title": "Хуримын болон сүйт бүсгүйн үндэсний загвар",
+      "aliases": [
+        "сүйт бүсгүй",
+        "сүйт залуу",
+        "хуримын хувцас",
+        "хуримын хослол",
+        "сүйт бүсгүйн дээл",
+        "hurimiin huvtsas",
+        "suit busgui"
+      ],
+      "answer": "Хуримын хувцсанд хоёр талын өнгө/хийцийн зохицол, ёслолын хөдөлгөөн, урт, дотор давхарга болон өмсгөлийн хуваарийг эрт ярилц. Чимэглэл, тусгай материалын боломж, гүйцэтгэлийн хугацааг ажилтнаас лавла. Энэ төрлийн захиалга авдаг эсэх болон товлосон өдөр амжихыг бот батлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-7"
+      },
+      "shortAnswer": "Хуримын загварын зураг, өнгө, хэрэгтэй өдрөө ажилтан ярилцаарай. Оёх боломжийг баталгаажуулна.",
+      "detailedAnswer": "Хуримын үндэсний загварт хоёр хүний өнгө, хийцийн зохицол, ёслолын хөдөлгөөн, урт, дотор давхаргыг эрт ярилцахад тустай.\n\nТусгай материал, чимэглэл, өмсгөлийн хуваарь болон ийм захиалга авах боломж, хугацааг зөвлөхөөс баталгаажуулаарай."
+    },
+    {
+      "id": "details-8",
+      "category": "details",
+      "title": "Тайз, бүжгийн үндэсний хувцас",
+      "aliases": [
+        "тайзны хувцас",
+        "бүжгийн хувцас",
+        "урлагийн хувцас",
+        "тоглолтын дээл",
+        "taiznii huvtsas",
+        "bujgiin huvtsas"
+      ],
+      "answer": "Тайзны хувцсанд үзүүлбэрийн хөдөлгөөн, гэрэлтүүлэгт харагдах байдал, жин, тогтоц, хурдан солих хэрэгцээг тодорхойл. Идэвхтэй хөдөлгөөнийг өмсгөлийн үеэр шалгах нь тустай. Байгууллага/хамтлагийн тоо, хэмжээ, хугацааг ажилтанд хэлж, ийм захиалга авах эсэхийг баталгаажуулна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/styles.js",
+        "topic": "details-8"
+      },
+      "shortAnswer": "Тайзны хувцсанд хөдөлгөөн, жин, гэрэлтүүлэг, бат бөх тогтоц чухал. Захиалгын боломжийг лавлаарай.",
+      "detailedAnswer": "Тайз, бүжгийн хувцсанд хөдөлгөөн, гэрэлтүүлэгт харагдах байдал, жин, тогтоц, хурдан солих хэрэгцээг тодорхойлоорой. Хөдөлгөөнөө өмсгөлийн үед шалгах нь тустай.\n\nХамтлагийн тоо, хэмжээс, хэрэгтэй хугацаагаа хэлж, ийм захиалга авах боломжийг зөвлөхөөр баталгаажуулаарай."
+    },
+    {
+      "id": "salon-1",
+      "category": "salon",
+      "title": "Оёдлын зөвлөгөөний цаг авах",
+      "aliases": [
+        "цаг авах",
+        "урьдчилж цаг",
+        "очиж зөвлөх",
+        "салонд очих",
+        "tsag avah",
+        "salond ochih",
+        "уулзах цаг",
+        "хэмжилтийн цаг",
+        "цаг товлох",
+        "хэмжээ авах цаг",
+        "hemjiltiin tsag",
+        "tsag tovloh"
+      ],
+      "answer": "Page-ийн ажилтнаас загвар, материал ярилцах эсвэл хэмжилт авах цаг боломжтой эсэхийг лавлаарай. Очих зорилго, боломжтой өдөр/цагаа хэлж ажилтны баталгааг ав. Энэ бот цагийн хуваарьтай холбогдоогүй тул энд бичсэнээр цаг захиалагдахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-1"
+      },
+      "shortAnswer": "Ямар загвар оёулах, хэзээ ирэхээ хэлээд ажилтнаас цаг лавлаарай.",
+      "detailedAnswer": "Салонд ирж загвар, материал ярилцах эсвэл хэмжилт авах бол боломжтой өдөр, цагаа зөвлөхөд хэлээрэй.\n\nОчих цагаа ажилтнаар баталгаажуулсны дараа ирэх нь тохиромжтой. Энэ чатанд бичсэнээр цаг автоматаар товлогдохгүй."
+    },
+    {
+      "id": "salon-2",
+      "category": "salon",
+      "title": "Өөрийн даавуугаар оёулах",
+      "aliases": [
+        "өөрийн даавуу",
+        "өөрийн материал",
+        "даавуу авчирч",
+        "материалаа авчирч",
+        "даавуугаа",
+        "uuriin daavuu",
+        "uuriin material",
+        "даавуугаа авчрах",
+        "материалаа авчрах",
+        "даавуутайгаа очих",
+        "өөрийн даавуутай",
+        "daavuugaa avchrah",
+        "materialaa avchrah",
+        "uuriin daavuutai"
+      ],
+      "answer": "Өөрийн материалаар захиалга авдаг эсэхийг ажилтнаас эхэлж лавлаарай. Даавууны төрөл, өргөн, урт, зураг болон хүссэн загвараа үзүүлж хүрэлцэх эсэхийг оёдолчноор шалгуулна. Материалын далд гэмтэл, агшилт, нэмэлт материалын хариуцлагыг урьдчилан бичгээр тохир; энэ боломж баталгаажаагүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-2"
+      },
+      "shortAnswer": "Даавууны төрөл, хэмжээ, хүссэн загвараа ажилтан хэлж боломжийг нь лавлаарай.",
+      "detailedAnswer": "Өөрийн даавуугаар оёулах боломжийг эхлээд зөвлөхөөс лавлаарай. Даавууны төрөл, өргөн, урт болон хүссэн загварынхаа зургийг бэлдвэл хүрэлцэх эсэхийг шалгахад тустай.\n\nМатериалын агшилт, гэмтэл, нэмэлт орцын нөхцөлийг захиалга эхлэхээс өмнө тохироорой."
+    },
+    {
+      "id": "salon-3",
+      "category": "salon",
+      "title": "Хэдэн метр даавуу хэрэгтэй вэ",
+      "aliases": [
+        "хэдэн метр",
+        "даавууны хэмжээ",
+        "даавуу хүрэх",
+        "hed met r",
+        "heden metr",
+        "daavuunii hemjee"
+      ],
+      "answer": "Материалын хэрэгцээ нь хувцасны загвар, размер, урт, даавууны өргөн, хээний чиглэл, агшилтаас хамаарна. Зөвхөн өндөр/жин хэлснээр яг метр тогтоохгүй. Даавуу авахаас өмнө загварын зураг ба даавууны өргөнийг оёдолчинд өгч эсгүүрт тохирох тооцоо гаргуулаарай.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-3"
+      },
+      "shortAnswer": "Загвар, размер, даавууны өргөнөөс метр нь хамаарна. Эсгүүрээ тохирохоос өмнө даавуу бүү аваарай.",
+      "detailedAnswer": "Даавууны хэрэгцээ нь загвар, размер, урт, даавууны өргөн, хээний чиглэл, агшилтаас хамаарна. Зөвхөн өндөр, жингээр яг метр тогтоохгүй.\n\nДаавуугаа авахаасаа өмнө загварын зураг болон даавууны өргөнийг оёдолчинд өгч тооцоог нь гаргуулаарай."
+    },
+    {
+      "id": "salon-4",
+      "category": "salon",
+      "title": "Зурагтай загвараар оёулах",
+      "aliases": [
+        "зургаар оёх",
+        "зураг шиг",
+        "зураг үзүүлж",
+        "яг адилхан",
+        "загварын зураг",
+        "zuragaar oyoh",
+        "zurag shig"
+      ],
+      "answer": "Урд, ар, хажуу талаас харагдах зураг болон таалагдсан хийцийн дэлгэрэнгүйг ажилтанд үзүүлээрэй. Зургаас материал, дотор хийц, хэмжээ бүрэн харагдахгүй тул яг ижил үр дүн амлах боломжгүй. Хийх боломж, ялгаатай болох хэсэг, материал, үнийг оёдолчинтой тохирсны дараа захиалгаа батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-4"
+      },
+      "shortAnswer": "Зурагтай загварын материал, хийц, боломжийг оёдолчинтой ярилцана. Яг адил болно гэж урьдчилан амлахгүй.",
+      "detailedAnswer": "Таалагдсан загварынхаа урд, ар, хажуу талаас харагдах зургийг бэлдээрэй. Яг аль хийц, хэсгийг хүсэж байгаагаа тодруулбал ярилцахад илүү ойлгомжтой.\n\nЗургаас материал, дотор хийц бүрэн харагдахгүй тул яг ижил үр дүн амлах боломжгүй. Хийх боломж, үнэ, хугацааг оёдолчин баталгаажуулна."
+    },
+    {
+      "id": "salon-5",
+      "category": "salon",
+      "title": "Хосын болон гэр бүлийн ижилсэл",
+      "aliases": [
+        "хос дээл",
+        "хосын дээл",
+        "гэр бүлийн ижил",
+        "ижилсэл",
+        "hos deel",
+        "hosiin deel"
+      ],
+      "answer": "Хэдэн хүнд, ямар зориулалтаар, хэдийд хэрэгтэйг ажилтанд хэлээрэй. Хүн бүрийн хэмжээс болон өнгө/хийцийн тохирлыг тусад нь ярилцаж, ижил материал хүрэлцэх эсэхийг шалгуул. Хосын болон гэр бүлийн захиалга авдаг эсэх, нийт үнэ, хугацаа одоогоор баталгаажаагүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-5"
+      },
+      "shortAnswer": "Хэдэн хүний, ямар баярт зориулсан ижилсэл вэ? Хэмжээс, хугацаа, боломжийг хамт тохирно.",
+      "detailedAnswer": "Хосын эсвэл гэр бүлийн ижилсэл сонирхож байвал хэдэн хүнд, ямар зориулалтаар, хэдийд хэрэгтэйг зөвлөхөд хэлээрэй. Хүн бүрийн хэмжээс, өнгө, хийцийг тусад нь тохирох хэрэгтэй.\n\nИжил материал хүрэлцэх эсэх болон ийм захиалга авах боломж, нийт үнийг баталгаажуулаарай."
+    },
+    {
+      "id": "salon-6",
+      "category": "salon",
+      "title": "Олон тооны болон байгууллагын захиалга",
+      "aliases": [
+        "олноор",
+        "олон тоо",
+        "байгууллагын захиалга",
+        "дүрэмт хувцас",
+        "бөөнөөр",
+        "olnoor",
+        "baiguullagiin zahialga"
+      ],
+      "answer": "Тоо ширхэг, размерын задаргаа, загвар, материалын шаардлага, лого, хүлээлгэх хугацаагаа бэлдээрэй. Ажилтнаас хүчин чадал, туршилтын загвар, төлбөр, үе шаттай хүлээлцэх боломжийг лавла. Энэ бот байгууллагын захиалга, хөнгөлөлт эсвэл гэрээний нөхцөл батлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-6"
+      },
+      "shortAnswer": "Тоо ширхэг, загвар, хэмжээс, хэрэгтэй хугацаагаа хэлээд үнийн санал лавлаарай.",
+      "detailedAnswer": "Байгууллагын захиалгад тоо ширхэг, размерын задаргаа, загвар, материал, лого, хүлээлгэх огноогоо бэлдээрэй.\n\nТуршилтын загвар, үйлдвэрлэлийн боломж, төлбөр, хүлээлцэх нөхцөлийг зөвлөхтэй тохирно. Олон тооны захиалга, хөнгөлөлт, хугацааг эндээс батлахгүй."
+    },
+    {
+      "id": "salon-7",
+      "category": "salon",
+      "title": "Яаралтай оёдлын захиалга",
+      "aliases": [
+        "яаралтай оёх",
+        "яаралтай захиалга",
+        "маргааш өмсөх",
+        "өнөөдөр оёх",
+        "yaraltai oyoh",
+        "yaraltai zahialga"
+      ],
+      "answer": "Хэрэгтэй огноо, цаг, загвар, материал бэлэн эсэхээ ажилтанд тодорхой хэлээрэй. Хийц, ачаалал, хэмжилт/өмсгөлөөс шалтгаалж яаралтай захиалга авах боломжгүй байж болно. Бот нэг өдөрт эсвэл тодорхой хугацаанд амжуулна, нэмэлт төлбөр нь тэд гэж амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-7"
+      },
+      "shortAnswer": "Хэзээ хэрэгтэйг хэлээрэй. Яаралтай оёх боломжийг ажилтан баталгаажуулна.",
+      "detailedAnswer": "Яаралтай хэрэгтэй бол огноо, цаг, загвар болон материал бэлэн эсэхээ зөвлөхөд шууд хэлээрэй.\n\nАчаалал, хийц, хэмжилтээс шалтгаалж амжих боломж өөр байдаг. Тухайн өдөрт багтана эсвэл нэмэлт төлбөр нь тодорхой дүнтэй гэж баталгаагүйгээр амлахгүй."
+    },
+    {
+      "id": "salon-8",
+      "category": "salon",
+      "title": "Захиалга эхлэхээс өмнө тохирох зүйлс",
+      "aliases": [
+        "захиалгын шалгах хуудас",
+        "юу бэлдэх",
+        "захиалга эхлэх",
+        "захиалгын тохиролцоо",
+        "zahialga ehleh"
+      ],
+      "answer": "Загварын зураг/код, материал ба өнгө, хэмжээс авах арга, үнэ/нэмэлт зардал, өмсгөл, дуусах хугацааг бичгээр тохироорой. Мөн урьдчилгаа, загвар өөрчлөх, засварлах, цуцлах нөхцөлийг тодруул. Данс, дүн, ажилтны баталгааг албан Page сувгаар шалгана; энэ чат өөрөө захиалга нээхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "salon-8"
+      },
+      "shortAnswer": "Загвар, материал, үнэ, хугацаа, өмсгөл болон төлбөрийн нөхцөлийг эхлээд тохироорой.",
+      "detailedAnswer": "Захиалга эхлэхээс өмнө загвар, материал, өнгө, хэмжээс, өмсгөл, үнэ болон авах хугацаагаа тодорхой тохироорой.\n\nУрьдчилгаа, нэмэлт засвар, өөрчлөлт, цуцлалтын нөхцөлийг мөн лавлаж, тохирсон зүйлээ бичгээр баталгаажуулахыг зөвлөе."
+    },
+    {
+      "id": "fitting-1",
+      "category": "fitting",
+      "title": "Өмсгөл буюу проб гэж юу вэ",
+      "aliases": [
+        "проб гэж",
+        "өмсгөл гэж",
+        "тааруулалт гэж",
+        "fitting гэж",
+        "prob gej"
+      ],
+      "answer": "Өмсгөл буюу проб нь оёдлын явцад хувцсыг өмсөж хэмжээ, суулт, урт, хөдөлгөөний эвийг шалгах үе шат юм. Засах саналаа оёдолчинд энэ үед тодорхой хэлнэ. Тухайн салон өмсгөл хийдэг эсэх болон нөхцөлийг ажилтнаас лавлана.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-1"
+      },
+      "shortAnswer": "Өмсгөл нь оёж буй хувцсыг өмсөж үзээд суулт, урт, хөдөлгөөнийг тааруулах үе юм.",
+      "detailedAnswer": "Өмсгөл буюу проб гэдэг нь оёдлын явцад хувцсыг өмсөж, суулт, урт, хэмжээ болон хөдөлгөөнд эвтэй эсэхийг шалгах үе шат юм.\n\nӨөрчлөхийг хүссэн зүйлээ энэ үед оёдолчинд тодорхой хэлээрэй. Өмсгөлийн боломж, нөхцөлийг тухайн захиалгаар лавлах хэрэгтэй."
+    },
+    {
+      "id": "fitting-2",
+      "category": "fitting",
+      "title": "Хэмжилтэд юу өмсөж очих вэ",
+      "aliases": [
+        "хэмжилтэд юу өмсөх",
+        "хэмжилт авахад",
+        "хэмжээ авахад",
+        "hemjilt avahad",
+        "hemjilted"
+      ],
+      "answer": "Хэмжилтийн үеэр өмсөх хувцсыг оёдолчноос урьдчилж асуугаарай. Ихэвчлэн биеийн хэлбэрийг өөрчлөхгүй нимгэн хувцас, захиалгын доор бодитоор өмсөх давхаргыг харгалздаг. Өндөр өсгий, бүс, тусгай дотуур хувцас суултад нөлөөлөх бол урьдчилан мэдэгд.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-2"
+      },
+      "shortAnswer": "Нимгэн, биед таарсан хувцастай очоорой. Дотор өмсөх хувцсаа мөн тооцно.",
+      "detailedAnswer": "Хэмжилтэд юу өмсөж ирэхийг оёдолчноос урьдчилан асуугаарай. Биеийн хэлбэрийг өөрчлөхгүй нимгэн хувцас, захиалгын доор өмсөх бодит давхаргаа харгалзах нь тустай.\n\nГутлын өндөр, бүс, тусгай дотуур хувцас суултад нөлөөлөх бол урьдчилж хэлээрэй."
+    },
+    {
+      "id": "fitting-3",
+      "category": "fitting",
+      "title": "Өмсгөлд юу авчрах вэ",
+      "aliases": [
+        "өмсгөлд юу",
+        "пробонд юу",
+        "гутлаа авчрах",
+        "бүсээ авчрах",
+        "probond",
+        "umsguld",
+        "пробын бэлтгэл",
+        "өмсгөлийн бэлтгэл",
+        "тааруулж үзэхэд юу",
+        "probyn beltgel",
+        "umsguliin beltgel"
+      ],
+      "answer": "Эцсийн хувцастай хамт өмсөх гутал, бүс болон суултад нөлөөлөх дотуур/давхар хувцсаа авчрах эсэхийг оёдолчноос асуу. Өөрчлөхийг хүссэн хэсгийн тэмдэглэл, тохирсон загварын зургаа бэлд. Тусгай хэрэгсэл шаардагдах эсэх нь хийцээс хамаарна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-3"
+      },
+      "shortAnswer": "Өмсөх гутал, бүс, дотуур хувцас болон загварын зургаа авчраарай.",
+      "detailedAnswer": "Өмсгөлд ирэхдээ захиалгатайгаа хамт өмсөх гутал, бүс, давхар хувцсаа авчрах эсэхийг оёдолчноос асуугаарай.\n\nТохирсон загварын зураг болон өөрчлөхийг хүссэн хэсгийн тэмдэглэлээ бэлдвэл ярилцахад хялбар болно."
+    },
+    {
+      "id": "fitting-4",
+      "category": "fitting",
+      "title": "Хэдэн удаа өмсгөл хийх вэ",
+      "aliases": [
+        "хэдэн удаа өмсгөл",
+        "хэдэн проб",
+        "олон удаа ирэх",
+        "heden prob",
+        "heden udaa umsgul"
+      ],
+      "answer": "Өмсгөлийн тоо нь хийц, материал, хэмжээний өөрчлөлт болон салоны ажлын аргаас хамаарна. Бүх захиалгад ижил тоо тохирохгүй. Ажилтнаас хэдэн удаа очих, цагийг хэрхэн тохирох, нэмэлт засварын нөхцөлийг захиалга батлахаас өмнө лавлаарай.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-4"
+      },
+      "shortAnswer": "Өмсгөлийн тоо хийц, засвараас хамаарна. Оёдолчинтой урьдчилан тохироорой.",
+      "detailedAnswer": "Өмсгөлийн тоо нь загварын хийц, материал, хэмжээсийн өөрчлөлт болон ажлын аргаас хамаардаг. Бүх захиалгад ижил тоо тохирохгүй.\n\nХэдэн удаа ирэх, цагаа хэрхэн тохирох, нэмэлт засварын нөхцөлийг захиалга батлахаас өмнө лавлаарай."
+    },
+    {
+      "id": "fitting-5",
+      "category": "fitting",
+      "title": "Орон нутгаас хэмжээс илгээх",
+      "aliases": [
+        "орон нутгаас",
+        "зайнаас хэмжих",
+        "зайнаас захиалах",
+        "хэмжээс илгээх",
+        "орон нутгийн захиалга",
+        "oron nutgaas",
+        "za in aas"
+      ],
+      "answer": "Зайнаас захиалга авдаг эсэхийг ажилтнаас баталгаажуул. Ажилтны өгсөн хэмжилтийн заавар, нэгж, эхлэх/дуусах цэгийг яг дагаж, хэмжилтийг өөр хүнээр туслуулан давтаж болно. Зөвхөн зураг эсвэл өндөр/жингээр яг таарах амлалт өгөхгүй; өмсгөлгүй захиалгын эрсдэл, засварын нөхцөлийг тодруул.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-5"
+      },
+      "shortAnswer": "Хэмжих цэгийн зааврыг оёдолчноос авч, хэмжээсээ см-ээр илгээгээрэй. Зайнаас тааруулалтын эрсдэл бий.",
+      "detailedAnswer": "Орон нутгаас зайнаас захиалах боломжийг эхлээд зөвлөхөөс баталгаажуулаарай. Зөвшөөрсөн бол хэмжилтийн заавар, нэгж, эхлэх болон дуусах цэгийг яг дагах хэрэгтэй.\n\nЗөвхөн зураг, өндөр, жингээр яг таарах амлалт өгөхгүй. Өмсгөлгүй захиалгын тааруулалт, засварын нөхцөлийг мөн тодруулаарай."
+    },
+    {
+      "id": "fitting-6",
+      "category": "fitting",
+      "title": "Өндөр жингээр размер тогтоох уу",
+      "aliases": [
+        "өндөр жин",
+        "өндөр жингээр",
+        "зөвхөн жин",
+        "undur jin",
+        "undur jingeer"
+      ],
+      "answer": "Ижил өндөр, жинтэй хүмүүсийн цээж, бэлхүүс, ташаа, мөр өөр байдаг. Өндөр/жин нь ерөнхий баримжаа болохоос эсгүүр, размерыг батлахад хангалтгүй. Загварт шаардлагатай бодит хэмжээс болон тухайн салоны хүснэгтийг ашиглана.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-6"
+      },
+      "shortAnswer": "Өндөр, жин дангаараа яг размер тогтооход хангалтгүй. Цээж, бэлхүүс, ташаагаа хэмжээрэй.",
+      "detailedAnswer": "Өндөр, жин нь размерын ерөнхий баримжаа боловч дангаараа хангалтгүй. Ижил өндөр, жинтэй хүмүүсийн цээж, бэлхүүс, ташаа, мөрийн хэмжээ өөр байдаг.\n\nТухайн загварт хэрэгтэй бодит хэмжээсийг авч, зөвлөхтэй тулгаж сонгоорой."
+    },
+    {
+      "id": "fitting-7",
+      "category": "fitting",
+      "title": "Жирэмсний болон өөрчлөгдөх хэмжээс",
+      "aliases": [
+        "жирэмсний дээл",
+        "жирэмсэн",
+        "хэмжээс өөрчлөгдөх",
+        "жин өөрчлөгдөх",
+        "jiremsen"
+      ],
+      "answer": "Өмсөх огноо болон хэмжээс өөрчлөгдөж болох нөхцөлөө оёдолчинд урьдчилан хэлээрэй. Тохируулгатай хийц, сул зай, эцсийн хэмжилт/өмсгөлийн хугацааг хамт ярилцаж болно. Энэ төрлийн захиалгыг авдаг эсэх болон яг таарах баталгааг бот өгөхгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-7"
+      },
+      "shortAnswer": "Хэмжээс өөрчлөгдөж байгааг, хэрэгтэй хугацаатайгаа оёдолчинд хэлээрэй. Эцсийн өмсгөлийг ойрхон товлоно.",
+      "detailedAnswer": "Өмсөх огноо болон хэмжээс өөрчлөгдөж болох нөхцөлөө оёдолчинд урьдчилан хэлээрэй. Тохируулгатай хийц, сул зай, эцсийн хэмжилтийн хугацааг хамт ярилцаж болно.\n\nТухайн загварыг хийх боломж, тааруулалтын нөхцөлийг захиалга өгөхөөсөө өмнө баталгаажуулаарай."
+    },
+    {
+      "id": "fitting-8",
+      "category": "fitting",
+      "title": "Бэлэн хувцас хүлээн авахдаа шалгах",
+      "aliases": [
+        "хүлээн авахдаа",
+        "авч үзэх",
+        "бэлэн болсон хувцас",
+        "чанар шалгах",
+        "huleen avahdaa"
+      ],
+      "answer": "Тохирсон загвар, өнгө, хэмжээ, урт болон оёдол/товч/цахилгааны байдлыг шалгаарай. Өмсөж үзээд суух, алхах, гараа хөдөлгөхөд эвтэй эсэхийг ажигла. Зөрүүг ажилтантай хамт тэмдэглэж, засах эсэх, үнэ/хугацааг баталгаажуул; тусгай баталгааны нөхцөл хараахан ороогүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "fitting-8"
+      },
+      "shortAnswer": "Урт, суулт, оёдол, товч, хөдөлгөөнийг өмсөж шалгаарай. Зөрүү байвал хүлээн авахдаа хэлээрэй.",
+      "detailedAnswer": "Бэлэн хувцсаа авахдаа тохирсон загвар, өнгө, урт, суулт болон оёдол, товч, цахилгааны байдлыг шалгаарай. Өмсөж суух, алхах, гараа хөдөлгөхөд эвтэй эсэхийг үзэхэд тустай.\n\nЗөрүү байвал ажилтантай хамт тэмдэглэж, засварын боломж, үнэ, хугацааг газар дээр нь тохироорой."
+    },
+    {
+      "id": "alterations-1",
+      "category": "alterations",
+      "title": "Өмд болон юбка богиносгох",
+      "aliases": [
+        "өмд богиносгох",
+        "юбка богиносгох",
+        "өмдний урт",
+        "um d boginosgoh",
+        "umd boginosgoh",
+        "hem pants"
+      ],
+      "answer": "Богиносгох хувцсаа өмсөх гуталтайгаа хэмжүүлж, хүссэн эцсийн уртаа тэмдэглүүлээрэй. Нугалаас, доторлогоо, хээ, анхны оёдлоос засварын арга хамаарна. Салон энэ засварыг авдаг эсэх, үнэ, хугацааг хувцсаа үзүүлж ажилтнаас баталгаажуулна.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-1"
+      },
+      "shortAnswer": "Хүссэн уртаа өмсөх гуталтайгаа тогтоогоорой. Богиносгох боломж, үнийг хувцсыг үзэж шийднэ.",
+      "detailedAnswer": "Өмд, юбкагаа богиносгуулах бол өмсөх гуталтайгаа хэмжүүлж, хүссэн эцсийн уртаа тэмдэглүүлээрэй.\n\nНугалаас, доторлогоо, хээ, анхны оёдлоос арга нь хамаарна. Тухайн засварыг авах эсэх, үнэ, хугацааг хувцсаа үзүүлж лавлаарай."
+    },
+    {
+      "id": "alterations-2",
+      "category": "alterations",
+      "title": "Цахилгаан товч солих",
+      "aliases": [
+        "цахилгаан товч",
+        "молни",
+        "цахилгаан солих",
+        "zipper",
+        "tsahilgaan tovch"
+      ],
+      "answer": "Эхлээд гацалт нь гулсуур, шүд эсвэл даавуу хавчсанаас болсон эсэхийг мэргэжлийн хүнээр шалгуул. Солих шаардлагатай бол урт, төрөл, өнгө, доторлогооны хийц нөлөөлнө. Хүчээр татаж гэмтээхгүй; засвар авах эсэх, үнэ, тохирох сэлбэгийг ажилтан батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-2"
+      },
+      "shortAnswer": "Цахилгааны төрөл, урт, гэмтлийг үзээд солих боломжийг шийднэ. Зургийг нь ажилтан үзүүлээрэй.",
+      "detailedAnswer": "Цахилгаан гацсан бол хүчээр таталгүй, гулсуур, шүд эсвэл даавуу хавчсанаас болсон эсэхийг мэргэжлийн хүнээр шалгуулаарай.\n\nСолих шаардлагатай бол урт, төрөл, өнгө, доторлогооны хийц нөлөөлнө. Сэлбэгийн боломж, үнэ, хугацааг зөвлөх баталгаажуулна."
+    },
+    {
+      "id": "alterations-3",
+      "category": "alterations",
+      "title": "Хувцас бариулах, суллах",
+      "aliases": [
+        "бариулах",
+        "суллах",
+        "нарийсгах",
+        "өргөсгөх",
+        "bariulah",
+        "sullah",
+        "томруулах",
+        "жижигрүүлэх",
+        "бариулмаар",
+        "суллуулмаар",
+        "tomruulah",
+        "jijigruuleh",
+        "bariulmaar",
+        "sulluulmaar"
+      ],
+      "answer": "Бариулах эсвэл суллах боломж нь оёдлын нөөц, эсгүүр, материал болон хээний байрлалаас хамаарна. Ялангуяа суллахад доторх нөөц хүрэлцэхгүй байж болно. Өмсөж үзүүлж, өөрчлөх хэмжээг оёдолчноор шалгуул; бот бүх хувцсыг хүссэнээр өөрчилнө гэж амлахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-3"
+      },
+      "shortAnswer": "Бариулах, суллах боломж нь оёдлын нөөц, хийцээс хамаарна. Аль хэсэг нь таарахгүй вэ?",
+      "detailedAnswer": "Хувцсыг бариулах, суллах боломж нь эсгүүр, оёдлын нөөц, материал, хээний байрлалаас хамаардаг. Ялангуяа суллахад нөөц хүрэлцэхгүй байж болно.\n\nХувцсаа өмсөж үзүүлээд хэдэн сантиметр өөрчлөхөө оёдолчинтой тохироорой. Бүх хувцсыг хүссэн хэмжээнд өөрчилнө гэж амлахгүй."
+    },
+    {
+      "id": "alterations-4",
+      "category": "alterations",
+      "title": "Дээлийн ханцуй засах",
+      "aliases": [
+        "ханцуй богиносгох",
+        "ханцуй уртасгах",
+        "ханцуй засах",
+        "hantsui zasah"
+      ],
+      "answer": "Ханцуйны урт, өргөн, хөдөлгөөний хэрэгцээг өмсгөлийн үед харуулж ярилц. Эмжээр, нударга, хатгамал, залгаасны хийцээс засварын боломж хамаарна. Тайрахаас өмнө эцсийн урт болон анхны хийц өөрчлөгдөх эсэхийг баталгаажуул; үйлчилгээ, үнэ нь ажилтнаас лавлах мэдээлэл.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-4"
+      },
+      "shortAnswer": "Ханцуйны урт, нударга, эмжээрийг хамт харж байж засварыг тохирно.",
+      "detailedAnswer": "Ханцуйны урт, өргөн, хөдөлгөөний хэрэгцээг өмсөж үзүүлэн ярилцаарай. Эмжээр, нударга, хатгамал, залгааснаас засварын боломж хамаарна.\n\nТайрахаас өмнө эцсийн урт, хийц өөрчлөгдөх эсэх, үнэ, хугацааг баталгаажуулах нь зөв."
+    },
+    {
+      "id": "alterations-5",
+      "category": "alterations",
+      "title": "Доторлогоо солих, засах",
+      "aliases": [
+        "доторлогоо солих",
+        "доторлогоо засах",
+        "дотор урагдах",
+        "lining",
+        "dotorlogoo solih"
+      ],
+      "answer": "Урагдсан хэсэг, материалын байдал, гадна хийцийг үзүүлж хэсэгчлэн засах уу, бүтнээр солих уу гэдгийг оёдолчинтой шийд. Доторлогооны суналт, зузаан, өнгө суултад нөлөөлж болно. Шинэ материалын зардал, үйлчилгээ болон хугацааг ажилтан батална.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-5"
+      },
+      "shortAnswer": "Доторлогооны урагдал, материал, хийцээс засах эсвэл солих эсэхийг шийднэ.",
+      "detailedAnswer": "Доторлогооны урагдсан хэсэг болон нийт байдлыг үзүүлж, хэсэгчлэн засах уу эсвэл бүтнээр солих уу гэдгийг оёдолчинтой ярилцаарай.\n\nШинэ доторлогооны зузаан, суналт, өнгө нь суултад нөлөөлж болно. Материал, үйлчилгээний үнэ болон хугацааг зөвлөхөөс лавлаарай."
+    },
+    {
+      "id": "alterations-6",
+      "category": "alterations",
+      "title": "Товч, шилбэ, эмжээр засах",
+      "aliases": [
+        "товч хадах",
+        "товч солих",
+        "шилбэ",
+        "эмжээр",
+        "tovch hadah",
+        "shilbe",
+        "emjeer"
+      ],
+      "answer": "Сул товч/шилбэ, гэмтсэн эмжээрийн байрлал ба материалыг ажилтанд үзүүлээрэй. Ижил өнгө, хэлбэртэй сэлбэг олдох эсэхийг эхэлж шалгана. Чимэглэлийн байрлал, бат бөх байдал болон хийц өөрчлөгдөх эсэхийг тохир; засварын боломж, төлбөр баталгаажаагүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-6"
+      },
+      "shortAnswer": "Товч, шилбэ, эмжээрийн зураг болон үлдсэн ижил материалыг үзүүлээрэй.",
+      "detailedAnswer": "Сул товч, шилбэ эсвэл гэмтсэн эмжээрийн байрлал, материалыг зөвлөхөд үзүүлээрэй. Ижил өнгө, хэлбэртэй сэлбэг олдох эсэхийг эхлээд шалгана.\n\nБайрлал, бат бөх байдал, хийц өөрчлөгдөх эсэх болон засварын үнийг урьдчилан тохироорой."
+    },
+    {
+      "id": "alterations-7",
+      "category": "alterations",
+      "title": "Урагдсан оёдол, нөхөөс",
+      "aliases": [
+        "урагдсан",
+        "оёдол задрах",
+        "нөхөөс",
+        "нөхөх",
+        "uragdsan",
+        "nu huus",
+        "oyodol zadrah"
+      ],
+      "answer": "Оёдол сэмэрсэн үү эсвэл материал өөрөө урагдсан уу гэдгээс засварын арга ялгаатай. Хүчээр татах, дур мэдэн цавуу түрхэхийн оронд гэмтсэн хэсгийг зураг эсвэл биетээр үзүүл. Нөхөөс харагдах эсэх, эдэлгээ ба үнэ/хугацааг ажилтантай урьдчилж тохир.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-7"
+      },
+      "shortAnswer": "Урагдсан хэсгийн ойроос болон бүтэн зургийг үзүүлээрэй. Мөргүй засагдана гэж урьдчилан амлахгүй.",
+      "detailedAnswer": "Оёдол нь сэмэрсэн үү, материал өөрөө урагдсан уу гэдгээс засварын арга ялгаатай байдаг. Хүчээр татах, цавуу түрхэхээс өмнө гэмтсэн хэсгийг зураг эсвэл биетээр үзүүлээрэй.\n\nНөхөөс харагдах эсэх, эдэлгээ, засварын боломж, үнэ, хугацааг зөвлөхтэй ярилцаарай."
+    },
+    {
+      "id": "alterations-8",
+      "category": "alterations",
+      "title": "Засварт хувцас өгөхөд бэлтгэх",
+      "aliases": [
+        "засварт өгөх",
+        "засварт бэлдэх",
+        "засварын баримт",
+        "zasvart uguh",
+        "zasvart beldeh"
+      ],
+      "answer": "Хувцсаа шошгоны дагуу цэвэр, хуурай бэлдэж, халааснаас эд зүйлээ гаргаарай. Гэмтэл болон хүссэн өөрчлөлтөө жагсааж, анхны байдлыг ажилтантай хамт тэмдэглэ. Хүлээлгэн өгсөн баримт, тохирсон үнэ, авах хугацаа, нэмэлт өөрчлөлт зөвшөөрөх аргыг баталгаажуул; бот эд зүйл хүлээж авахгүй.",
+      "scope": "general_clothing_guidance",
+      "verification": "imported_not_independently_verified",
+      "source": {
+        "file": "data/tailoring.js",
+        "topic": "alterations-8"
+      },
+      "shortAnswer": "Хувцсаа цэвэрлэж, гэмтэл болон хүссэн өөрчлөлтөө тэмдэглээд авчраарай.",
+      "detailedAnswer": "Засварт өгөх хувцсаа шошгоны дагуу цэвэр, хуурай бэлдэж, халаасны эд зүйлээ гаргаарай. Хүссэн өөрчлөлт, гэмтлийг ажилтантай хамт тэмдэглэх нь тустай.\n\nХүлээлгэн өгсөн баримт, тохирсон үнэ, авах хугацаа болон нэмэлт өөрчлөлтийг зөвшөөрөх аргаа баталгаажуулаарай."
+    }
+  ]
+}
