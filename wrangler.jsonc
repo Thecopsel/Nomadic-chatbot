@@ -10,7 +10,7 @@
     "META_APP_ID": "2278101979770823",
     "PUBLIC_ORIGIN": "https://nomadic-chatbot.anarbayr444.workers.dev",
     "ADMIN_AUTH_MODE": "psid",
-    "ADMIN_PSIDS": "28323925223951083"
+    "ADMIN_PSIDS": "28323925223951083,5670946402956948"
   },
   "durable_objects": {
     "bindings": [
