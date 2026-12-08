@@ -1,0 +1,107 @@
+import { answerFor } from './answers.js';
+const encoder = new TextEncoder();
+const MAX_BODY = 1024 * 1024;
+export async function validSignature(raw, header, secret) {
+  if (!secret || !/^sha256=[a-f0-9]{64}$/i.test(header ?? '')) return false;
+  const bytes = Uint8Array.from(header.slice(7).match(/../g), pair => parseInt(pair,16));
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), {name:'HMAC', hash:'SHA-256'}, false, ['verify']);
+  return crypto.subtle.verify('HMAC',key,bytes,raw);
+}
+export function incomingMessages(body, pageId) {
+  if (body?.object !== 'page' || !Array.isArray(body.entry)) return [];
+  const result = [];
+  for (const entry of body.entry) {
+    if (String(entry.id) !== pageId || !Array.isArray(entry.messaging)) continue;
+    for (const event of entry.messaging) {
+      if (event?.message?.is_echo || typeof event?.message?.text !== 'string' ||
+          typeof event.message.mid !== 'string' || !/^\d+$/.test(event?.sender?.id ?? '') ||
+          String(event?.recipient?.id) !== pageId || !Number.isFinite(event.timestamp)) continue;
+      const age = Date.now() - event.timestamp;
+      if (age < -300000 || age > 23 * 60 * 60 * 1000) continue;
+      result.push({mid:event.message.mid, sender:event.sender.id, text:event.message.text.slice(0,4000), timestamp:event.timestamp});
+    }
+  }
+  return result;
+}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot'});
+    if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
+    if (request.method === 'GET') {
+      if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});
+      const challenge = url.searchParams.get('hub.challenge');
+      if (url.searchParams.get('hub.mode') === 'subscribe' && url.searchParams.get('hub.verify_token') === env.META_VERIFY_TOKEN && challenge) return new Response(challenge);
+      return new Response('Forbidden',{status:403});
+    }
+    if (request.method !== 'POST') return new Response('Method not allowed',{status:405,headers:{Allow:'GET, POST'}});
+    if (!env.META_APP_SECRET || !env.META_PAGE_ID || !env.INBOX) return new Response('Not configured',{status:503});
+    if (Number(request.headers.get('content-length')) > MAX_BODY) return new Response('Too large',{status:413});
+    const reader = request.body?.getReader();
+    if (!reader) return new Response('Bad request',{status:400});
+    const chunks = []; let length = 0;
+    while (true) {
+      const {value,done} = await reader.read(); if (done) break;
+      length += value.length;
+      if (length > MAX_BODY) { await reader.cancel(); return new Response('Too large',{status:413}); }
+      chunks.push(value);
+    }
+    const raw = new Uint8Array(length); let offset = 0;
+    for (const chunk of chunks) {raw.set(chunk,offset);offset+=chunk.length;}
+    if (!await validSignature(raw,request.headers.get('x-hub-signature-256'),env.META_APP_SECRET)) return new Response('Forbidden',{status:403});
+    let body; try {body=JSON.parse(new TextDecoder().decode(raw));} catch {return new Response('Bad JSON',{status:400});}
+    if (body?.object !== 'page') return new Response('Not found',{status:404});
+    if (env.BOT_ENABLED !== 'true') return new Response('EVENT_RECEIVED');
+    if (!env.META_PAGE_ACCESS_TOKEN) return new Response('Not configured',{status:503});
+    try {
+      for (const event of incomingMessages(body, String(env.META_PAGE_ID))) {
+        const id = env.INBOX.idFromName(`${env.META_PAGE_ID}:${event.mid}`);
+        const response = await env.INBOX.get(id).fetch('https://inbox/accept',{method:'POST',body:JSON.stringify(event)});
+        if (!response.ok) throw new Error('Inbox rejected event');
+      }
+    } catch {return new Response('Please retry',{status:503});}
+    return new Response('EVENT_RECEIVED');
+  }
+};
+// One durable object per message. Persist before acknowledging Meta; alarms retry delivery.
+export class MessageInbox {
+  constructor(state,env) {this.state=state;this.env=env;}
+  async fetch(request) {
+    const event = await request.json();
+    await this.state.storage.transaction(async txn => {
+      if (await txn.get('job')) return;
+      await txn.put('job',{event,attempt:0,status:'pending'});
+      await txn.setAlarm(Date.now()+100);
+    });
+    return new Response('stored');
+  }
+  async alarm() {
+    const job=await this.state.storage.get('job');
+    if (!job) return;
+    if (job.status !== 'pending') {await this.state.storage.deleteAll();return;}
+    if (Date.now()-job.event.timestamp > 23*60*60*1000 || this.env.BOT_ENABLED !== 'true') return this.finish('expired');
+    try {
+      const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
+        method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
+        body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:{text:answerFor(job.event.text).slice(0,1900)}}),
+        signal:AbortSignal.timeout(15000)
+      });
+      if (response.ok) return this.finish('sent');
+      // Never log tokens, message text, recipient IDs, or upstream response bodies.
+      console.error('Messenger delivery HTTP status',response.status);
+      if (response.status >= 400 && response.status < 500 && ![408,429].includes(response.status)) return this.finish('failed');
+    } catch { console.error('Messenger delivery network failure'); }
+    job.attempt++;
+    if (job.attempt >= 8) return this.finish('failed');
+    await this.state.storage.transaction(async txn=>{
+      await txn.put('job',job);
+      await txn.setAlarm(Date.now()+Math.min(3600000,30000*2**job.attempt));
+    });
+  }
+  async finish(status) {
+    await this.state.storage.transaction(async txn=>{
+      await txn.put('job',{status}); // Remove recipient and message content after processing.
+      await txn.setAlarm(Date.now()+7*24*60*60*1000);
+    });
+  }
+}

@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development only. Never commit real values.
+META_VERIFY_TOKEN=replace-with-a-random-value
+META_APP_SECRET=replace-with-your-meta-app-secret
+META_PAGE_ACCESS_TOKEN=replace-with-your-page-token
+META_PAGE_ID=replace-with-your-page-id

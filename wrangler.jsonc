@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nomadic-chatbot",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "vars": {
+    "META_GRAPH_VERSION": "v25.0",
+    "BOT_ENABLED": "false"
+  },
+  "durable_objects": {"bindings": [{"name": "INBOX", "class_name": "MessageInbox"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["MessageInbox"]}]
+}
