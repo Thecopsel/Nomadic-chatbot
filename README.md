@@ -43,4 +43,8 @@ python3 scripts/validate_data.py
 
 ## Cloudflare Messenger сервер
 
-Байрлуулах болон Meta тохиргоо: [docs/cloudflare.md](docs/cloudflare.md). Автомат хариулт анхдагчаар унтраалттай (`BOT_ENABLED=false`).
+Байрлуулах болон Meta тохиргоо: [docs/cloudflare.md](docs/cloudflare.md). Автомат хариулт одоо асаалттай (`BOT_ENABLED=true`).
+
+## Чатаас FAQ нэмэх
+
+Facebook Page-ийн удирдах эрхийг нэвтрэлтээр баталгаажуулсан админ `/tohirgoo "асуулт" "хариулт"` ашиглаж сангаа шинэчилнэ. [Тохиргоо, нэвтрэлт ба экспорт](docs/chat-admin.md). Meta Facebook Login, `pages_show_list` тохиргоог нэмэх шаардлагатай. Чатаас нэмсэн FAQ нь Cloudflare Durable Object-д хадгалагдана; GitHub-д автоматаар commit хийхгүй.

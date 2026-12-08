@@ -1,4 +1,6 @@
 import { answerFor } from './answers.js';
+import { adminRoute, knowledgeCall } from './admin.js';
+export { KnowledgeBase } from './admin.js';
 const encoder = new TextEncoder();
 const MAX_BODY = 1024 * 1024;
 export async function validSignature(raw, header, secret) {
@@ -26,7 +28,10 @@ export function incomingMessages(body, pageId) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'diagnostics-1',botEnabled:env.BOT_ENABLED === 'true',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX}});
+    if (url.pathname.startsWith('/admin/')) {
+      try { return await adminRoute(request,env); } catch { console.error('admin.request_failed'); return new Response('Админ үйлчилгээ түр боломжгүй байна.',{status:503,headers:{'Cache-Control':'no-store'}}); }
+    }
+    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'chat-admin-1',botEnabled:env.BOT_ENABLED === 'true',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
       if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});
@@ -83,9 +88,13 @@ export class MessageInbox {
     if (job.status !== 'pending') {await this.state.storage.deleteAll();return;}
     if (Date.now()-job.event.timestamp > 23*60*60*1000 || this.env.BOT_ENABLED !== 'true') return this.finish('expired');
     try {
+      if (!job.reply) {
+        job.reply = this.env.KNOWLEDGE ? (await knowledgeCall(this.env,'reply',{event:job.event})).text : answerFor(job.event.text);
+        await this.state.storage.put('job',job);
+      }
       const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
         method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
-        body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:{text:answerFor(job.event.text).slice(0,1900)}}),
+        body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:{text:job.reply.slice(0,1900)}}),
         signal:AbortSignal.timeout(15000)
       });
       if (response.ok) {console.log('messenger.sent');return this.finish('sent');}

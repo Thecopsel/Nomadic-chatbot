@@ -1,0 +1,147 @@
+import {normalize, answerFor} from './answers.js';
+const TTL=10*60*1000;
+const random=()=>crypto.randomUUID()+crypto.randomUUID();
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cookie=(name,value,age)=>`${name}=${value}; Path=/admin; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}`;
+const cookies=req=>Object.fromEntries((req.headers.get('cookie')??'').split(';').map(s=>s.trim().split('=')));
+function html(content,status=200,headers={}){return new Response(`<!doctype html><html lang="mn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nomadicstep админ</title><style>body{font:18px system-ui;max-width:650px;margin:60px auto;padding:20px;line-height:1.7}button,a{font:inherit}button{padding:12px 22px;cursor:pointer}</style>${content}</html>`,{status,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",'X-Content-Type-Options':'nosniff',...headers}});}
+function stub(env){return env.KNOWLEDGE.get(env.KNOWLEDGE.idFromName(String(env.META_PAGE_ID)));}
+export async function knowledgeCall(env,action,data={}){const r=await stub(env).fetch('https://knowledge/internal',{method:'POST',body:JSON.stringify({action,...data})});if(!r.ok)throw new Error('Knowledge service unavailable');return r.json();}
+export function parseCommand(text){
+ const canonical=text.trim().replace(/[“”]/g,'"');
+ if(!/^\/tohirgoo(?:\s|$)/i.test(canonical))return null;
+ const match=canonical.match(/^\/tohirgoo\s+("(?:[^"\\]|\\.)*")\s+("(?:[^"\\]|\\.)*")\s*$/i);
+ if(!match)throw new Error('Формат: /tohirgoo "асуулт" "хариулт"');
+ let question,answer;try{question=JSON.parse(match[1]).trim();answer=JSON.parse(match[2]).trim();}catch{throw new Error('Хашилтаа шалгана уу. Формат: /tohirgoo "асуулт" "хариулт"');}
+ if(!normalize(question)||question.length>300||!answer||answer.length>1500)throw new Error('Асуулт 1–300, хариулт 1–1500 тэмдэгт байна.');
+ return {question,answer,key:normalize(question)};
+}
+export async function hasPageManagement(token,env){
+ // A personal Facebook user token, never the Page token. Read fresh tasks for every edit.
+ let after;
+ for(let i=0;i<30;i++){
+  const url=new URL(`https://graph.facebook.com/${env.META_GRAPH_VERSION}/me/accounts`);
+  if(env.META_APP_SECRET){const proofKey=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.META_APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);const proof=await crypto.subtle.sign('HMAC',proofKey,new TextEncoder().encode(token));url.searchParams.set('appsecret_proof',Array.from(new Uint8Array(proof),b=>b.toString(16).padStart(2,'0')).join(''));}
+  url.searchParams.set('fields','id,tasks');url.searchParams.set('limit','100');if(after)url.searchParams.set('after',after);
+  const r=await fetch(url,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(15000)});
+  if(!r.ok)return false;const data=await r.json();
+  const page=data.data?.find(p=>String(p.id)===String(env.META_PAGE_ID));
+  if(page)return Array.isArray(page.tasks)&&page.tasks.includes('MANAGE');
+  if(!data.paging?.next||!data.paging?.cursors?.after)return false;
+  after=data.paging.cursors.after;
+ }
+ return false;
+}
+export async function adminRoute(request,env){
+ const url=new URL(request.url),origin=env.PUBLIC_ORIGIN;
+ if(!origin||url.origin!==origin||!env.KNOWLEDGE||!env.META_APP_ID||!env.META_APP_SECRET)return html('<h1>Админ нэвтрэлт тохируулагдаагүй байна.</h1>',503);
+ const jar=cookies(request);
+ if(url.pathname==='/admin/login'&&request.method==='GET'){
+  const result=await knowledgeCall(env,'ticket',{ticket:url.searchParams.get('ticket')});
+  if(!result.sender)return html('<p>Холбоосын хугацаа дууссан. Messenger дээр /tohirgoo гэж дахин бичнэ үү.</p>',403);
+  const state=random();await knowledgeCall(env,'oauth-start',{ticket:url.searchParams.get('ticket'),state});
+  return html(`<h1>Page админаар нэвтрэх</h1><p>Энэ нэвтрэлт Messenger ID <strong>${escape(result.sender)}</strong>-д мэдээллийн сан өөрчлөх эрх холбоно.</p><p>Өөрийн Messenger ID мөн эсэхийг чатад /miniiid гэж бичиж шалгаарай. Бусдын илгээсэн холбоосоор эрх бүү холбоорой.</p><form method="post" action="/admin/connect"><input type="hidden" name="state" value="${escape(state)}"><button>Facebook-ээр үргэлжлүүлэх</button></form>`,200,{'Set-Cookie':cookie('nomadic_oauth',state,600)});
+ }
+ if(url.pathname==='/admin/connect'&&request.method==='POST'){
+  if(request.headers.get('origin')!==origin)return html('Forbidden',403);
+  const form=await request.formData(),state=String(form.get('state')??'');
+  if(!state||jar.nomadic_oauth!==state)return html('Forbidden',403);
+  const valid=await knowledgeCall(env,'oauth-valid',{state});if(!valid.ok)return html('Хугацаа дууссан',403);
+  const auth=new URL(`https://www.facebook.com/${env.META_GRAPH_VERSION}/dialog/oauth`);
+  auth.searchParams.set('client_id',env.META_APP_ID);auth.searchParams.set('redirect_uri',origin+'/admin/callback');auth.searchParams.set('state',state);auth.searchParams.set('response_type','code');if(env.META_LOGIN_CONFIG_ID)auth.searchParams.set('config_id',env.META_LOGIN_CONFIG_ID);else auth.searchParams.set('scope','pages_show_list');
+  return new Response(null,{status:303,headers:{Location:auth.toString(),'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+ }
+ if(url.pathname==='/admin/callback'&&request.method==='GET'){
+  const state=url.searchParams.get('state');
+  if(!state||jar.nomadic_oauth!==state)return html('Нэвтрэлтийн баталгаажуулалт тохирсонгүй.',403);
+  const valid=await knowledgeCall(env,'oauth-consume',{state});if(!valid.ok)return html('Холбоос ашиглагдсан эсвэл хугацаа дууссан.',403);
+  if(url.searchParams.has('error')||!url.searchParams.get('code'))return html('Facebook нэвтрэлт цуцлагдлаа.',403);
+  const params={client_id:env.META_APP_ID,client_secret:env.META_APP_SECRET,redirect_uri:origin+'/admin/callback',code:url.searchParams.get('code')};
+  const r=await fetch(`https://graph.facebook.com/${env.META_GRAPH_VERSION}/oauth/access_token`,{method:'POST',body:new URLSearchParams(params),signal:AbortSignal.timeout(15000)});
+  if(!r.ok)return html('Facebook нэвтрэлтийг баталгаажуулж чадсангүй. Redirect URI болон App ID-г шалгана уу.',403);
+  const data=await r.json();
+  if(!data.access_token||!Number.isFinite(data.expires_in)||data.expires_in<=0||!await hasPageManagement(data.access_token,env))return html('Энэ Facebook хаяг Nomadicstep Page-ийн MANAGE удирдах эрхтэй нь батлагдсангүй. Page сонголт, pages_show_list зөвшөөрөл болон бүрэн удирдах эрхээ шалгана уу.',403);
+  const pending=await knowledgeCall(env,'oauth-ready',{state,token:data.access_token,expires:Date.now()+data.expires_in*1000});
+  return html(`<h1>Page удирдах эрх батлагдлаа</h1><p>Messenger ID <strong>${escape(pending.sender)}</strong>-г өөрийн хаяг мөн гэж баталгаажуулна уу.</p><form method="post" action="/admin/confirm"><input type="hidden" name="state" value="${escape(state)}"><button>Өөрийн хаяг мөн, эрх холбох</button></form>`);
+ }
+ if(url.pathname==='/admin/confirm'&&request.method==='POST'){
+  if(request.headers.get('origin')!==origin)return html('Forbidden',403);
+  const form=await request.formData(),state=String(form.get('state')??'');
+  if(!state||jar.nomadic_oauth!==state)return html('Forbidden',403);
+  const result=await knowledgeCall(env,'oauth-confirm',{state});
+  if(!result.ok)return html('Нэвтрэлтийн хугацаа дууссан.',403);
+  return html('<h1>Админ эрх холбогдлоо</h1><p>Messenger рүү буцаад /tohirgoo "асуулт" "хариулт" командаа дахин илгээнэ үү.</p><p><a href="/admin/export">Чатаас нэмсэн FAQ-г JSON татах</a></p>',200,{'Set-Cookie':cookie('nomadic_admin',result.session,1800)});
+ }
+ if(url.pathname==='/admin/export'&&request.method==='GET'){
+  const result=await knowledgeCall(env,'export',{session:jar.nomadic_admin});
+  if(!result.ok)return html('Messenger дээр /tohirgoo гэж бичиж дахин нэвтэрнэ үү.',403);
+  return new Response(JSON.stringify({brand:'Nomadicstep',exportedAt:new Date().toISOString(),records:result.records},null,2),{headers:{'Content-Type':'application/json;charset=utf-8','Content-Disposition':'attachment; filename="nomadicstep-chat-faq.json"','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+ }
+ return html('Not found',404);
+}
+export class KnowledgeBase {
+ constructor(state,env){this.state=state;this.env=env;}
+ async authorized(sender){const grant=await this.state.storage.get('admin:'+sender);return !!grant&&grant.expires>Date.now()&&await hasPageManagement(grant.token,this.env);}
+ async fetch(request){
+  const p=await request.json(),s=this.state.storage,now=Date.now();
+  const response=value=>Response.json(value);
+  if(p.action==='ticket'){const ticket=await s.get('ticket:'+p.ticket);return response(ticket&&ticket.expires>now?{sender:ticket.sender}:{});}
+  if(p.action==='oauth-start'){
+   const ticket=await s.get('ticket:'+p.ticket);if(!ticket||ticket.expires<=now)return response({ok:false});
+   await s.put('oauth:'+p.state,{sender:ticket.sender,expires:now+TTL});await s.delete('ticket:'+p.ticket);await s.setAlarm(now+TTL);return response({ok:true});
+  }
+  if(p.action.startsWith('oauth-')){
+   return response(await s.transaction(async txn=>{
+    const pending=await txn.get('oauth:'+p.state);if(!pending||pending.expires<=now)return {ok:false};
+    if(p.action==='oauth-valid')return {ok:!pending.consumed};
+    if(p.action==='oauth-consume'){if(pending.consumed)return {ok:false};pending.consumed=true;await txn.put('oauth:'+p.state,pending);return {ok:true};}
+    if(p.action==='oauth-ready'){if(!pending.consumed||pending.token)return {ok:false};Object.assign(pending,{token:p.token,tokenExpires:p.expires});await txn.put('oauth:'+p.state,pending);return {sender:pending.sender};}
+    if(p.action==='oauth-confirm'){
+     if(!pending.token||pending.tokenExpires<=now)return {ok:false};
+     await txn.put('admin:'+pending.sender,{token:pending.token,expires:pending.tokenExpires});
+     const session=random();await txn.put('session:'+session,{sender:pending.sender,expires:now+1800000});await txn.delete('oauth:'+p.state);return {ok:true,session};
+    }
+    return {ok:false};
+   }));
+  }
+  if(p.action==='export'){
+   const session=await s.get('session:'+p.session);if(!session||session.expires<=now||!await this.authorized(session.sender))return response({ok:false});
+   return response({ok:true,records:[...(await s.list({prefix:'faq:',limit:501})).values()]});
+  }
+  if(p.action!=='reply')return new Response('Unknown action',{status:400});
+  const event=p.event,text=event.text.trim();
+  if(text==='/miniiid')return response({text:'Таны Messenger ID: '+event.sender});
+  if(/^\/tohirgoo(?:\s|$)/i.test(text)){
+   // No grant is derived from a claimed Facebook ID or Page access token.
+   if(!await this.authorized(event.sender)){
+    if(!this.env.META_APP_ID||!this.env.PUBLIC_ORIGIN)return response({text:'Facebook админ нэвтрэлт хараахан тохируулагдаагүй байна.'});
+    const ticket=random();await s.put('ticket:'+ticket,{sender:event.sender,expires:now+TTL});await s.setAlarm(now+TTL);
+    return response({text:'Мэдээлэл өөрчлөхийн өмнө Page админ эрхээ Facebook-ээр баталгаажуулна уу. Зөвхөн өөрийн холбоосыг ашиглаарай (10 минут хүчинтэй):\n'+this.env.PUBLIC_ORIGIN+'/admin/login?ticket='+ticket});
+   }
+   let command;try{command=parseCommand(text);}catch(e){return response({text:e.message});}
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(command.key))),b=>b.toString(16).padStart(2,'0')).join('');
+   return response(await s.transaction(async txn=>{
+    const prior=await txn.get('command:'+event.mid);if(prior)return {text:prior.text};
+    const key='faq:'+hash,existing=await txn.get(key);
+    if(existing&&existing.messageTimestamp>event.timestamp)return {text:'Үүнээс шинэ засвар хадгалагдсан тул хуучин командыг дахин хэрэгжүүлсэнгүй.'};
+    const all=await txn.list({prefix:'faq:',limit:501});
+    if(!existing&&all.size>=500)return {text:'500 FAQ-ийн хязгаарт хүрсэн. Админ экспорт хийж сангаа цэгцэлнэ үү.'};
+    await txn.put(key,{question:command.question,answer:command.answer,normalized:command.key,updatedAt:new Date().toISOString(),messageTimestamp:event.timestamp});
+    const result={text:`${existing?'Шинэчиллээ':'Нэмлээ'}: ${command.question}\n${command.answer}`};
+    await txn.put('command:'+event.mid,{...result,expires:now+2*86400000});return result;
+   }));
+  }
+  const key=normalize(text),all=await s.list({prefix:'faq:',limit:501});
+  const exact=[...all.values()].find(r=>r.normalized===key);
+  return response({text:exact?exact.answer:answerFor(text)});
+ }
+ async alarm(){
+  const s=this.state.storage,now=Date.now();
+  // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:']){
+   let startAfter;
+   do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
+  }
+  await s.setAlarm(now+3600000);
+ }
+}
