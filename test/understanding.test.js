@@ -18,3 +18,5 @@ test('deleted information cannot be selected from stale context',async()=>{const
 test('Page facts remain qualified and source dated',()=>{assert.match(answerFor('hayag'),/Хархорум плаза/);assert.match(answerFor('хямдрал'),/2026-12-08/);assert.match(answerFor('100 хувь ноос'),/100% гараар|баталгааж/);});
 
 test('bare contact pair is answered as two business questions rather than private-data advice',()=>{assert.deepEqual(resolveMultiple('утас хаяг').recordIds,['felt-005','felt-006']);});
+
+test('greeting and business contact answer are not replaced by prior product context',async()=>{const s=storage();await answerConversation(s,e('Ногоон балерина'),[],information);assert.match((await answerConversation(s,e('сайн уу'),[],information)).text,/Сайн байна уу/);const withContact=information.map(r=>({...r,description:r.description+' Утас 9999 9999.'}));const contact=await answerConversation(s,e('утас хэд вэ'),[],withContact);assert.match(contact.text,/9152/);assert(!contact.text.includes('9999'));});

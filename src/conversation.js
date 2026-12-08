@@ -19,7 +19,7 @@ export async function answerConversation(storage,event,custom,records){
  const remember=async data=>{await storage.put(key,{...data,expires:now+TTL});await scheduleCleanup(storage,now+TTL);};
  const getRecord=id=>records.find(r=>r.id===id);
  if(/^[1-8]$/.test(query)&&context?.choices){const id=context.choices[Number(query)-1],chosen=getRecord(id);if(chosen){await remember({selected:chosen.id});return informationReply(chosen);}return {text:'Сонголтын хугацаа дууссан байна. Загварын нэрээ дахин бичнэ үү.'};}
- if(faq.kind==='answer'&&faq.custom)return {text:faq.text};
+ if(faq.kind==='greeting'||(faq.kind==='answer'&&(faq.custom||faq.category==='contact')))return {text:faq.text};
  const candidates=rankInformation(text,records),top=candidates[0];
  const selected=context?.selected?getRecord(context.selected):null;
  const terms=tokens(text).filter(t=>!['zurag','haruul','ug','tailbar','medeelel'].includes(t));
