@@ -2,6 +2,7 @@ import {fold,tokens} from './language.js';
 import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
 import {rankInformation,facetWords} from './information.js';
+import {socialReply} from './dialogue.js';
 const TTL=30*60*1000;
 const informationReply=r=>({text:r.description,...(r.imageUrl?{imageUrl:r.imageUrl}:{})});
 const categoryMarkers={pricing:['une','hyamdral','togrog'],sizing:['razmer','hemjee','sm'],delivery:['hurgelt','oron nutag'],ordering:['zahialga','tolbor','dans'],material:['material','noos','esgii']};
@@ -15,7 +16,9 @@ function facetReply(record,faq){
 export async function answerConversation(storage,event,custom,records){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
  const context=stored?.expires>now?stored:null;
- const text=event.text,query=fold(text),faq=resolveMultiple(text,custom);
+ const text=event.text,query=fold(text);
+ const social=socialReply(text,context);if(social){if(social.resetContext){await storage.put(key,{expires:0});await storage.put('reply-detail:'+event.sender,{expires:0});}return {text:social.text,preserveDetails:true};}
+ const faq=resolveMultiple(text,custom);
  const remember=async data=>{await storage.put(key,{...data,expires:now+TTL});await scheduleCleanup(storage,now+TTL);};
  const getRecord=id=>records.find(r=>r.id===id);
  if(/^[1-8]$/.test(query)&&context?.choices){const id=context.choices[Number(query)-1],chosen=getRecord(id);if(chosen){await remember({selected:chosen.id});return informationReply(chosen);}return {text:'Сонголтын хугацаа дууссан байна. Загварын нэрээ дахин бичнэ үү.'};}

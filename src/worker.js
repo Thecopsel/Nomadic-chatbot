@@ -1,4 +1,5 @@
 import { answerFor } from './answers.js';
+import {friendlyText} from './text-format.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
 export { MediaAsset } from './media.js';
@@ -28,7 +29,7 @@ export function incomingMessages(body, pageId) {
   return result;
 }
 export function outgoingParts(reply){
- let remaining=reply.text??'';const parts=[];
+ let remaining=friendlyText(reply.text??'');const parts=[];
  while(remaining.length){let end=Math.min(1800,remaining.length);if(end<remaining.length){const boundary=Math.max(remaining.lastIndexOf('\n',end),remaining.lastIndexOf(' ',end));if(boundary>500)end=boundary;const char=remaining.charCodeAt(end-1);if(char>=0xD800&&char<=0xDBFF)end--;}
   parts.push({text:remaining.slice(0,end)});remaining=remaining.slice(end).trimStart();
  }
@@ -50,7 +51,11 @@ export default {
     if (url.pathname.startsWith('/admin/')) {
       try { return await adminRoute(request,env); } catch { console.error('admin.request_failed'); return new Response('Админ үйлчилгээ түр боломжгүй байна.',{status:503,headers:{'Cache-Control':'no-store'}}); }
     }
-    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'understanding-3',botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+    if (url.pathname === '/health' && request.method === 'GET') {
+      let formatVersion='pending';
+      try{if(env.KNOWLEDGE)formatVersion=(await knowledgeCall(env,'format-status')).version??'pending';}catch{}
+      return Response.json({ok:true,service:'nomadic-chatbot',revision:'friendly-text-1',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+    }
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
       if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});

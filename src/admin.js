@@ -3,6 +3,8 @@ import {handleInformation} from './information.js';
 import {answerConversation} from './conversation.js';
 import {manageCommand,backupResponse} from './manage.js';
 import {scheduleCleanup} from './maintenance.js';
+import {formatText,migrateStoredText} from './text-format.js';
+import {detailReply,presentReply} from './presentation.js';
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,7 +18,7 @@ export function parseCommand(text){
  if(!/^\/tohirgoo(?:\s|$)/i.test(canonical))return null;
  const match=canonical.match(/^\/tohirgoo\s+("(?:[^"\\]|\\.)*")\s+("(?:[^"\\]|\\.)*")\s*$/i);
  if(!match)throw new Error('Формат: /tohirgoo "асуулт" "хариулт"');
- let question,answer;try{question=JSON.parse(match[1]).trim();answer=JSON.parse(match[2]).trim();}catch{throw new Error('Хашилтаа шалгана уу. Формат: /tohirgoo "асуулт" "хариулт"');}
+ let question,answer;try{question=formatText(JSON.parse(match[1]));answer=formatText(JSON.parse(match[2]));}catch{throw new Error('Хашилтаа шалгана уу. Формат: /tohirgoo "асуулт" "хариулт"');}
  if(!normalize(question)||question.length>300||!answer||answer.length>1500)throw new Error('Асуулт 1–300, хариулт 1–1500 тэмдэгт байна.');
  return {question,answer,key:normalize(question)};
 }
@@ -86,7 +88,7 @@ export async function adminRoute(request,env){
  return html('Not found',404);
 }
 export class KnowledgeBase {
- constructor(state,env){this.state=state;this.env=env;}
+ constructor(state,env){this.state=state;this.env=env;this.ready=typeof state.blockConcurrencyWhile==='function'?state.blockConcurrencyWhile(()=>migrateStoredText(state.storage)):migrateStoredText(state.storage);}
  async authorized(sender){
   if(this.env.ADMIN_AUTH_MODE==='psid'){
    const allowed=String(this.env.ADMIN_PSIDS??'').split(',').map(id=>id.trim()).filter(id=>/^\d+$/.test(id));
@@ -94,8 +96,10 @@ export class KnowledgeBase {
   }
   const grant=await this.state.storage.get('admin:'+sender);return !!grant&&grant.expires>Date.now()&&await hasPageManagement(grant.token,this.env);}
  async fetch(request){
+  await this.ready;
   const p=await request.json(),s=this.state.storage,now=Date.now();
   const response=value=>Response.json(value);
+  if(p.action==='format-status')return response(await s.get('text-format:version'));
   if(p.action==='backup-download')return backupResponse(s,p.token);
   if(p.action==='ticket'){const ticket=await s.get('ticket:'+p.ticket);return response(ticket&&ticket.expires>now?{sender:ticket.sender}:{});}
   if(p.action==='oauth-start'){
@@ -131,6 +135,7 @@ export class KnowledgeBase {
   }
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
+  const detail=await detailReply(s,event);if(detail)return response(detail);
   if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah)(?:\s|$)/i.test(text)){
    const managed=await manageCommand(s,this.env,event,await this.authorized(event.sender));if(managed)return response(managed);
   }
@@ -156,18 +161,18 @@ export class KnowledgeBase {
     const all=await txn.list({prefix:'faq:',limit:501});
     if(!existing&&all.size>=500)return {text:'500 FAQ-ийн хязгаарт хүрсэн. Админ экспорт хийж сангаа цэгцэлнэ үү.'};
     await txn.put(key,{question:command.question,answer:command.answer,normalized:command.key,updatedAt:new Date().toISOString(),messageTimestamp:event.timestamp});
-    const result={text:`${existing?'Шинэчиллээ':'Нэмлээ'}: ${command.question}\n${command.answer}`};
+    const result={text:`${existing?'Шинэчиллээ':'Нэмлээ'}: ${command.question}\nХариултыг хадгаллаа.`};
     await txn.put('command:'+event.mid,{...result,expires:now+2*86400000});return result;
    }));
   }
   const custom=[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}));
   const records=[...(await s.list({prefix:'info:',limit:201})).entries()].map(([id,r])=>({...r,id}));
-  return response(await answerConversation(s,event,custom,records));
+  return response(await presentReply(s,event,await answerConversation(s,event,custom,records)));
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }

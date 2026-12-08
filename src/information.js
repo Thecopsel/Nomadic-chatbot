@@ -1,8 +1,9 @@
 import {normalize,fold,tokens,similarity} from './language.js';
 import {mediaIdFor} from './media.js';
 import {scheduleCleanup} from './maintenance.js';
+import {formatText} from './text-format.js';
 const PENDING_TTL=10*60*1000;
-export const cleanDescription=value=>value.normalize('NFC').replace(/\r\n?/g,'\n').split('\n').map(line=>line.replace(/[\t \u00a0]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
+export const cleanDescription=formatText;
 export function parseInformation(text){
  const input=text.trim().replace(/[“”]/g,'"');
  const m=input.match(/^\/medeelel\s+("(?:[^"\\]|\\.)*")(?:\s+("(?:[^"\\]|\\.)*"))?\s*$/i);
@@ -43,7 +44,7 @@ export async function handleInformation(storage,env,event,isAdmin){
    await txn.put(key,record);
    if(!image)await txn.put('pending-info:'+event.sender,{key,timestamp:event.timestamp,version:event.mid,expires:now+PENDING_TTL});
    else await txn.delete('pending-info:'+event.sender);
-   const result={text:`${existing?'Шинэчиллээ':'Мэдээллийг хадгаллаа'}: ${info.title}\n${info.description}\n\n${image?'Зургийг мөн хадгаллаа.':existing?.mediaId?'Одоогийн зураг хэвээр. Солих бол 10 минутын дотор нэг зураг илгээнэ үү.':'Зураг нэмэх бол 10 минутын дотор нэг зураг илгээнэ үү.'}`};
+   const result={text:`${existing?'Шинэчиллээ':'Мэдээллийг хадгаллаа'}: ${info.title}\n${image?'Зургийг мөн хадгаллаа.':existing?.mediaId?'Одоогийн зураг хэвээр. Солих бол 10 минутын дотор нэг зураг илгээнэ үү.':'Зураг нэмэх бол 10 минутын дотор нэг зураг илгээнэ үү.'}`};
    await txn.put('info-event:'+event.mid,{result,expires:now+2*86400000});
    await scheduleCleanup(txn,now+PENDING_TTL);
    return result;

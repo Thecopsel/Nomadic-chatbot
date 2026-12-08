@@ -2,7 +2,7 @@ import {normalize,fold} from './language.js';
 import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import {scheduleCleanup,connectionAudit} from './maintenance.js';
 const PAGE_SIZE=6;
-const help='Админ командууд:\n/tohirgoo "асуулт" "хариулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID';
+const help='Админ командууд:\n/tohirgoo "асуулт" "хариулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID\nДэлгэрэнгүй — өмнөх урт хариуг бүтнээр үзэх';
 const commands=/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah)(?:\s|$)/i;
 const idFor=key=>key.replace(':','-').slice(0,key.indexOf(':')+11);
 const titleOf=r=>r.title??r.question;
