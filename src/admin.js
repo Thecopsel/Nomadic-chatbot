@@ -34,6 +34,7 @@ export async function hasPageManagement(token,env){
 }
 export async function adminRoute(request,env){
  const url=new URL(request.url),origin=env.PUBLIC_ORIGIN;
+ if(env.ADMIN_AUTH_MODE==='psid')return html('Админ тохиргоог Messenger чат дотроос ашиглана.',404);
  if(!origin||url.origin!==origin||!env.KNOWLEDGE||!env.META_APP_ID||!env.META_APP_SECRET)return html('<h1>Админ нэвтрэлт тохируулагдаагүй байна.</h1>',503);
  const jar=cookies(request);
  if(url.pathname==='/admin/login'&&request.method==='GET'){
@@ -82,7 +83,12 @@ export async function adminRoute(request,env){
 }
 export class KnowledgeBase {
  constructor(state,env){this.state=state;this.env=env;}
- async authorized(sender){const grant=await this.state.storage.get('admin:'+sender);return !!grant&&grant.expires>Date.now()&&await hasPageManagement(grant.token,this.env);}
+ async authorized(sender){
+  if(this.env.ADMIN_AUTH_MODE==='psid'){
+   const allowed=String(this.env.ADMIN_PSIDS??'').split(',').map(id=>id.trim()).filter(id=>/^\d+$/.test(id));
+   return typeof sender==='string'&&allowed.includes(sender);
+  }
+  const grant=await this.state.storage.get('admin:'+sender);return !!grant&&grant.expires>Date.now()&&await hasPageManagement(grant.token,this.env);}
  async fetch(request){
   const p=await request.json(),s=this.state.storage,now=Date.now();
   const response=value=>Response.json(value);
@@ -124,6 +130,7 @@ export class KnowledgeBase {
   if(/^\/tohirgoo(?:\s|$)/i.test(text)){
    // No grant is derived from a claimed Facebook ID or Page access token.
    if(!await this.authorized(event.sender)){
+    if(this.env.ADMIN_AUTH_MODE==='psid')return response({text:'Танд мэдээллийн сан өөрчлөх админ эрх байхгүй байна.'});
     if(!this.env.META_APP_ID||!this.env.PUBLIC_ORIGIN)return response({text:'Facebook админ нэвтрэлт хараахан тохируулагдаагүй байна.'});
     const ticket=random();await s.put('ticket:'+ticket,{sender:event.sender,expires:now+TTL});await s.setAlarm(now+TTL);
     return response({text:'Мэдээлэл өөрчлөхийн өмнө Page админ эрхээ Facebook-ээр баталгаажуулна уу. Зөвхөн өөрийн холбоосыг ашиглаарай (10 минут хүчинтэй):\n'+this.env.PUBLIC_ORIGIN+'/admin/login?ticket='+ticket});

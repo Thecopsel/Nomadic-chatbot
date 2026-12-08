@@ -47,4 +47,4 @@ python3 scripts/validate_data.py
 
 ## Чатаас FAQ нэмэх
 
-Facebook Page-ийн удирдах эрхийг нэвтрэлтээр баталгаажуулсан админ `/tohirgoo "асуулт" "хариулт"` ашиглаж сангаа шинэчилнэ. [Тохиргоо, нэвтрэлт ба экспорт](docs/chat-admin.md). Meta Facebook Login, `pages_show_list` тохиргоог нэмэх шаардлагатай. Чатаас нэмсэн FAQ нь Cloudflare Durable Object-д хадгалагдана; GitHub-д автоматаар commit хийхгүй.
+Эзний баталж бүртгэсэн Messenger ID-тай админ `/tohirgoo "асуулт" "хариулт"` ашиглаж сангаа шууд чатаас шинэчилнэ. [Тохиргоо, нэвтрэлт ба экспорт](docs/chat-admin.md). Одоогийн `ADMIN_AUTH_MODE=psid` горимд Facebook Login хэрэггүй. Page админ солигдвол `ADMIN_PSIDS` жагсаалтаа эзэн шинэчилнэ. Чатаас нэмсэн FAQ нь Cloudflare Durable Object-д хадгалагдана; GitHub-д автоматаар commit хийхгүй.

@@ -29,3 +29,27 @@ test('Messenger previews and browser refreshes leave login ticket valid until re
  assert.equal((await call(obj,'ticket',{ticket:'t'})).sender,undefined);
 });
 test('expired tickets cannot start login',async()=>{const s=state(),obj=new KnowledgeBase(s,env);await s.storage.put('ticket:old',{sender:'123',expires:0});assert.equal((await call(obj,'oauth-start',{ticket:'old',state:'x'})).ok,false);});
+
+test('registered Messenger admin can save directly without Facebook login or Graph API',async()=>{
+ const s=state(),obj=new KnowledgeBase(s,{...env,ADMIN_AUTH_MODE:'psid',ADMIN_PSIDS:'28323925223951083'}),original=fetch;
+ globalThis.fetch=async()=>{throw new Error('Graph API should not be called');};
+ try{
+ const result=await call(obj,'reply',{event:{...event('/tohirgoo "Тест асуулт" "Тест хариулт"'),sender:'28323925223951083'}});
+ assert.match(result.text,/Нэмлээ/);assert(!result.text.includes('admin/login'));
+ const result2=await call(obj,'reply',{event:event('Тест асуулт','m2')});assert.equal(result2.text,'Тест хариулт');
+ }finally{globalThis.fetch=original;}
+});
+test('unregistered Messenger sender cannot edit even with an old Facebook grant',async()=>{
+ const s=state(),manual={...env,ADMIN_AUTH_MODE:'psid',ADMIN_PSIDS:'28323925223951083'},obj=new KnowledgeBase(s,manual);
+ await s.storage.put('admin:123',{token:'old-token',expires:Date.now()+60000});
+ const r=await call(obj,'reply',{event:event('/tohirgoo "Тест" "Хориотой"')});
+ assert.match(r.text,/админ эрх байхгүй/);assert(!r.text.includes('admin/login'));assert.equal((await s.storage.list({prefix:'faq:'})).size,0);
+ assert.equal(await obj.authorized('2832392522395108'),false);
+ assert.equal(await obj.authorized('283239252239510830'),false);
+ assert.equal(await obj.authorized(28323925223951083),false);
+ const page=await adminRoute(new Request('https://test/admin/login?ticket=old'),{...manual,KNOWLEDGE:{}});assert.equal(page.status,404);
+});
+test('removing Messenger ID immediately revokes manual permission',async()=>{
+ const s=state();assert.equal(await new KnowledgeBase(s,{...env,ADMIN_AUTH_MODE:'psid',ADMIN_PSIDS:'28323925223951083'}).authorized('28323925223951083'),true);
+ assert.equal(await new KnowledgeBase(s,{...env,ADMIN_AUTH_MODE:'psid',ADMIN_PSIDS:''}).authorized('28323925223951083'),false);
+});

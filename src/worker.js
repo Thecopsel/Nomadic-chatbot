@@ -31,7 +31,7 @@ export default {
     if (url.pathname.startsWith('/admin/')) {
       try { return await adminRoute(request,env); } catch { console.error('admin.request_failed'); return new Response('Админ үйлчилгээ түр боломжгүй байна.',{status:503,headers:{'Cache-Control':'no-store'}}); }
     }
-    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'chat-admin-2',botEnabled:env.BOT_ENABLED === 'true',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'chat-psid-admin-1',botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
       if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});
