@@ -21,6 +21,10 @@
       {
         "name": "KNOWLEDGE",
         "class_name": "KnowledgeBase"
+      },
+      {
+        "name": "MEDIA",
+        "class_name": "MediaAsset"
       }
     ]
   },
@@ -35,6 +39,12 @@
       "tag": "v2",
       "new_sqlite_classes": [
         "KnowledgeBase"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": [
+        "MediaAsset"
       ]
     }
   ],

@@ -1,4 +1,5 @@
 import {normalize, answerFor} from './answers.js';
+import {handleInformation,findInformation} from './information.js';
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -125,7 +126,11 @@ export class KnowledgeBase {
    return response({ok:true,records:[...(await s.list({prefix:'faq:',limit:501})).values()]});
   }
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
-  const event=p.event,text=event.text.trim();
+  const event=p.event,text=(event.text??'').trim();
+  if(/^\/medeelel(?:\s|$)/i.test(text)||(event.images?.length??0)>0){
+   const result=await handleInformation(s,this.env,event,await this.authorized(event.sender));
+   if(result)return response(result);
+  }
   if(text==='/miniiid')return response({text:'Таны Messenger ID: '+event.sender});
   if(/^\/tohirgoo(?:\s|$)/i.test(text)){
    // No grant is derived from a claimed Facebook ID or Page access token.
@@ -150,12 +155,14 @@ export class KnowledgeBase {
   }
   const key=normalize(text),all=await s.list({prefix:'faq:',limit:501});
   const exact=[...all.values()].find(r=>r.normalized===key);
-  return response({text:exact?exact.answer:answerFor(text)});
+  if(exact)return response({text:exact.answer});
+  const information=findInformation(text,[...(await s.list({prefix:'info:',limit:201})).values()]);
+  return response(information??{text:answerFor(text)});
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }

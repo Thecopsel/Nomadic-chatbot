@@ -1,6 +1,7 @@
 import { answerFor } from './answers.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
+export { MediaAsset } from './media.js';
 const encoder = new TextEncoder();
 const MAX_BODY = 1024 * 1024;
 export async function validSignature(raw, header, secret) {
@@ -15,12 +16,13 @@ export function incomingMessages(body, pageId) {
   for (const entry of body.entry) {
     if (String(entry.id) !== pageId || !Array.isArray(entry.messaging)) continue;
     for (const event of entry.messaging) {
-      if (event?.message?.is_echo || typeof event?.message?.text !== 'string' ||
+      const images=Array.isArray(event?.message?.attachments)?event.message.attachments.filter(a=>a?.type==='image'&&typeof a?.payload?.url==='string'&&a.payload.url.length<=8192).slice(0,10).map(a=>a.payload.url):[];
+      if (event?.message?.is_echo || (typeof event?.message?.text !== 'string'&&!images.length) ||
           typeof event.message.mid !== 'string' || !/^\d+$/.test(event?.sender?.id ?? '') ||
           String(event?.recipient?.id) !== pageId || !Number.isFinite(event.timestamp)) continue;
       const age = Date.now() - event.timestamp;
       if (age < -300000 || age > 23 * 60 * 60 * 1000) continue;
-      result.push({mid:event.message.mid, sender:event.sender.id, text:event.message.text.slice(0,4000), timestamp:event.timestamp});
+      result.push({mid:event.message.mid, sender:event.sender.id, text:(typeof event.message.text==='string'?event.message.text:'').slice(0,4000), timestamp:event.timestamp,...(images.length?{images}:{})});
     }
   }
   return result;
@@ -28,10 +30,14 @@ export function incomingMessages(body, pageId) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if(url.pathname.startsWith('/media/')&&['GET','HEAD'].includes(request.method)){
+      const id=url.pathname.slice(7);if(!/^[a-f0-9]{64}$/.test(id)||!env.MEDIA)return new Response('Not found',{status:404});
+      return env.MEDIA.get(env.MEDIA.idFromName(id)).fetch('https://media/read',{method:request.method});
+    }
     if (url.pathname.startsWith('/admin/')) {
       try { return await adminRoute(request,env); } catch { console.error('admin.request_failed'); return new Response('Админ үйлчилгээ түр боломжгүй байна.',{status:503,headers:{'Cache-Control':'no-store'}}); }
     }
-    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'chat-psid-admin-1',botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'chat-images-1',botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
       if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});
@@ -89,19 +95,26 @@ export class MessageInbox {
     if (Date.now()-job.event.timestamp > 23*60*60*1000 || this.env.BOT_ENABLED !== 'true') return this.finish('expired');
     try {
       if (!job.reply) {
-        job.reply = this.env.KNOWLEDGE ? (await knowledgeCall(this.env,'reply',{event:job.event})).text : answerFor(job.event.text);
+        job.reply = this.env.KNOWLEDGE ? await knowledgeCall(this.env,'reply',{event:job.event}) : {text:answerFor(job.event.text)};
         await this.state.storage.put('job',job);
       }
-      const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
-        method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
-        body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:{text:job.reply.slice(0,1900)}}),
-        signal:AbortSignal.timeout(15000)
-      });
-      if (response.ok) {console.log('messenger.sent');return this.finish('sent');}
-      // Never log tokens, message text, recipient IDs, or upstream response bodies.
-      let details; try {details=await response.json();} catch {}
-      console.error('messenger.delivery_failed', JSON.stringify({httpStatus:response.status,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
-      if (response.status >= 400 && response.status < 500 && ![408,429].includes(response.status)) return this.finish('failed');
+      // Old queued jobs may contain a string reply. New jobs can contain text + image.
+      const reply=typeof job.reply==='string'?{text:job.reply}:job.reply;
+      const parts=[{text:reply.text.slice(0,1900)}];
+      if(reply.imageUrl)parts.push({attachment:{type:'image',payload:{url:reply.imageUrl,is_reusable:true}}});
+      for(let i=job.sentParts??0;i<parts.length;i++){
+        const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
+          method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
+          body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:parts[i]}),
+          signal:AbortSignal.timeout(15000)
+        });
+        if(response.ok){job.sentParts=i+1;await this.state.storage.put('job',job);continue;}
+        let details;try{details=await response.json();}catch{}
+        console.error('messenger.delivery_failed',JSON.stringify({httpStatus:response.status,part:i,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
+        if(response.status>=400&&response.status<500&&![408,429].includes(response.status))return this.finish('failed');
+        throw new Error('Temporary delivery failure');
+      }
+      console.log('messenger.sent');return this.finish('sent');
     } catch { console.error('Messenger delivery network failure'); }
     job.attempt++;
     if (job.attempt >= 8) return this.finish('failed');
