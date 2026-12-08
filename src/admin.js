@@ -5,6 +5,7 @@ import {manageCommand,backupResponse} from './manage.js';
 import {scheduleCleanup} from './maintenance.js';
 import {formatText,migrateStoredText} from './text-format.js';
 import {detailReply,presentReply} from './presentation.js';
+import {variantTarget} from './variants.js';
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -136,7 +137,7 @@ export class KnowledgeBase {
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
   const detail=await detailReply(s,event);if(detail)return response(detail);
-  if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah)(?:\s|$)/i.test(text)){
+  if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar)(?:\s|$)/i.test(text)){
    const managed=await manageCommand(s,this.env,event,await this.authorized(event.sender));if(managed)return response(managed);
   }
   if(/^\/medeelel(?:\s|$)/i.test(text)||(event.images?.length??0)>0){
@@ -167,7 +168,9 @@ export class KnowledgeBase {
   }
   const custom=[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}));
   const records=[...(await s.list({prefix:'info:',limit:201})).entries()].map(([id,r])=>({...r,id}));
-  return response(await presentReply(s,event,await answerConversation(s,event,custom,records)));
+  const target=await variantTarget(s,text);
+  const queryEvent=target?{...event,text:target}:event;
+  return response(await presentReply(s,event,await answerConversation(s,queryEvent,custom,records)));
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();

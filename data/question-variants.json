@@ -1,0 +1,850 @@
+{
+  "schemaVersion": 1,
+  "provenance": "authored_language_examples_not_actual_customer_messages",
+  "actualCustomerMessages": 0,
+  "description": "Кирилл, латин, холимог, товчлол, залгаж бичсэн болон ярианы хэлбэрийн туршилтын жишээ. Бодит хэрэглэгчээс цуглуулсан гэж үзэхгүй.",
+  "records": [
+    {
+      "faqId": "felt-017",
+      "topic": "үнэ",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Үнэ нь хэд юм бол?"
+        },
+        {
+          "form": "latin",
+          "text": "une hed ym bol"
+        },
+        {
+          "form": "mixed",
+          "text": "үнэ hed ve"
+        },
+        {
+          "form": "compact",
+          "text": "unehedve"
+        },
+        {
+          "form": "colloquial",
+          "text": "үнийн мэдээлэл авъя"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "vne hed ve"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-005",
+      "topic": "утас",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Утасны дугаараа хэлээч"
+        },
+        {
+          "form": "latin",
+          "text": "utasnii dugaar heleech"
+        },
+        {
+          "form": "mixed",
+          "text": "утасны dugaar"
+        },
+        {
+          "form": "compact",
+          "text": "utasniidugaar"
+        },
+        {
+          "form": "colloquial",
+          "text": "утсаа өгөөч"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "utas hed bdag ve"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-006",
+      "topic": "хаяг",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хаяг байршлаа өгөөч"
+        },
+        {
+          "form": "latin",
+          "text": "hayag bairshil uguuch"
+        },
+        {
+          "form": "mixed",
+          "text": "хаяг haana"
+        },
+        {
+          "form": "compact",
+          "text": "haana baidgiin"
+        },
+        {
+          "form": "colloquial",
+          "text": "hayaghaana"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "Хаанаас очиж авах вэ?"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-007",
+      "topic": "ажиллах цаг",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хэдээс хэд хүртэл нээлттэй вэ?"
+        },
+        {
+          "form": "latin",
+          "text": "ajillah tsag ni"
+        },
+        {
+          "form": "mixed",
+          "text": "ажлын tsag"
+        },
+        {
+          "form": "compact",
+          "text": "tsagiinhuvaari"
+        },
+        {
+          "form": "colloquial",
+          "text": "Өнөөдөр хэд хүртэл ажиллах вэ?"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "ajliin tsag heleech"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-008",
+      "topic": "хүргэлт",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хүргэлт хийж өгөх үү?"
+        },
+        {
+          "form": "latin",
+          "text": "hvrgelt bnu"
+        },
+        {
+          "form": "mixed",
+          "text": "хүргэлт bdag uu"
+        },
+        {
+          "form": "compact",
+          "text": "hurgeltteiyu"
+        },
+        {
+          "form": "colloquial",
+          "text": "hurgelt bdiimuu"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "хүргүүлж авч болох уу"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-057",
+      "topic": "хүргэлтийн үнэ",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хүргэлтийн төлбөр хэд юм?"
+        },
+        {
+          "form": "latin",
+          "text": "hurgeltiin tulbur hed ve"
+        },
+        {
+          "form": "mixed",
+          "text": "хүргэлтийн une"
+        },
+        {
+          "form": "compact",
+          "text": "hurgeltiinune"
+        },
+        {
+          "form": "colloquial",
+          "text": "үнэгүй хүргэлттэй юу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "hurgeltiin unee heleech"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-021",
+      "topic": "размер",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Размерын мэдээллээ өгөөч"
+        },
+        {
+          "form": "latin",
+          "text": "razmerin medeelel"
+        },
+        {
+          "form": "mixed",
+          "text": "размер bga yu"
+        },
+        {
+          "form": "compact",
+          "text": "razmerhedtei"
+        },
+        {
+          "form": "colloquial",
+          "text": "37toi bnu"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "хэдэн размерууд байгаа вэ"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-022",
+      "topic": "хүүхдийн размер",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хүүхдэд таарах размер бий юу"
+        },
+        {
+          "form": "latin",
+          "text": "huuhdiin hemjee bnu"
+        },
+        {
+          "form": "mixed",
+          "text": "хүүхдийн size"
+        },
+        {
+          "form": "compact",
+          "text": "huuhdiinrazmer"
+        },
+        {
+          "form": "colloquial",
+          "text": "бага насны хүүхдийн размер"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "huuhded hiij ugdug uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-002",
+      "topic": "гар хийц",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Гар хийцтэй юу"
+        },
+        {
+          "form": "latin",
+          "text": "garaar oyodog uu"
+        },
+        {
+          "form": "mixed",
+          "text": "100% гар hiits"
+        },
+        {
+          "form": "compact",
+          "text": "garhiits"
+        },
+        {
+          "form": "colloquial",
+          "text": "гараар хийсэн үү"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "handmade yumuu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-003",
+      "topic": "материал",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Яг юугаар хийдэг юм бэ?"
+        },
+        {
+          "form": "latin",
+          "text": "yugaar hiideg ym"
+        },
+        {
+          "form": "mixed",
+          "text": "ямар material"
+        },
+        {
+          "form": "compact",
+          "text": "yamarmaterial"
+        },
+        {
+          "form": "colloquial",
+          "text": "ямар эдээр урладаг вэ"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "esgiigeer hiisen uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-015",
+      "topic": "угаах",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Угааж цэвэрлэж болох уу"
+        },
+        {
+          "form": "latin",
+          "text": "ugaaj tseverlej boloh uu"
+        },
+        {
+          "form": "mixed",
+          "text": "угааж boloh uu"
+        },
+        {
+          "form": "compact",
+          "text": "ugaajbolohuu"
+        },
+        {
+          "form": "colloquial",
+          "text": "машинд угаах боломжтой юу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "yaj ugaadag yum"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-048",
+      "topic": "захиалах",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Яаж захиалга өгөх вэ"
+        },
+        {
+          "form": "latin",
+          "text": "yaj zahialga uguh ve"
+        },
+        {
+          "form": "mixed",
+          "text": "захиалга ogmoor"
+        },
+        {
+          "form": "compact",
+          "text": "zahialgaogoh"
+        },
+        {
+          "form": "colloquial",
+          "text": "авмаар байна"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "avmaar bn"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-049",
+      "topic": "төлбөр данс",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Төлбөрийн дансаа явуулаарай"
+        },
+        {
+          "form": "latin",
+          "text": "tulburiin dans hed ve"
+        },
+        {
+          "form": "mixed",
+          "text": "дансны dugaar"
+        },
+        {
+          "form": "compact",
+          "text": "dansaayavuul"
+        },
+        {
+          "form": "colloquial",
+          "text": "төлбөрөө яаж хийх юм бэ"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "yaj tulbur hiih uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-058",
+      "topic": "орон нутаг",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Орон нутаг руу хүргэдэг үү"
+        },
+        {
+          "form": "latin",
+          "text": "oron nutag ruu hurgeh uu"
+        },
+        {
+          "form": "mixed",
+          "text": "аймаг ruu"
+        },
+        {
+          "form": "compact",
+          "text": "oronnutag"
+        },
+        {
+          "form": "colloquial",
+          "text": "хөдөө хүргэлт хийдэг үү"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "sum ruu yavuulah uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-062",
+      "topic": "солих",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Размер таарахгүй бол яах вэ"
+        },
+        {
+          "form": "latin",
+          "text": "razmer taarahgui bol yah ve"
+        },
+        {
+          "form": "mixed",
+          "text": "размер solij boloh"
+        },
+        {
+          "form": "compact",
+          "text": "razmersolih"
+        },
+        {
+          "form": "colloquial",
+          "text": "солих нөхцөл юу вэ"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "solilt hiih uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-063",
+      "topic": "буцаах",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Буцаалтын нөхцөл юу вэ"
+        },
+        {
+          "form": "latin",
+          "text": "butsaaltiin nuhtsul"
+        },
+        {
+          "form": "mixed",
+          "text": "буцаалт hiih"
+        },
+        {
+          "form": "compact",
+          "text": "butsaalt"
+        },
+        {
+          "form": "colloquial",
+          "text": "буцааж өгөх боломж бий юу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "butsaaj uguh uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-064",
+      "topic": "баталгаа",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Баталгааны хугацаа хэд вэ"
+        },
+        {
+          "form": "latin",
+          "text": "batalgaanii hugatsaa"
+        },
+        {
+          "form": "mixed",
+          "text": "баталгаа hed"
+        },
+        {
+          "form": "compact",
+          "text": "batalgaabiyu"
+        },
+        {
+          "form": "colloquial",
+          "text": "баталгаатай зардаг уу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "warranty hugatsaa"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-065",
+      "topic": "засвар",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Оёдол задарсан бол засах уу"
+        },
+        {
+          "form": "latin",
+          "text": "oyodol zadarsan"
+        },
+        {
+          "form": "mixed",
+          "text": "оёдол repair"
+        },
+        {
+          "form": "compact",
+          "text": "oyodolzasah"
+        },
+        {
+          "form": "colloquial",
+          "text": "засвар хийдэг үү"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "zasaj uguh uu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-018",
+      "topic": "хямдрал",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Хямдрал байгаа юм уу"
+        },
+        {
+          "form": "latin",
+          "text": "hyamdral baigaa yu"
+        },
+        {
+          "form": "mixed",
+          "text": "хямдрал bgaa"
+        },
+        {
+          "form": "compact",
+          "text": "hyamdralbnau"
+        },
+        {
+          "form": "colloquial",
+          "text": "урамшуулалтай байгаа юу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "sale hiij bga yu"
+        }
+      ]
+    },
+    {
+      "faqId": "felt-019",
+      "topic": "бөөний үнэ",
+      "variants": [
+        {
+          "form": "cyrillic",
+          "text": "Бөөний үнийг хэлээч"
+        },
+        {
+          "form": "latin",
+          "text": "boonii uniin medeelel"
+        },
+        {
+          "form": "mixed",
+          "text": "бөөний price"
+        },
+        {
+          "form": "compact",
+          "text": "booniiune"
+        },
+        {
+          "form": "colloquial",
+          "text": "олноор авбал хямдрах уу"
+        },
+        {
+          "form": "alternate_latin",
+          "text": "boonoor avbal hed ve"
+        }
+      ]
+    }
+  ],
+  "evaluationCases": [
+    {
+      "query": "ene balerina hed bdiin",
+      "expected": "felt-017"
+    },
+    {
+      "query": "uneee ni hed boloh bol",
+      "expected": "felt-017"
+    },
+    {
+      "query": "balerinaunehedve",
+      "expected": "felt-017"
+    },
+    {
+      "query": "utasniidugaarogooch",
+      "expected": "felt-005"
+    },
+    {
+      "query": "холбогдох утсаа явуулж өгнө үү",
+      "expected": "felt-005"
+    },
+    {
+      "query": "utasnii nomer bnu",
+      "expected": "felt-005"
+    },
+    {
+      "query": "hayaghaanawe",
+      "expected": "felt-006"
+    },
+    {
+      "query": "delguur haan bdagiin",
+      "expected": "felt-006"
+    },
+    {
+      "query": "хаягаа хэлж өгөх үү",
+      "expected": "felt-006"
+    },
+    {
+      "query": "ajillahtsag",
+      "expected": "felt-007"
+    },
+    {
+      "query": "tsagiin huvaariig yavuulaach",
+      "expected": "felt-007"
+    },
+    {
+      "query": "хэзээ хаах вэ",
+      "expected": "felt-007"
+    },
+    {
+      "query": "hurgeltbnu",
+      "expected": "felt-008"
+    },
+    {
+      "query": "hurgej ugdug bizde",
+      "expected": "felt-008"
+    },
+    {
+      "query": "хүргэлт байдаг юм болов уу",
+      "expected": "felt-008"
+    },
+    {
+      "query": "hurgeltiinunehedve",
+      "expected": "felt-057"
+    },
+    {
+      "query": "hvrgeltiin tulbur hed bol",
+      "expected": "felt-057"
+    },
+    {
+      "query": "хүргэлт хэдээр хийх вэ",
+      "expected": "felt-057"
+    },
+    {
+      "query": "razmerhedteive",
+      "expected": "felt-021"
+    },
+    {
+      "query": "38тай байгаа юм болов уу",
+      "expected": "felt-021"
+    },
+    {
+      "query": "hemjeenii songoltoo heleech",
+      "expected": "felt-021"
+    },
+    {
+      "query": "huuhdiinrazmerbnu",
+      "expected": "felt-022"
+    },
+    {
+      "query": "хүүхдийн гутал хийлгэж болох уу",
+      "expected": "felt-022"
+    },
+    {
+      "query": "huuhdiin hemjeetei yu",
+      "expected": "felt-022"
+    },
+    {
+      "query": "garaarhiideguu",
+      "expected": "felt-002"
+    },
+    {
+      "query": "gar hiitsiin gutal mun uu",
+      "expected": "felt-002"
+    },
+    {
+      "query": "гараараа урладаг юм уу",
+      "expected": "felt-002"
+    },
+    {
+      "query": "yamarmaterialaarhiidegve",
+      "expected": "felt-003"
+    },
+    {
+      "query": "esgii materialtai bizde",
+      "expected": "felt-003"
+    },
+    {
+      "query": "материалын тухай хэлээч",
+      "expected": "felt-003"
+    },
+    {
+      "query": "ugaajbolohymuu",
+      "expected": "felt-015"
+    },
+    {
+      "query": "yajugaahve",
+      "expected": "felt-015"
+    },
+    {
+      "query": "угаалгын зааврыг хэлж өгөөч",
+      "expected": "felt-015"
+    },
+    {
+      "query": "yajzahialahve",
+      "expected": "felt-048"
+    },
+    {
+      "query": "zahialga uguhiin tuld yah ve",
+      "expected": "felt-048"
+    },
+    {
+      "query": "авах гэсэн юм аа",
+      "expected": "felt-048"
+    },
+    {
+      "query": "tulburyajhiihve",
+      "expected": "felt-049"
+    },
+    {
+      "query": "dansa uguuch ee",
+      "expected": "felt-049"
+    },
+    {
+      "query": "данс руу шилжүүлж болох уу",
+      "expected": "felt-049"
+    },
+    {
+      "query": "oronnutagruuyavuulahuu",
+      "expected": "felt-058"
+    },
+    {
+      "query": "aimag sum ruu hurgelt",
+      "expected": "felt-058"
+    },
+    {
+      "query": "орон нутгийн хүргэлтийн нөхцөл",
+      "expected": "felt-058"
+    },
+    {
+      "query": "razmersolijbolohuu",
+      "expected": "felt-062"
+    },
+    {
+      "query": "taarahgui bol solij uguh uu",
+      "expected": "felt-062"
+    },
+    {
+      "query": "хэмжээ таарахгүй тохиолдолд",
+      "expected": "felt-062"
+    },
+    {
+      "query": "butsaajbolohuu",
+      "expected": "felt-063"
+    },
+    {
+      "query": "butsaalt avdag bizde",
+      "expected": "felt-063"
+    },
+    {
+      "query": "бараагаа буцаамаар байна",
+      "expected": "felt-063"
+    },
+    {
+      "query": "batalgaahugatsaa",
+      "expected": "felt-064"
+    },
+    {
+      "query": "batalgaa hed bdag ve",
+      "expected": "felt-064"
+    },
+    {
+      "query": "баталгаа өгдөг биз дээ",
+      "expected": "felt-064"
+    },
+    {
+      "query": "oyodolzadarsanbolyahve",
+      "expected": "felt-065"
+    },
+    {
+      "query": "zasvar hiilgeh heregtei bn",
+      "expected": "felt-065"
+    },
+    {
+      "query": "оёдлыг засуулах гэсэн юм",
+      "expected": "felt-065"
+    },
+    {
+      "query": "hyamdralbnu",
+      "expected": "felt-018"
+    },
+    {
+      "query": "hyamdarsan yum bga yu",
+      "expected": "felt-018"
+    },
+    {
+      "query": "хямдрах боломж бий юу",
+      "expected": "felt-018"
+    },
+    {
+      "query": "booniiunehedve",
+      "expected": "felt-019"
+    },
+    {
+      "query": "olnoor avahad yamar unetei",
+      "expected": "felt-019"
+    },
+    {
+      "query": "бөөнөөр авах нөхцөлийг хэлээч",
+      "expected": "felt-019"
+    }
+  ]
+}

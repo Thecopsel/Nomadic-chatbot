@@ -54,7 +54,7 @@ export default {
     if (url.pathname === '/health' && request.method === 'GET') {
       let formatVersion='pending';
       try{if(env.KNOWLEDGE)formatVersion=(await knowledgeCall(env,'format-status')).version??'pending';}catch{}
-      return Response.json({ok:true,service:'nomadic-chatbot',revision:'friendly-text-1',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+      return Response.json({ok:true,service:'nomadic-chatbot',revision:'catalog-variants-1',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     }
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {

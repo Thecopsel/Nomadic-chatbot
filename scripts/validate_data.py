@@ -61,3 +61,20 @@ assert all(isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in
 evaluation = json.loads((data / "understanding-evaluation.json").read_text())["cases"]
 assert all(c["expected"] is None or c["expected"] in footwear_ids for c in evaluation)
 print(f"OK: search aliases reference existing FAQ; {len(evaluation)} independent wording cases.")
+
+# Expansion must remain unique, concise and traceable, without manufactured stock or reviews.
+assert len({re.sub(r'\W', '', r['question'].lower()) for r in footwear}) == len(footwear)
+assert all(0 < len(r['answer']) <= 650 for r in footwear)
+for r in footwear[144:]:
+    assert r['sourceIds'] == ['advisory']
+    assert r['status'] in ('general_guidance', 'needs_confirmation')
+    assert r['requiresStaffConfirmation'] == (r['status'] == 'needs_confirmation')
+corpus = json.loads((data / 'question-variants.json').read_text())
+assert corpus['actualCustomerMessages'] == 0
+assert all(r['faqId'] in footwear_ids for r in corpus['records'])
+training = {v['text'] for r in corpus['records'] for v in r['variants']}
+assert all(c['expected'] in footwear_ids and c['query'] not in training for c in corpus['evaluationCases'])
+coverage = json.loads((data / 'catalog-coverage.json').read_text())
+assert len(coverage['topics']) == 10 and not coverage['actualCustomerDataIncluded']
+assert all(set(t['faqIds']) <= footwear_ids for t in coverage['topics'])
+print(f"OK: unique concise FAQ, {len(training)} authored variants, {len(corpus['evaluationCases'])} held-out cases; coverage references resolve.")

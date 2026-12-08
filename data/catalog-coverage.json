@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "actualCustomerDataIncluded": false,
+  "topics": [
+    {
+      "id": "model-comparison",
+      "name": "Загварын ялгаа",
+      "faqIds": [
+        "felt-117",
+        "felt-118"
+      ],
+      "state": "visual_observation_and_guidance"
+    },
+    {
+      "id": "use-case",
+      "name": "Хэнд, хаана өмсөх",
+      "faqIds": [
+        "felt-119",
+        "felt-120",
+        "felt-121"
+      ],
+      "state": "needs_manufacturer_confirmation"
+    },
+    {
+      "id": "construction",
+      "name": "Ул, доторлогоо, зуузай",
+      "faqIds": [
+        "felt-027",
+        "felt-035",
+        "felt-036",
+        "felt-122"
+      ],
+      "state": "partially_known"
+    },
+    {
+      "id": "color-decoration",
+      "name": "Өнгө, чимэглэлийн нэршил",
+      "faqIds": [
+        "felt-123",
+        "felt-124",
+        "felt-125"
+      ],
+      "state": "visual_observation_not_stock"
+    },
+    {
+      "id": "media",
+      "name": "Бодит зураг, видео",
+      "faqIds": [
+        "felt-126",
+        "felt-127",
+        "felt-128"
+      ],
+      "state": "needs_actual_assets"
+    },
+    {
+      "id": "handmade-process",
+      "name": "Гар хийцийн явц",
+      "faqIds": [
+        "felt-129",
+        "felt-130",
+        "felt-131"
+      ],
+      "state": "handmade_confirmed_details_missing"
+    },
+    {
+      "id": "fitting",
+      "name": "Өмсөж үзэх зөвлөгөө",
+      "faqIds": [
+        "felt-132",
+        "felt-133",
+        "felt-134"
+      ],
+      "state": "general_guidance"
+    },
+    {
+      "id": "complaints",
+      "name": "Гомдол ба шийдвэрлэх алхам",
+      "faqIds": [
+        "felt-135",
+        "felt-062",
+        "felt-063",
+        "felt-065"
+      ],
+      "state": "guidance_not_policy"
+    },
+    {
+      "id": "brand-story",
+      "name": "Брэндийн түүх",
+      "faqIds": [
+        "felt-136",
+        "felt-137",
+        "felt-138",
+        "felt-139"
+      ],
+      "state": "needs_owner_information"
+    },
+    {
+      "id": "question-variants",
+      "name": "Асуултын өөр бичлэгүүд",
+      "faqIds": [
+        "felt-143"
+      ],
+      "state": "authored_variants_not_actual_chats"
+    }
+  ],
+  "brandStory": {
+    "foundedYear": null,
+    "founderName": null,
+    "officialMission": null,
+    "officialStory": null,
+    "manufacturingLocation": null,
+    "status": "needs_confirmation"
+  },
+  "actualCustomerExamples": [],
+  "customerExampleTemplate": {
+    "question": null,
+    "staffApprovedAnswer": null,
+    "productName": null,
+    "verifiedAt": null,
+    "personalDataRemoved": true,
+    "status": "unfilled_not_publishable"
+  },
+  "mediaRequests": [
+    {
+      "type": "worn-view",
+      "url": null,
+      "caption": null,
+      "sourceId": null,
+      "status": "needs_actual_asset"
+    },
+    {
+      "type": "sole-closeup",
+      "url": null,
+      "caption": null,
+      "sourceId": null,
+      "status": "needs_actual_asset"
+    },
+    {
+      "type": "lining-closeup",
+      "url": null,
+      "caption": null,
+      "sourceId": null,
+      "status": "needs_actual_asset"
+    },
+    {
+      "type": "stitching-closeup",
+      "url": null,
+      "caption": null,
+      "sourceId": null,
+      "status": "needs_actual_asset"
+    },
+    {
+      "type": "short-video",
+      "url": null,
+      "caption": null,
+      "sourceId": null,
+      "status": "needs_actual_asset"
+    }
+  ],
+  "productFieldsToComplete": [
+    "officialName",
+    "price",
+    "availableColors",
+    "sizes",
+    "stock",
+    "intendedUse",
+    "soleMaterial",
+    "lining",
+    "heelConstruction",
+    "manufacturingLeadTime",
+    "careInstructions",
+    "verifiedAt"
+  ],
+  "complaintIntakeTemplate": {
+    "orderReference": null,
+    "productName": null,
+    "issueDescription": null,
+    "actualPhoto": null,
+    "staffDecision": null,
+    "status": "unfilled_not_a_service_promise"
+  }
+}

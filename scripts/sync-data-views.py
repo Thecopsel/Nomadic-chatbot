@@ -14,13 +14,20 @@ for stem in ['felt-footwear-knowledge', 'general-knowledge']:
     with target.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
         fields, original = reader.fieldnames, list(reader)
-    by_id = {record['id']: record for record in records}
+    old_by_id = {row['id']: row for row in original}
     updated = []
-    for old_row in original:
-        row, record = dict(old_row), by_id[old_row['id']]
-        for field in ['question', 'answer', 'shortAnswer', 'detailedAnswer', 'title']:
-            if field in row and field in record:
-                row[field] = record[field]
+    for record in records:
+        row = dict(old_by_id.get(record['id'], {field: '' for field in fields}))
+        for field in fields:
+            if field in record:
+                value = record[field]
+                if isinstance(value, list):
+                    row[field] = ';'.join(value)
+                elif isinstance(value, dict):
+                    if field == 'source' and not row[field]:
+                        row[field] = value.get('file', '') + '#' + value.get('topic', '')
+                elif value is not None:
+                    row[field] = str(value)
         updated.append(row)
     if original != updated:
         with target.open('w', encoding='utf-8-sig', newline='') as f:

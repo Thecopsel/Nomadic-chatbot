@@ -22,6 +22,8 @@ export function rankFaq(text,custom=[]){
  const memo=new Map(),sim=(a,b)=>{const key=a+'|'+b;if(!memo.has(key))memo.set(key,similarity(a,b));return memo.get(key);};
  return effective.map(({record,phrases})=>{
   let score=0,exact=false,bestPrecision=0;
+  // Holding a finished order is a distinct intent from production lead time.
+  if(record.id==='felt-374'&&!folded.includes('hadgal'))return {record,score:0,exact:false};
   for(const phrase of phrases){
    if(phrase.folded===folded){score=Math.max(score,2+(record.custom?.1:0));exact=true;continue;}
    if(phrase.terms.some(t=>/^\d/.test(t)&&!numeric.includes(t)))continue;
@@ -44,6 +46,9 @@ export function resolveFaq(text,custom=[]){
  if(/^(tuslamj|help|yu asuj boloh)$/.test(folded))return {text:'Үнэ, размер, хүргэлт, хаяг, эсгий материал, гар хийц, загвар болон арчилгааны талаар асууж болно. Жишээ: “Хаяг хаана вэ?”, “balerina une hed ve?”, “Хэрхэн угаах вэ?”',kind:'greeting'};
  const cleaned=original.replace(/^(сайн\s*(?:байна\s*)?уу|sain\s*(?:baina\s*)?uu|hi|hello)[,!\s]+/i,'');
  let query=cleaned;
+ const rawFold=fold(cleaned),rawTerms=tokens(cleaned,{keepFillers:true});
+ if((/(?:^| )(?:hedin|hedim|hedinh)(?: |$)/.test(rawFold)||(/(?:gutal|balerina|zagvar)/.test(rawFold)&&/(?:^| )hed(?: |$)/.test(rawFold)))&&!rawTerms.some(t=>['utas','dugar','hayag','razmer'].includes(t)))query+=' үнэ';
+ if(/(?:avah gesen|avmaar|^avya$|^avna$|^zahialya$)/.test(rawFold)&&!/(butsa|soli|hayag|utas|hurgelt|une)/.test(rawFold))query+=' захиалга';
  if(/(?:^|\s)(?:[2-4]\d|50)(?:тай|той|toi|tai)?(?:\s|$)/i.test(query)&&!/хэдэн\s*(градус|хоног|сар)|төгрөг|price|une/i.test(query)&&!/(размер|size|razmer)/i.test(query))query+=' размер';
  const ranked=rankFaq(query,custom),top=ranked[0],next=ranked[1];
  if(!top||top.score<.79)return {text:fallback,kind:'unknown'};

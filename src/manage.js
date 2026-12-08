@@ -1,9 +1,10 @@
 import {normalize,fold} from './language.js';
 import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import {scheduleCleanup,connectionAudit} from './maintenance.js';
+import {saveVariant} from './variants.js';
 const PAGE_SIZE=6;
-const help='Админ командууд:\n/tohirgoo "асуулт" "хариулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID\nДэлгэрэнгүй — өмнөх урт хариуг бүтнээр үзэх';
-const commands=/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah)(?:\s|$)/i;
+const help='Админ командууд:\n/tohirgoo "асуулт" "хариулт"\n/huvilbar "өөр бичлэг" "үндсэн асуулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID\nДэлгэрэнгүй — өмнөх урт хариуг бүтнээр үзэх';
+const commands=/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar)(?:\s|$)/i;
 const idFor=key=>key.replace(':','-').slice(0,key.indexOf(':')+11);
 const titleOf=r=>r.title??r.question;
 const argument=text=>{const s=text.trim();if(!s)return '';if(s[0]==='"'){try{return JSON.parse(s);}catch{throw new Error('Аргументаа давхар хашилтад зөв бичнэ үү.');}}return s;};
@@ -14,6 +15,7 @@ export async function manageCommand(storage,env,event,authorized){
  const cmd=match[1].toLowerCase(),raw=event.text.trim().slice(match[0].length).trim(),now=Date.now();
  if(cmd==='tuslamj')return {text:help};
  if(cmd==='shalgah')return connectionAudit(env);
+ if(cmd==='huvilbar')return saveVariant(storage,event.text);
  if(cmd==='bolih'){await storage.delete('pending-info:'+event.sender);return {text:'Зураг хүлээхийг цуцаллаа. Хадгалсан тайлбар хэвээр.'};}
  const cached=await storage.get('manage-event:'+event.mid);if(cached)return cached.result;
  const rows=await active(storage);
@@ -30,7 +32,7 @@ export async function manageCommand(storage,env,event,authorized){
  if(cmd==='export'){
   if(!env.PUBLIC_ORIGIN)return {text:'Нөөц татах хаяг тохируулагдаагүй байна.'};
   const token=(crypto.randomUUID()+crypto.randomUUID()).replaceAll('-','');
-  const snapshot={schemaVersion:1,brand:'Nomadicstep',exportedAt:new Date().toISOString(),faq:rows.filter(r=>r.key.startsWith('faq:')).map(r=>({id:r.id,...r.record})),information:rows.filter(r=>r.key.startsWith('info:')).map(r=>({id:r.id,...r.record})),note:'Зургийн холбоос багтсан. Зургийн бинар файлууд тусдаа Cloudflare MediaAsset-д хадгалагдана.'};
+  const snapshot={schemaVersion:1,brand:'Nomadicstep',exportedAt:new Date().toISOString(),faq:rows.filter(r=>r.key.startsWith('faq:')).map(r=>({id:r.id,...r.record})),information:rows.filter(r=>r.key.startsWith('info:')).map(r=>({id:r.id,...r.record})),questionVariants:[...(await storage.list({prefix:'variant:',limit:1001})).values()],note:'Зургийн холбоос багтсан. Зургийн бинар файлууд тусдаа Cloudflare MediaAsset-д хадгалагдана.'};
   const bytes=new TextEncoder().encode(JSON.stringify(snapshot,null,2)),count=Math.ceil(bytes.length/65536);
   const result={text:'FAQ, мэдээллийн JSON нөөц файл бэлэн. Холбоос 1 цаг хүчинтэй. Зургийн холбоос багтсан, эх зургийн файлууд тусдаа хадгалагдана.',fileUrl:env.PUBLIC_ORIGIN+'/backup/'+token+'.json'};
   result.text+='\n'+result.fileUrl;
