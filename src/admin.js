@@ -1,5 +1,8 @@
 import {normalize, answerFor} from './answers.js';
-import {handleInformation,findInformation} from './information.js';
+import {handleInformation} from './information.js';
+import {answerConversation} from './conversation.js';
+import {manageCommand,backupResponse} from './manage.js';
+import {scheduleCleanup} from './maintenance.js';
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -93,11 +96,12 @@ export class KnowledgeBase {
  async fetch(request){
   const p=await request.json(),s=this.state.storage,now=Date.now();
   const response=value=>Response.json(value);
+  if(p.action==='backup-download')return backupResponse(s,p.token);
   if(p.action==='ticket'){const ticket=await s.get('ticket:'+p.ticket);return response(ticket&&ticket.expires>now?{sender:ticket.sender}:{});}
   if(p.action==='oauth-start'){
    const ticket=await s.get('ticket:'+p.ticket);if(!ticket||ticket.expires<=now)return response({ok:false});
    // GET previews and refreshes must not consume a Messenger login ticket.
-   await s.put('oauth:'+p.state,{sender:ticket.sender,ticket:p.ticket,expires:Math.min(ticket.expires,now+TTL)});await s.setAlarm(now+TTL);return response({ok:true});
+   await s.put('oauth:'+p.state,{sender:ticket.sender,ticket:p.ticket,expires:Math.min(ticket.expires,now+TTL)});await scheduleCleanup(s,now+TTL);return response({ok:true});
   }
   if(p.action.startsWith('oauth-')){
    return response(await s.transaction(async txn=>{
@@ -127,6 +131,9 @@ export class KnowledgeBase {
   }
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
+  if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah)(?:\s|$)/i.test(text)){
+   const managed=await manageCommand(s,this.env,event,await this.authorized(event.sender));if(managed)return response(managed);
+  }
   if(/^\/medeelel(?:\s|$)/i.test(text)||(event.images?.length??0)>0){
    const result=await handleInformation(s,this.env,event,await this.authorized(event.sender));
    if(result)return response(result);
@@ -137,7 +144,7 @@ export class KnowledgeBase {
    if(!await this.authorized(event.sender)){
     if(this.env.ADMIN_AUTH_MODE==='psid')return response({text:'Танд мэдээллийн сан өөрчлөх админ эрх байхгүй байна.'});
     if(!this.env.META_APP_ID||!this.env.PUBLIC_ORIGIN)return response({text:'Facebook админ нэвтрэлт хараахан тохируулагдаагүй байна.'});
-    const ticket=random();await s.put('ticket:'+ticket,{sender:event.sender,expires:now+TTL});await s.setAlarm(now+TTL);
+    const ticket=random();await s.put('ticket:'+ticket,{sender:event.sender,expires:now+TTL});await scheduleCleanup(s,now+TTL);
     return response({text:'Мэдээлэл өөрчлөхийн өмнө Page админ эрхээ Facebook-ээр баталгаажуулна уу. Зөвхөн өөрийн холбоосыг ашиглаарай (10 минут хүчинтэй):\n'+this.env.PUBLIC_ORIGIN+'/admin/login?ticket='+ticket});
    }
    let command;try{command=parseCommand(text);}catch(e){return response({text:e.message});}
@@ -153,19 +160,19 @@ export class KnowledgeBase {
     await txn.put('command:'+event.mid,{...result,expires:now+2*86400000});return result;
    }));
   }
-  const key=normalize(text),all=await s.list({prefix:'faq:',limit:501});
-  const exact=[...all.values()].find(r=>r.normalized===key);
-  if(exact)return response({text:exact.answer});
-  const information=findInformation(text,[...(await s.list({prefix:'info:',limit:201})).values()]);
-  return response(information??{text:answerFor(text)});
+  const custom=[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}));
+  const records=[...(await s.list({prefix:'info:',limit:201})).entries()].map(([id,r])=>({...r,id}));
+  return response(await answerConversation(s,event,custom,records));
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }
-  await s.setAlarm(now+3600000);
+  const backups=await s.list({prefix:'backup:',limit:1000});
+  for(const [key,value] of backups)if(value.expires<=now){const token=key.slice(7);for(let i=0;i<value.count;i++)await s.delete(`backup-chunk:${token}:${i}`);await s.delete(key);}
+  await scheduleCleanup(s,now+3600000);
  }
 }

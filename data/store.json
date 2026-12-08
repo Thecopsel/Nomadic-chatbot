@@ -3,7 +3,7 @@
   "pageUrl": "https://www.facebook.com/profile.php?id=100063886036432",
   "pageId": "100063886036432",
   "phone": "+976 9152 0402",
-  "address": "Баянзүрх дүүрэг, Улаанбаатар, Монгол",
+  "address": "Хархорум плаза, 3 давхар, 311 тоот (Page-ийн ковер; очихын өмнө баталгаажуулна)",
   "hoursListing": "Always open",
   "deliveryListing": "Contactless delivery",
   "hours": null,
@@ -22,7 +22,9 @@
     "pageUrl": "https://www.facebook.com/profile.php?id=100063886036432",
     "postsFullyReviewed": false,
     "commentsReviewed": false,
-    "note": "Always open нь хуудасны бүртгэл; дэлгүүр 24 цаг ажиллах эсэх баталгаажаагүй. Хүргэлтийн үнэ, бүс, хугацаа тодорхойгүй."
+    "note": "Always open нь хуудасны бүртгэл; дэлгүүр 24 цаг ажиллах эсэх баталгаажаагүй. Хүргэлтийн үнэ, бүс, хугацаа тодорхойгүй.",
+    "lastPublicReview": "2026-12-08",
+    "privateMessagesReviewed": false
   },
   "description": "Nomadicstep нь эсгийгээр гутал хийдэг. Хэрэглэгчийн мэдээлснээр өөрсдөө 100% гараар оёж үйлдвэрлэдэг.",
   "manufacturing": {
@@ -54,5 +56,13 @@
       "image-3"
     ],
     "status": "undated_advertisement_not_live_stock"
+  },
+  "addressEvidence": {
+    "sourceIds": [
+      "page-cover-2026-12-08"
+    ],
+    "observedAt": "2026-12-08",
+    "currentManufacturerConfirmed": false,
+    "conflictingIntro": "Баянзүрх дүүрэг, Улаанбаатар"
   }
 }

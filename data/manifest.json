@@ -40,14 +40,15 @@
   "detailedAnswers": 74,
   "originalStoreImported": false,
   "originalSourceArchivePublished": false,
-  "facebookPostsImported": 0,
+  "facebookPostsImported": 1,
   "facebookCommentsImported": 0,
   "archiveSha256": "9f01bc787597de6be1172c861471b7a1169cb4f34c41a7c7c6a10159eb6fed93",
   "feltFootwear": {
     "records": 116,
     "productGroups": 4,
-    "sources": 10,
+    "sources": 12,
     "actualComments": 0,
     "postsFullyReviewed": false
-  }
+  },
+  "lastPublicPageReview": "2026-12-08"
 }

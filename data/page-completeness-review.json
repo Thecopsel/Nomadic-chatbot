@@ -1,0 +1,30 @@
+{
+  "reviewedAt": "2026-12-08",
+  "pageUrl": "https://www.facebook.com/profile.php?id=100063886036432",
+  "scope": "Public Intro, cover, one visible recent post and two photos; not the entire feed or private Messenger conversations.",
+  "publicPostSources": [
+    "page-cover-2026-12-08",
+    "page-post-2026-12-08"
+  ],
+  "confirmedPublicObservations": [
+    "Утас 9152 0402",
+    "Ковер дахь хаяг: Хархорум плаза 3 давхар 311 тоот; одоогийн байршил утсаар баталгаажна",
+    "Хямдрал дууссан тухай огноотой нийтлэл"
+  ],
+  "notVerified": [
+    "Бодит үндсэн үнэ",
+    "Бэлэн өнгө, размер, үлдэгдэл",
+    "См-ээр размерын хүснэгт",
+    "Үйлдвэрлэх хугацаа",
+    "Хүргэлтийн бүс, үнэ, хугацаа",
+    "Төлбөрийн данс, урьдчилгаа",
+    "Солилт/буцаалтын бодит нөхцөл",
+    "Өдөр тутмын дэлгүүрийн цаг",
+    "Үйлдвэрлэгчийн гутал арчлах албан заавар",
+    "Meta App Review/Live төлөв"
+  ],
+  "ownerResponse": "Одоогийн баталгаатай худалдааны нөхцөл байхгүй гэж 2026-12-08-нд мэдээлсэн.",
+  "responsePolicy": "Missing business facts remain needs_confirmation. Never invent price, stock, payment details or policy promises.",
+  "privateMessagesRead": false,
+  "automaticallyImportedPrivateMessages": false
+}

@@ -1,5 +1,6 @@
-import {normalize} from './answers.js';
+import {normalize,fold,tokens,similarity} from './language.js';
 import {mediaIdFor} from './media.js';
+import {scheduleCleanup} from './maintenance.js';
 const PENDING_TTL=10*60*1000;
 export const cleanDescription=value=>value.normalize('NFC').replace(/\r\n?/g,'\n').split('\n').map(line=>line.replace(/[\t \u00a0]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim();
 export function parseInformation(text){
@@ -44,7 +45,7 @@ export async function handleInformation(storage,env,event,isAdmin){
    else await txn.delete('pending-info:'+event.sender);
    const result={text:`${existing?'Шинэчиллээ':'Мэдээллийг хадгаллаа'}: ${info.title}\n${info.description}\n\n${image?'Зургийг мөн хадгаллаа.':existing?.mediaId?'Одоогийн зураг хэвээр. Солих бол 10 минутын дотор нэг зураг илгээнэ үү.':'Зураг нэмэх бол 10 минутын дотор нэг зураг илгээнэ үү.'}`};
    await txn.put('info-event:'+event.mid,{result,expires:now+2*86400000});
-   await txn.setAlarm(now+PENDING_TTL);
+   await scheduleCleanup(txn,now+PENDING_TTL);
    return result;
   });
  }
@@ -61,13 +62,25 @@ export async function handleInformation(storage,env,event,isAdmin){
   const result={text:'Зургийг хадгаллаа: '+record.title};await txn.put('info-event:'+event.mid,{result,expires:now+2*86400000});return result;
  });
 }
-const stop=new Set(['юу','уу','үү','вэ','в','нь','бэ','байна','байдаг','бол','талаар','үзье','зураг','зургийг','харъя','харуул','өгөөч','тухай','мэдээлэл','тайлбар','авъя','авах','ямар','байгаа','юмуу','эсэх']);
+const productFillers=new Set(['gutal','gutliin','zurag','zurgiig','zurgiin','haray','haruul','uzie','uzey','ug','tailbar','harah','medeelel','zuragiig'].map(fold));
+export const facetWords=new Set(['une','razmer','hemjee','hurgelt','tolbor','zahialga','belen','uldegdel','material'].map(fold));
+export function rankInformation(query,records){
+ const folded=fold(query),key=normalize(query);
+ const all=[...new Set(tokens(query).filter(t=>!productFillers.has(t)))];
+ const specific=all.filter(t=>!facetWords.has(t));
+ const terms=specific.length?specific:all;
+ if(!terms.length)return [];
+ const memo=new Map(),sim=(a,b)=>{const key=a+'|'+b;if(!memo.has(key))memo.set(key,similarity(a,b));return memo.get(key);};
+ return records.map(record=>{
+  const title=tokens(record.title),body=tokens(record.description);
+  const exact=key===record.normalized||fold(record.title)===folded;
+  const score=exact?2:terms.reduce((sum,t)=>sum+Math.max(0,...title.map(w=>sim(t,w)),...body.map(w=>sim(t,w)*.9)),0)/terms.length;
+  return {record,score,exact};
+ }).filter(x=>x.score>=.8).sort((a,b)=>b.score-a.score);
+}
 export function findInformation(query,records){
- const key=normalize(query);if(!key)return null;
- const exact=records.find(r=>r.normalized===key);if(exact)return {text:exact.description,...(exact.imageUrl?{imageUrl:exact.imageUrl}:{})};
- const terms=key.split(' ').filter(t=>t.length>=3&&!stop.has(t));if(!terms.length)return null;
- const candidates=records.filter(r=>{const words=new Set(normalize(r.title+' '+r.description).split(' '));return terms.every(t=>words.has(t));});
- if(candidates.length===1){const r=candidates[0];return {text:r.description,...(r.imageUrl?{imageUrl:r.imageUrl}:{})};}
- if(candidates.length>1)return {text:'Аль мэдээллийг үзэх вэ?\n'+candidates.slice(0,8).map(r=>'• '+r.title).join('\n')};
- return null;
+ const candidates=rankInformation(query,records);if(!candidates.length)return null;
+ const top=candidates[0];
+ if(top.exact||candidates.length===1||top.score-candidates[1].score>.12){const r=top.record;return {text:r.description,...(r.imageUrl?{imageUrl:r.imageUrl}:{})};}
+ return {text:'Аль мэдээллийг үзэх вэ?\n'+candidates.slice(0,8).map((r,i)=>`${i+1}. ${r.record.title}`).join('\n')};
 }

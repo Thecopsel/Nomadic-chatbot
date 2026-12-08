@@ -1,21 +1,54 @@
-import knowledge from '../data/felt-footwear-knowledge.json' with { type: 'json' };
-export const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-const fallback = 'Энэ асуултад баталгаатай мэдээлэл одоогоор алга. Nomadicstep-ийн ажилтантай 9152 0402 дугаараар холбогдож тодруулаарай.';
-export function answerFor(text) {
-  const query = normalize(text);
-  if (!query) return fallback;
-  if (/^(сайн уу|сайн байна уу|hello|hi|sain uu|sain baina uu)$/.test(query)) return 'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Эсгий гутлын загвар, материал, размер, арчилгаа, захиалгын талаар асуугаарай.';
-  // Deliberately conservative FAQ matching: avoid inventing business facts.
-  const candidates = knowledge.records.map(record => {
-    let score = 0;
-    for (const phrase of [record.question, ...(record.aliases ?? [])]) {
-      const key = normalize(phrase);
-      if (key === query) score = Math.max(score, 100);
-      else if (key.length >= 4 && (` ${query} `).includes(` ${key} `)) score = Math.max(score, 40 + key.length);
-    }
-    return {record, score};
-  }).filter(x => x.score > 0).sort((a,b) => b.score - a.score);
-  if (!candidates.length || (candidates[1] && candidates[1].score === candidates[0].score)) return fallback;
-  const record = candidates[0].record;
-  return record.answer + (record.requiresStaffConfirmation ? '\n\nБодит үнэ, сонголт, нөхцөлийг ажилтнаар баталгаажуулна: 9152 0402.' : '');
+import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
+import aliases from '../data/search-aliases.json' with {type:'json'};
+import {normalize,fold,tokens,similarity} from './language.js';
+export {normalize} from './language.js';
+export const fallback='Энэ асуултад баталгаатай мэдээлэл одоогоор алга. Nomadicstep-ийн ажилтантай 9152 0402 дугаараар холбогдож тодруулаарай.';
+const generic=new Set(['gutal','gutliin','esgii','tanai','balerina','huh','nogon','bor','ulbar','har','tsagan','zagvar','zagvariin','buteegdehuun','delguur'].map(fold));
+function lookupTokens(text){return tokens(text).filter(t=>!generic.has(t)&&!['gutal','balerina','esgi'].some(g=>similarity(t,g)>=.84));}
+function compile(record){return {record,phrases:[record.question,...(record.aliases??[]),...(record.custom?[]:aliases[record.id]??[])].map(phrase=>({folded:fold(phrase),terms:lookupTokens(phrase)}))};}
+const baseIndex=knowledge.records.map(compile);
+export function rankFaq(text,custom=[]){
+ const folded=fold(text),query=lookupTokens(text),numeric=query.filter(t=>/^\d/.test(t));
+ const q=query.includes('razmer')?query.filter(t=>!/^\d/.test(t)):query;
+ const docs=[...custom.map(r=>compile({id:r.id??r.key??r.question,question:r.question,answer:r.answer,custom:true,aliases:r.aliases??[]})),...baseIndex];
+ const memo=new Map(),sim=(a,b)=>{const key=a+'|'+b;if(!memo.has(key))memo.set(key,similarity(a,b));return memo.get(key);};
+ return docs.map(({record,phrases})=>{
+  let score=0,exact=false,bestPrecision=0;
+  for(const phrase of phrases){
+   if(phrase.folded===folded){score=Math.max(score,2+(record.custom?.1:0));exact=true;continue;}
+   if(phrase.terms.some(t=>/^\d/.test(t)&&!numeric.includes(t)))continue;
+   const p=phrase.terms;if(!p.length||!q.length)continue;
+   if(record.id==='felt-057'&&p.length===1&&p[0]==='hurgelt')continue;
+   const coverage=q.reduce((sum,t)=>sum+Math.max(0,...p.map(x=>sim(t,x))),0)/q.length;
+   const precision=p.reduce((sum,t)=>sum+Math.max(0,...q.map(x=>sim(t,x))),0)/p.length;
+   bestPrecision=Math.max(bestPrecision,precision);
+   score=Math.max(score,coverage*.78+precision*.22);
+  }
+  if(!exact&&q.length){const union=[...new Set(phrases.filter(p=>!(record.id==='felt-057'&&p.terms.length===1&&p.terms[0]==='hurgelt')).flatMap(p=>p.terms))];const coverage=q.reduce((sum,t)=>sum+Math.max(0,...union.map(w=>sim(t,w))),0)/q.length;score=Math.max(score,coverage*.82+bestPrecision*.18);}
+  return {record,score,exact};
+ }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(b.record.custom?1:0)-(a.record.custom?1:0));
 }
+function format(record){return record.answer+(record.requiresStaffConfirmation&&!record.answer.includes('9152 0402')?'\n\nБодит сонголт, нөхцөлийг ажилтнаар баталгаажуулна: 9152 0402.':'');}
+export function resolveFaq(text,custom=[]){
+ const original=String(text??'').trim(),folded=fold(original);
+ if(/^(sain u|sain baina u|sainu|sainbainu|hello|hi|hey|sn u|sn bnu|sn baina u)$/.test(folded))return {text:'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Загвар, зураг, үнэ, размер, хүргэлт, арчилгааны талаар асуугаарай.',kind:'greeting'};
+ if(/^(bayarlala|bayarla|thank you|thanks)$/.test(folded))return {text:'Баярлалаа! Өөр асуух зүйл байвал бичээрэй.',kind:'greeting'};
+ if(/^(tuslamj|help|yu asuj boloh)$/.test(folded))return {text:'Үнэ, размер, хүргэлт, хаяг, эсгий материал, гар хийц, загвар болон арчилгааны талаар асууж болно. Жишээ: “Хаяг хаана вэ?”, “balerina une hed ve?”, “Хэрхэн угаах вэ?”',kind:'greeting'};
+ const cleaned=original.replace(/^(сайн\s*(?:байна\s*)?уу|sain\s*(?:baina\s*)?uu|hi|hello)[,!\s]+/i,'');
+ let query=cleaned;
+ if(/(?:^|\s)(?:[2-4]\d|50)(?:тай|той|toi|tai)?(?:\s|$)/i.test(query)&&!/хэдэн\s*(градус|хоног|сар)|төгрөг|price|une/i.test(query)&&!/(размер|size|razmer)/i.test(query))query+=' размер';
+ const ranked=rankFaq(query,custom),top=ranked[0],next=ranked[1];
+ if(!top||top.score<.79)return {text:fallback,kind:'unknown'};
+ if(!top.exact&&next&&top.score-next.score<.065&&top.record.id!==next.record.id)return {text:'Асуултаа бага зэрэг тодруулна уу:\n'+ranked.slice(0,3).map(x=>'• '+x.record.question).join('\n'),kind:'clarify',options:ranked.slice(0,3).map(x=>x.record.id)};
+ return {text:format(top.record),kind:'answer',recordId:top.record.id,question:top.record.question,category:top.record.category,confidence:Math.min(1,top.score),custom:!!top.record.custom};
+}
+export function resolveMultiple(text,custom=[]){
+ let parts=String(text).split(/\s*(?:[?;\n]+|,\s*|\s+(?:болон|бас|тэгээд|ба|bolon|bas|tegeed|ba)\s+)\s*/i).filter(p=>p.trim());
+ if(parts.length<2){const t=tokens(text);if(t.includes('utas')&&t.includes('hayag')&&t.length<=3&&!fold(text).includes('huviin'))parts=['утас','хаяг'];}
+ if(parts.length<2||parts.length>3)return resolveFaq(text,custom);
+ const replies=parts.map(p=>resolveFaq(p,custom)).filter(r=>r.kind!=='greeting');
+ if(replies.length<2||replies.some(r=>r.kind!=='answer'))return resolveFaq(text,custom);
+ const unique=[...new Map(replies.map(r=>[r.recordId,r])).values()];
+ return unique.length===1?unique[0]:{text:unique.map(r=>r.question+'\n'+r.text).join('\n\n'),kind:'answer',recordIds:unique.map(r=>r.recordId)};
+}
+export const answerFor=text=>resolveMultiple(text).text;

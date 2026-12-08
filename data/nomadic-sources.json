@@ -66,5 +66,24 @@
     "type": "editorial_guidance",
     "title": "Эсгий гутал сонгох, лавлах асуултын загвар",
     "summary": "Ерөнхий зөвлөмж; үйлдвэрлэгчийн баталгаа, туршилт, үйлчилгээний амлалт биш."
+  },
+  {
+    "id": "page-cover-2026-12-08",
+    "type": "public_page_cover_observation",
+    "url": "https://www.facebook.com/photo/?fbid=1622991596507026&set=a.438292594976938",
+    "observedAt": "2026-12-08",
+    "title": "Page-ийн ковер дахь дэлгүүрийн хаяг",
+    "summary": "Ковер зураг дээр Хархорум плаза 3 давхар 311 тоот, утас 9152 0402 гэж бичсэн. Intro дахь Баянзүрх дүүрэг гэсэн ерөнхий байршилтай зөрүүтэй.",
+    "manufacturerConfirmedCurrent": false
+  },
+  {
+    "id": "page-post-2026-12-08",
+    "type": "public_page_post_observation",
+    "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0PaDofnMPEYce4FVSih6XR479rXzNEvnGQ6yMZwJfuYYNCJ2jWzLyXLpXpf2SpwHSl&id=100063886036432",
+    "observedAt": "2026-12-08",
+    "displayedPublishedAge": "2 days ago",
+    "title": "Хямдрал дуусаж үндсэн үнээр худалдаалж эхэлсэн тухай нийтлэл",
+    "summary": "Хямдралын хугацаа дуусаж үндсэн үнээр худалдаалж эхэлсэн. Загвар, размер, үнийн мэдээллийг 1 гэсэн сэтгэгдэл үлдээсэн хүнд чат руу илгээнэ гэж нийтэлсэн. Бодит үнийн дүн харагдаагүй.",
+    "allPostsReviewed": false
   }
 ]
