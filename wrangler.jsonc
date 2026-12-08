@@ -8,6 +8,24 @@
     "META_GRAPH_VERSION": "v25.0",
     "BOT_ENABLED": "true"
   },
-  "durable_objects": {"bindings": [{"name": "INBOX", "class_name": "MessageInbox"}]},
-  "migrations": [{"tag": "v1", "new_sqlite_classes": ["MessageInbox"]}]
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "INBOX",
+        "class_name": "MessageInbox"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "MessageInbox"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
 }

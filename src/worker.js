@@ -26,7 +26,7 @@ export function incomingMessages(body, pageId) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot'});
+    if (url.pathname === '/health' && request.method === 'GET') return Response.json({ok:true,service:'nomadic-chatbot',revision:'diagnostics-1',botEnabled:env.BOT_ENABLED === 'true',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX}});
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
       if (!env.META_VERIFY_TOKEN) return new Response('Not configured',{status:503});
@@ -35,7 +35,7 @@ export default {
       return new Response('Forbidden',{status:403});
     }
     if (request.method !== 'POST') return new Response('Method not allowed',{status:405,headers:{Allow:'GET, POST'}});
-    if (!env.META_APP_SECRET || !env.META_PAGE_ID || !env.INBOX) return new Response('Not configured',{status:503});
+    if (!env.META_APP_SECRET || !env.META_PAGE_ID || !env.INBOX) { console.error('webhook.missing_configuration'); return new Response('Not configured',{status:503}); }
     if (Number(request.headers.get('content-length')) > MAX_BODY) return new Response('Too large',{status:413});
     const reader = request.body?.getReader();
     if (!reader) return new Response('Bad request',{status:400});
@@ -48,18 +48,20 @@ export default {
     }
     const raw = new Uint8Array(length); let offset = 0;
     for (const chunk of chunks) {raw.set(chunk,offset);offset+=chunk.length;}
-    if (!await validSignature(raw,request.headers.get('x-hub-signature-256'),env.META_APP_SECRET)) return new Response('Forbidden',{status:403});
+    if (!await validSignature(raw,request.headers.get('x-hub-signature-256'),env.META_APP_SECRET)) { console.error('webhook.invalid_signature'); return new Response('Forbidden',{status:403}); }
     let body; try {body=JSON.parse(new TextDecoder().decode(raw));} catch {return new Response('Bad JSON',{status:400});}
     if (body?.object !== 'page') return new Response('Not found',{status:404});
-    if (env.BOT_ENABLED !== 'true') return new Response('EVENT_RECEIVED');
-    if (!env.META_PAGE_ACCESS_TOKEN) return new Response('Not configured',{status:503});
+    if (env.BOT_ENABLED !== 'true') { console.log('webhook.bot_disabled'); return new Response('EVENT_RECEIVED'); }
+    if (!env.META_PAGE_ACCESS_TOKEN) { console.error('webhook.missing_page_token'); return new Response('Not configured',{status:503}); }
     try {
-      for (const event of incomingMessages(body, String(env.META_PAGE_ID))) {
+      const events = incomingMessages(body, String(env.META_PAGE_ID));
+      console.log('webhook.accepted', JSON.stringify({entries:Array.isArray(body.entry)?body.entry.length:0,pageMatched:Array.isArray(body.entry)&&body.entry.some(e=>String(e.id)===String(env.META_PAGE_ID)),textMessages:events.length}));
+      for (const event of events) {
         const id = env.INBOX.idFromName(`${env.META_PAGE_ID}:${event.mid}`);
         const response = await env.INBOX.get(id).fetch('https://inbox/accept',{method:'POST',body:JSON.stringify(event)});
         if (!response.ok) throw new Error('Inbox rejected event');
       }
-    } catch {return new Response('Please retry',{status:503});}
+    } catch {console.error('webhook.inbox_failure');return new Response('Please retry',{status:503});}
     return new Response('EVENT_RECEIVED');
   }
 };
@@ -86,9 +88,10 @@ export class MessageInbox {
         body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:{text:answerFor(job.event.text).slice(0,1900)}}),
         signal:AbortSignal.timeout(15000)
       });
-      if (response.ok) return this.finish('sent');
+      if (response.ok) {console.log('messenger.sent');return this.finish('sent');}
       // Never log tokens, message text, recipient IDs, or upstream response bodies.
-      console.error('Messenger delivery HTTP status',response.status);
+      let details; try {details=await response.json();} catch {}
+      console.error('messenger.delivery_failed', JSON.stringify({httpStatus:response.status,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
       if (response.status >= 400 && response.status < 500 && ![408,429].includes(response.status)) return this.finish('failed');
     } catch { console.error('Messenger delivery network failure'); }
     job.attempt++;
