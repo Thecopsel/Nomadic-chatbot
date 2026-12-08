@@ -5,14 +5,22 @@ export {normalize} from './language.js';
 export const fallback='Энэ асуултад баталгаатай мэдээлэл одоогоор алга. Nomadicstep-ийн ажилтантай 9152 0402 дугаараар холбогдож тодруулаарай.';
 const generic=new Set(['gutal','gutliin','esgii','tanai','balerina','huh','nogon','bor','ulbar','har','tsagan','zagvar','zagvariin','buteegdehuun','delguur'].map(fold));
 function lookupTokens(text){return tokens(text).filter(t=>!generic.has(t)&&!['gutal','balerina','esgi'].some(g=>similarity(t,g)>=.84));}
-function compile(record){return {record,phrases:[record.question,...(record.aliases??[]),...(record.custom?[]:aliases[record.id]??[])].map(phrase=>({folded:fold(phrase),terms:lookupTokens(phrase)}))};}
+const baseIdentities=new Map();
+for(const base of knowledge.records)for(const phrase of [base.question,...(base.aliases??[]),...(aliases[base.id]??[])]){const key=fold(phrase),matches=baseIdentities.get(key)??[];if(!matches.some(r=>r.id===base.id))matches.push(base);baseIdentities.set(key,matches);}
+function compile(record){
+ let inherited=[];
+ if(record.custom){const matches=(baseIdentities.get(fold(record.question))??[]);if(matches.length===1){const linked=matches[0];record={...record,category:linked.category,replacesId:linked.id};inherited=[...(linked.aliases??[]),...(aliases[linked.id]??[])];}}
+ return {record,phrases:[record.question,...(record.aliases??[]),...inherited,...(record.custom?[]:aliases[record.id]??[])].map(phrase=>({folded:fold(phrase),terms:lookupTokens(phrase)}))};
+}
 const baseIndex=knowledge.records.map(compile);
 export function rankFaq(text,custom=[]){
  const folded=fold(text),query=lookupTokens(text),numeric=query.filter(t=>/^\d/.test(t));
  const q=query.includes('razmer')?query.filter(t=>!/^\d/.test(t)):query;
  const docs=[...custom.map(r=>compile({id:r.id??r.key??r.question,question:r.question,answer:r.answer,custom:true,aliases:r.aliases??[]})),...baseIndex];
+ const replaced=new Set(docs.filter(d=>d.record.custom&&d.record.replacesId).map(d=>d.record.replacesId));
+ const effective=docs.filter(d=>d.record.custom||!replaced.has(d.record.id));
  const memo=new Map(),sim=(a,b)=>{const key=a+'|'+b;if(!memo.has(key))memo.set(key,similarity(a,b));return memo.get(key);};
- return docs.map(({record,phrases})=>{
+ return effective.map(({record,phrases})=>{
   let score=0,exact=false,bestPrecision=0;
   for(const phrase of phrases){
    if(phrase.folded===folded){score=Math.max(score,2+(record.custom?.1:0));exact=true;continue;}
