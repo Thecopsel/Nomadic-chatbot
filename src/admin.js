@@ -39,7 +39,8 @@ export async function adminRoute(request,env){
  if(url.pathname==='/admin/login'&&request.method==='GET'){
   const result=await knowledgeCall(env,'ticket',{ticket:url.searchParams.get('ticket')});
   if(!result.sender)return html('<p>Холбоосын хугацаа дууссан. Messenger дээр /tohirgoo гэж дахин бичнэ үү.</p>',403);
-  const state=random();await knowledgeCall(env,'oauth-start',{ticket:url.searchParams.get('ticket'),state});
+  const state=random();const started=await knowledgeCall(env,'oauth-start',{ticket:url.searchParams.get('ticket'),state});
+  if(!started.ok)return html('<p>Холбоосын хугацаа дууссан. Messenger дээр /tohirgoo гэж дахин бичнэ үү.</p>',403);
   return html(`<h1>Page админаар нэвтрэх</h1><p>Энэ нэвтрэлт Messenger ID <strong>${escape(result.sender)}</strong>-д мэдээллийн сан өөрчлөх эрх холбоно.</p><p>Өөрийн Messenger ID мөн эсэхийг чатад /miniiid гэж бичиж шалгаарай. Бусдын илгээсэн холбоосоор эрх бүү холбоорой.</p><form method="post" action="/admin/connect"><input type="hidden" name="state" value="${escape(state)}"><button>Facebook-ээр үргэлжлүүлэх</button></form>`,200,{'Set-Cookie':cookie('nomadic_oauth',state,600)});
  }
  if(url.pathname==='/admin/connect'&&request.method==='POST'){
@@ -88,13 +89,22 @@ export class KnowledgeBase {
   if(p.action==='ticket'){const ticket=await s.get('ticket:'+p.ticket);return response(ticket&&ticket.expires>now?{sender:ticket.sender}:{});}
   if(p.action==='oauth-start'){
    const ticket=await s.get('ticket:'+p.ticket);if(!ticket||ticket.expires<=now)return response({ok:false});
-   await s.put('oauth:'+p.state,{sender:ticket.sender,expires:now+TTL});await s.delete('ticket:'+p.ticket);await s.setAlarm(now+TTL);return response({ok:true});
+   // GET previews and refreshes must not consume a Messenger login ticket.
+   await s.put('oauth:'+p.state,{sender:ticket.sender,ticket:p.ticket,expires:Math.min(ticket.expires,now+TTL)});await s.setAlarm(now+TTL);return response({ok:true});
   }
   if(p.action.startsWith('oauth-')){
    return response(await s.transaction(async txn=>{
     const pending=await txn.get('oauth:'+p.state);if(!pending||pending.expires<=now)return {ok:false};
-    if(p.action==='oauth-valid')return {ok:!pending.consumed};
-    if(p.action==='oauth-consume'){if(pending.consumed)return {ok:false};pending.consumed=true;await txn.put('oauth:'+p.state,pending);return {ok:true};}
+    if(p.action==='oauth-valid'){
+     const ticket=await txn.get('ticket:'+pending.ticket);
+     if(pending.consumed||!ticket||ticket.expires<=now)return {ok:false};
+     pending.connected=true;await txn.put('oauth:'+p.state,pending);return {ok:true};
+    }
+    if(p.action==='oauth-consume'){
+     const ticket=await txn.get('ticket:'+pending.ticket);
+     if(pending.consumed||!pending.connected||!ticket||ticket.expires<=now||ticket.sender!==pending.sender)return {ok:false};
+     pending.consumed=true;await txn.delete('ticket:'+pending.ticket);await txn.put('oauth:'+p.state,pending);return {ok:true};
+    }
     if(p.action==='oauth-ready'){if(!pending.consumed||pending.token)return {ok:false};Object.assign(pending,{token:p.token,tokenExpires:p.expires});await txn.put('oauth:'+p.state,pending);return {sender:pending.sender};}
     if(p.action==='oauth-confirm'){
      if(!pending.token||pending.tokenExpires<=now)return {ok:false};
