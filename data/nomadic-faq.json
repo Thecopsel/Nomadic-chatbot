@@ -148,12 +148,12 @@
       "балерина",
       "balerina"
     ],
-    "answer": "Илгээсэн танилцуулгад балерина загвар гэж бичсэн. Одоогийн өнгө, размер, бэлэн байдлыг ажилтнаас шалгуулна.",
+    "answer": "Балерина загвар давхар зуузайтай болон зуузайгүй хувилбартай, олон төрлийн өнгийн сонголттой. Үндсэн үнэ 218,000₮, размер 35–43. Хүссэн өнгө, размерын бэлэн байдлыг тусад нь лавлаарай.",
     "sourceIds": [
-      "image-3"
+      "user-catalog-2026-12-14"
     ],
-    "status": "advertisement_claim",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -284,12 +284,12 @@
     "category": "pricing",
     "question": "Үнэ хэд вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загварын зураг, размер, тоо ширхгээ хэлж үнийн саналыг лавлана.",
+    "answer": "Үндсэн үнэ:\n• Оффис — 186,000₮\n• Балерина — 218,000₮\n• Комбо — 218,000₮\n• Үдээстэй, хагас түрийтэй — 248,000₮\nАль загвар сонирхож байна вэ?",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -297,12 +297,12 @@
     "category": "pricing",
     "question": "Хямдралтай юу?",
     "aliases": [],
-    "answer": "2026-12-08-нд шалгасан Page-ийн сүүлийн харагдсан нийтлэлд хямдрал дуусаж, үндсэн үнээр худалдаалж эхэлсэн гэж мэдээлсэн. Өнөөдрийн урамшуулал, тухайн загварын үнийг 9152 0402 дугаараар баталгаажуулна уу.",
+    "answer": "Одоогийн мэдээллээр захиалга үндсэн үнээр гарна: оффис 186,000₮; балерина, комбо 218,000₮; үдээстэй хагас түрийтэй 248,000₮. Нэмэлт урамшуулал, бөөний нөхцөлийг ажилтнаас лавлаарай.",
     "sourceIds": [
-      "page-post-2026-12-08"
+      "user-catalog-2026-12-14"
     ],
-    "status": "page_listing",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -336,12 +336,12 @@
     "category": "sizing",
     "question": "Ямар размертай вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Тухайн загварын размерын хүрээ, см-ээр хэмжсэн дотор уртыг асууна.",
+    "answer": "Размерын сонголт:\n• Оффис, комбо — 36–40\n• Балерина, үдээстэй хагас түрийтэй — 35–43\nЭнэ нь бэлэн үлдэгдлийн баталгаа биш. Аль загвар, размер хэрэгтэй вэ?",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -362,12 +362,12 @@
     "category": "sizing",
     "question": "Том размер хийдэг үү?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хөлийн бодит хэмжээс, загварын зургаа өгч боломжийг асууна.",
+    "answer": "Бүртгэлтэй размерын хүрээ: оффис, комбо 36–40; балерина, үдээстэй хагас түрийтэй 35–43. Үүнээс том эсвэл тусгай хэмжээ хийх боломжийг ажилтнаас лавлаарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -583,12 +583,12 @@
     "category": "custom_order",
     "question": "Өөрийн өнгөөр захиалж болох уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Хүссэн өнгө, размер, загварын зурагтайгаар боломжийг асууна.",
+    "answer": "Захиалахдаа хүссэн загвар, өнгө, размераа хэлээрэй. Балерина олон төрлийн өнгийн сонголттой. Яг хүссэн өнгөний боломжийг ажилтантай тулгана.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -661,12 +661,12 @@
     "category": "custom_order",
     "question": "Хэд хоногт хийх вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Загвар, хэмжээ, материалын бэлэн байдал, ачааллаас хамаарах бодит хугацааг асууна.",
+    "answer": "Захиалга 3–7 хоногт гарна. Энэ нь үйлдвэрлэх хугацаа бөгөөд хүргэлтийн хугацаа тусдаа. Яаралтай эсвэл тодорхой өдөр авах бол ажилтантай урьдчилж тохироорой.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -687,12 +687,12 @@
     "category": "ordering",
     "question": "Яаж захиалах вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. +976 9152 0402 дугаарт загварын зураг, өнгө, размер, тоо ширхэгээ хэлж захиалах аргыг лавлана.",
+    "answer": "Сонгосон загвар, өнгө, размераа чатаар илгээгээрэй. Ажилтнаас төлбөрийн данс, нийт дүнгээ тулгаж аваад 100% урьдчилан төлснөөр захиалга баталгаажна. Захиалга 3–7 хоногт гарна.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -713,12 +713,12 @@
     "category": "ordering",
     "question": "Урьдчилгаа хэд вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Урьдчилгаа, үлдэгдэл, цуцлалтын нөхцөлийг захиалга батлахаас өмнө асууна.",
+    "answer": "Захиалгын төлбөрийг 100% урьдчилан шилжүүлснээр захиалга баталгаажна. Данс, эзэмшигчийн нэр, төлөх дүнг ажилтнаас албан сувгаар тулгаж аваарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -739,12 +739,12 @@
     "category": "ordering",
     "question": "Хувааж төлөх боломжтой юу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Үйлчилгээ, шимтгэл, нөхцөл байгаа эсэхийг асууна.",
+    "answer": "Одоогоор зээлийн апп-аар төлбөр төлөх боломжгүй. Захиалга 100% урьдчилгаа төлбөрөөр баталгаажна.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -1116,11 +1116,11 @@
     "category": "ordering",
     "question": "Захиалга лавлахдаа юу бичих вэ?",
     "aliases": [],
-    "answer": "Загварын зураг эсвэл холбоос, өнгө, хөлийн урт/өргөн, ердийн размер, тоо ширхэг, хэрэгтэй өдөр, авах эсвэл хүргүүлэх бүсээ бэлдэнэ. Үнэ, бэлэн байдал, хугацааг ажилтан батална.",
+    "answer": "Захиалахдаа загвар, өнгө, размераа бичээрэй. Олон хос авах бол тоо ширхгээ нэмнэ. 100% урьдчилгаа төлбөрөөр баталгаажиж, захиалга 3–7 хоногт гарна.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "general_guidance",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -1416,11 +1416,11 @@
     "category": "ordering",
     "question": "Захиалга хэзээ баталгаажсанд тооцох вэ?",
     "aliases": [],
-    "answer": "Үйлдвэрлэгч загвар, хэмжээ, үнэ, хугацаа, төлбөрийн нөхцөлийг хүлээн зөвшөөрсөн эсэхийг албан сувгаар шалгана. Чатботод бичсэнээр баталгаажсан гэж үзэхгүй.",
+    "answer": "Төлбөрийг 100% урьдчилан шилжүүлснээр захиалга баталгаажна. Ботод сонголтоо бичсэнээр төлбөр төлөгдсөнд тооцохгүй; данс, дүнгээ ажилтнаас тулгаж аваарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "general_guidance",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -4346,12 +4346,12 @@
     "category": "custom_order",
     "question": "Ачаалалтай үед хийх хугацаа өөрчлөгдөх үү?",
     "aliases": [],
-    "answer": "Одоогийн ачаалал, хугацааны мэдээлэл алга. Хэрэгтэй өдрөө хэлж бодит боломжийг ажилтнаар баталгаажуулна.",
+    "answer": "Ердийн захиалга 3–7 хоногт гарна. Ачаалалтай үе болон тусгай шаардлагатай захиалгын хугацааг ажилтантай урьдчилж тулгаарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -4424,11 +4424,11 @@
     "category": "custom_order",
     "question": "Хийх хугацаа ба хүргэх хугацааг нийлүүлж ойлгох уу?",
     "aliases": [],
-    "answer": "Үйлдвэрлэж дуусах болон хүлээн авах хугацааг тусад нь баталгаажуулаарай. Нэгнийх нь хугацааг нөгөөгийн баталгаа гэж үзэхгүй.",
+    "answer": "Захиалга үйлдвэрлэж гарах хугацаа 3–7 хоног. Үүнийг хүргэлтээр хүлээн авах хугацаатай адилтгахгүй; тээврийн хугацааг тусад нь лавлаарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "general_guidance",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -4502,12 +4502,12 @@
     "category": "ordering",
     "question": "Төлбөр төлсний дараа барааг баталгаатай хадгалах уу?",
     "aliases": [],
-    "answer": "Бараа баталгаажуулах бодит дүрэм алга. Сонгосон хос болон төлбөрийн нөхцөлийг ажилтантай бичгээр тулгаарай.",
+    "answer": "Захиалга 100% урьдчилгаа төлбөрөөр баталгаажна. Харин бэлэн хосыг хэдий хугацаанд хадгалах нөхцөлийг ажилтантай тусад нь тулгаарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -4515,11 +4515,11 @@
     "category": "ordering",
     "question": "Бэлэн бараа ба захиалгаар хийх үнийг адил гэж үзэх үү?",
     "aliases": [],
-    "answer": "Хийц, хэмжээ, нэмэлт ажил, хугацаанаас хамаарах нөхцөлийг ажилтнаас асуугаарай. Үнийг адил гэж таахгүй.",
+    "answer": "Өгсөн мэдээллээр захиалга үндсэн үнээр гарна: оффис 186,000₮; балерина, комбо 218,000₮; үдээстэй хагас түрийтэй 248,000₮. Нэмэлт хийц, хүргэлтийн төлбөрийг тусад нь тулгаарай.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "general_guidance",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -4593,12 +4593,12 @@
     "category": "ordering",
     "question": "Төлбөрийн үлдэгдлийг хүргэлтийн үед өгч болох уу?",
     "aliases": [],
-    "answer": "Үлдэгдэл төлөх хугацаа, арга баталгаажаагүй. Урьдчилж ажилтантай тохироорой.",
+    "answer": "Захиалга 100% урьдчилгаа төлбөрөөр баталгаажна. Төлбөрийн үлдэгдлийг хүргэлтийн үед өгөх нөхцөл бүртгэгдээгүй.",
     "sourceIds": [
-      "advisory"
+      "user-catalog-2026-12-14"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -5365,6 +5365,162 @@
       "advisory"
     ],
     "status": "general_guidance",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-401",
+    "category": "pricing",
+    "question": "Оффис загварын үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Оффис загвар: үндсэн үнэ 186,000₮. Захиалга үндсэн үнээр гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-402",
+    "category": "sizing",
+    "question": "Оффис загвар ямар размертай вэ?",
+    "aliases": [],
+    "answer": "Оффис загвар: размер 36–40. Хүссэн өнгө, размерын бэлэн байдлыг ажилтнаас лавлаарай.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-403",
+    "category": "design",
+    "question": "Оффис загварын мэдээлэл авъя",
+    "aliases": [],
+    "answer": "Оффис загвар — 186,000₮, размер 36–40. Захиалга 3–7 хоногт гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-404",
+    "category": "pricing",
+    "question": "Балерина загварын үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Балерина загвар: үндсэн үнэ 218,000₮. Захиалга үндсэн үнээр гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-405",
+    "category": "sizing",
+    "question": "Балерина загвар ямар размертай вэ?",
+    "aliases": [],
+    "answer": "Балерина загвар: размер 35–43. Хүссэн өнгө, размерын бэлэн байдлыг ажилтнаас лавлаарай.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-406",
+    "category": "design",
+    "question": "Балерина загварын мэдээлэл авъя",
+    "aliases": [],
+    "answer": "Балерина загвар — 218,000₮, размер 35–43. Давхар зуузайтай болон зуузайгүй, олон төрлийн өнгийн сонголттой. Захиалга 3–7 хоногт гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-407",
+    "category": "pricing",
+    "question": "Комбо загварын үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Комбо загвар: үндсэн үнэ 218,000₮. Захиалга үндсэн үнээр гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-408",
+    "category": "sizing",
+    "question": "Комбо загвар ямар размертай вэ?",
+    "aliases": [],
+    "answer": "Комбо загвар: размер 36–40. Хүссэн өнгө, размерын бэлэн байдлыг ажилтнаас лавлаарай.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-409",
+    "category": "design",
+    "question": "Комбо загварын мэдээлэл авъя",
+    "aliases": [],
+    "answer": "Комбо загвар — 218,000₮, размер 36–40. Захиалга 3–7 хоногт гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-410",
+    "category": "pricing",
+    "question": "Үдээстэй, хагас түрийтэй загварын үнэ хэд вэ?",
+    "aliases": [],
+    "answer": "Үдээстэй, хагас түрийтэй загвар: үндсэн үнэ 248,000₮. Захиалга үндсэн үнээр гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-411",
+    "category": "sizing",
+    "question": "Үдээстэй, хагас түрийтэй загвар ямар размертай вэ?",
+    "aliases": [],
+    "answer": "Үдээстэй, хагас түрийтэй загвар: размер 35–43. Хүссэн өнгө, размерын бэлэн байдлыг ажилтнаас лавлаарай.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
+    "isActualCustomerComment": false
+  },
+  {
+    "id": "felt-412",
+    "category": "design",
+    "question": "Үдээстэй, хагас түрийтэй загварын мэдээлэл авъя",
+    "aliases": [],
+    "answer": "Үдээстэй, хагас түрийтэй загвар — 248,000₮, размер 35–43. Захиалга 3–7 хоногт гарна.",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   }

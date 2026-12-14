@@ -52,7 +52,7 @@
 
 ## Хадгалалт, экспорт
 
-Код, үндсэн 400 FAQ нь GitHub-д байна. Чатаас оруулсан FAQ нь Page тус бүрийн `KnowledgeBase` Durable Object-д хадгалагдана. Ердийн deploy/restart-д устахгүй, GitHub-д автоматаар commit хийхгүй. Worker/Durable Object-ийн хадгалалтыг устгавал алдагдана.
+Код, үндсэн 412 FAQ нь GitHub-д байна. Чатаас оруулсан FAQ нь Page тус бүрийн `KnowledgeBase` Durable Object-д хадгалагдана. Ердийн deploy/restart-д устахгүй, GitHub-д автоматаар commit хийхгүй. Worker/Durable Object-ийн хадгалалтыг устгавал алдагдана.
 
 Админ нэвтрэлтийн амжилтын хуудасны **JSON татах** холбоос, эсвэл тухайн браузерын 30 минутын сесс дотор:
 

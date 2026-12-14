@@ -44,11 +44,13 @@
   "facebookCommentsImported": 0,
   "archiveSha256": "9f01bc787597de6be1172c861471b7a1169cb4f34c41a7c7c6a10159eb6fed93",
   "feltFootwear": {
-    "records": 400,
+    "records": 412,
     "productGroups": 4,
-    "sources": 13,
+    "sources": 14,
     "actualComments": 0,
-    "postsFullyReviewed": false
+    "postsFullyReviewed": false,
+    "confirmedModels": 4
   },
-  "lastPublicPageReview": "2026-12-08"
+  "lastPublicPageReview": "2026-12-08",
+  "lastUserCatalogConfirmation": "2026-12-14"
 }

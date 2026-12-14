@@ -608,7 +608,8 @@
   "evaluationCases": [
     {
       "query": "ene balerina hed bdiin",
-      "expected": "felt-017"
+      "expected": "felt-404",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "uneee ni hed boloh bol",
@@ -616,7 +617,8 @@
     },
     {
       "query": "balerinaunehedve",
-      "expected": "felt-017"
+      "expected": "felt-404",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "utasniidugaarogooch",

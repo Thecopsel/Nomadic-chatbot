@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-14",
+  "sourceIds": [
+    "user-catalog-2026-12-14"
+  ],
+  "models": [
+    {
+      "id": "office",
+      "name": "Оффис загвар",
+      "basePrice": 186000,
+      "currency": "MNT",
+      "sizeMin": 36,
+      "sizeMax": 40,
+      "aliases": [
+        "оффис",
+        "офис",
+        "office",
+        "ofis"
+      ],
+      "priceFaqId": "felt-401",
+      "sizeFaqId": "felt-402",
+      "detailFaqId": "felt-403",
+      "stock": null,
+      "sourceIds": [
+        "user-catalog-2026-12-14"
+      ],
+      "verifiedAt": "2026-12-14",
+      "status": "user_confirmed"
+    },
+    {
+      "id": "balerina",
+      "name": "Балерина загвар",
+      "basePrice": 218000,
+      "currency": "MNT",
+      "sizeMin": 35,
+      "sizeMax": 43,
+      "aliases": [
+        "балерина",
+        "баллерина",
+        "валерина",
+        "balerina",
+        "ballerina",
+        "valerina"
+      ],
+      "priceFaqId": "felt-404",
+      "sizeFaqId": "felt-405",
+      "detailFaqId": "felt-406",
+      "stock": null,
+      "sourceIds": [
+        "user-catalog-2026-12-14"
+      ],
+      "verifiedAt": "2026-12-14",
+      "status": "user_confirmed"
+    },
+    {
+      "id": "combo",
+      "name": "Комбо загвар",
+      "basePrice": 218000,
+      "currency": "MNT",
+      "sizeMin": 36,
+      "sizeMax": 40,
+      "aliases": [
+        "комбо",
+        "combo",
+        "kombo"
+      ],
+      "priceFaqId": "felt-407",
+      "sizeFaqId": "felt-408",
+      "detailFaqId": "felt-409",
+      "stock": null,
+      "sourceIds": [
+        "user-catalog-2026-12-14"
+      ],
+      "verifiedAt": "2026-12-14",
+      "status": "user_confirmed"
+    },
+    {
+      "id": "lace",
+      "name": "Үдээстэй, хагас түрийтэй загвар",
+      "basePrice": 248000,
+      "currency": "MNT",
+      "sizeMin": 35,
+      "sizeMax": 43,
+      "aliases": [
+        "үдээстэй",
+        "уяатай",
+        "хагас түрийтэй",
+        "udeestei",
+        "vdeestei",
+        "udeeste",
+        "hagas turii",
+        "hagas tvrv",
+        "uyatai"
+      ],
+      "priceFaqId": "felt-410",
+      "sizeFaqId": "felt-411",
+      "detailFaqId": "felt-412",
+      "stock": null,
+      "sourceIds": [
+        "user-catalog-2026-12-14"
+      ],
+      "verifiedAt": "2026-12-14",
+      "status": "user_confirmed"
+    }
+  ],
+  "ordering": {
+    "leadTimeDays": [
+      3,
+      7
+    ],
+    "leadTimeIsDeliveryTime": false,
+    "advancePercent": 100,
+    "confirmation": "full_advance_payment",
+    "loanAppsAvailable": false,
+    "orderFields": [
+      "загвар",
+      "өнгө",
+      "размер"
+    ],
+    "bankAccount": null,
+    "deliveryPrice": null,
+    "deliveryLeadTime": null
+  }
+}

@@ -65,7 +65,10 @@ print(f"OK: search aliases reference existing FAQ; {len(evaluation)} independent
 # Expansion must remain unique, concise and traceable, without manufactured stock or reviews.
 assert len({re.sub(r'\W', '', r['question'].lower()) for r in footwear}) == len(footwear)
 assert all(0 < len(r['answer']) <= 650 for r in footwear)
-for r in footwear[144:]:
+for r in footwear[144:400]:
+    if r['status'] == 'user_provided':
+        assert 'user-catalog-2026-12-14' in r['sourceIds']
+        continue
     assert r['sourceIds'] == ['advisory']
     assert r['status'] in ('general_guidance', 'needs_confirmation')
     assert r['requiresStaffConfirmation'] == (r['status'] == 'needs_confirmation')
@@ -78,3 +81,23 @@ coverage = json.loads((data / 'catalog-coverage.json').read_text())
 assert len(coverage['topics']) == 10 and not coverage['actualCustomerDataIncluded']
 assert all(set(t['faqIds']) <= footwear_ids for t in coverage['topics'])
 print(f"OK: unique concise FAQ, {len(training)} authored variants, {len(corpus['evaluationCases'])} held-out cases; coverage references resolve.")
+
+confirmed = json.loads((data / 'confirmed-catalog.json').read_text())
+assert len(confirmed['models']) == manifest['feltFootwear']['confirmedModels'] == 4
+for m in confirmed['models']:
+    assert m['stock'] is None and m['basePrice'] > 0 and m['sizeMin'] <= m['sizeMax']
+    assert set(m['sourceIds']) <= sources
+    assert {m['priceFaqId'], m['sizeFaqId'], m['detailFaqId']} <= footwear_ids
+assert confirmed['ordering']['advancePercent'] == 100
+assert confirmed['ordering']['leadTimeDays'] == [3, 7]
+assert confirmed['ordering']['loanAppsAvailable'] is False
+assert confirmed['ordering']['bankAccount'] is None
+print('OK: four user-confirmed model prices/ranges; unknown stock, bank and delivery preserved.')
+
+wordings = json.loads((data / 'catalog-question-variants.json').read_text())
+assert wordings['provenance'] == 'authored_examples_not_customer_chat_import'
+assert set(wordings['sourceIds']) <= sources
+training = {q for r in wordings['records'] for q in r['variants']}
+assert all(r['faqId'] in footwear_ids for r in wordings['records'])
+assert all(c['expected'] in footwear_ids and c['query'] not in training for c in wordings['evaluationCases'])
+print(f"OK: confirmed catalog has {len(training)} authored wording variants and {len(wordings['evaluationCases'])} held-out cases.")

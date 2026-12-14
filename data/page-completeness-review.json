@@ -26,5 +26,25 @@
   "ownerResponse": "Одоогийн баталгаатай худалдааны нөхцөл байхгүй гэж 2026-12-08-нд мэдээлсэн.",
   "responsePolicy": "Missing business facts remain needs_confirmation. Never invent price, stock, payment details or policy promises.",
   "privateMessagesRead": false,
-  "automaticallyImportedPrivateMessages": false
+  "automaticallyImportedPrivateMessages": false,
+  "subsequentUserConfirmation": {
+    "date": "2026-12-14",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ],
+    "confirmed": [
+      "дөрвөн загварын үндсэн үнэ",
+      "загвар тус бүрийн размерын хүрээ",
+      "захиалга 3–7 хоног",
+      "100% урьдчилгаа",
+      "зээлийн аппгүй"
+    ],
+    "stillUnknown": [
+      "бэлэн үлдэгдэл",
+      "данс",
+      "хүргэлтийн үнэ ба хугацаа",
+      "буцаалт ба баталгаа"
+    ],
+    "note": "Энэ нь шинэ public Page шалгалт биш; хэрэглэгчийн илгээсэн зураг ба баталгаажуулалт."
+  }
 }

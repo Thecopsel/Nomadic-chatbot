@@ -1,0 +1,378 @@
+{
+  "provenance": "authored_examples_not_customer_chat_import",
+  "sourceIds": [
+    "user-catalog-2026-12-14"
+  ],
+  "records": [
+    {
+      "faqId": "felt-401",
+      "variants": [
+        "оффис загвар үнэ",
+        "офис хэд вэ",
+        "office price",
+        "ofis une",
+        "оффисын үндсэн үнэ",
+        "office загварын үнэ"
+      ]
+    },
+    {
+      "faqId": "felt-402",
+      "variants": [
+        "оффис размер",
+        "офисын хэмжээ",
+        "office size",
+        "ofis razmer",
+        "оффис ямар размеруудтай",
+        "office hemjee"
+      ]
+    },
+    {
+      "faqId": "felt-403",
+      "variants": [
+        "оффис загвар",
+        "офисын мэдээлэл",
+        "office загвар",
+        "офис танилцуулга",
+        "оффисын үнэ размер",
+        "office une size"
+      ]
+    },
+    {
+      "faqId": "felt-404",
+      "variants": [
+        "балерина үнэ",
+        "валерина хэд вэ",
+        "balerina une",
+        "valerina price",
+        "баллерина үндсэн үнэ",
+        "balerina hediin"
+      ]
+    },
+    {
+      "faqId": "felt-405",
+      "variants": [
+        "балерина размер",
+        "баллерина хэмжээ",
+        "balerina size",
+        "valerina razmer",
+        "балерина 43 размер",
+        "балеринагийн размерууд"
+      ]
+    },
+    {
+      "faqId": "felt-406",
+      "variants": [
+        "балерина мэдээлэл",
+        "валерина загвар",
+        "balerina une razmer",
+        "балерина зуузайтай юу",
+        "балерина өнгө",
+        "balerina zagvar"
+      ]
+    },
+    {
+      "faqId": "felt-407",
+      "variants": [
+        "комбо үнэ",
+        "combo price",
+        "kombo une",
+        "комбо хэд вэ",
+        "комбо үндсэн үнэ",
+        "combo hediin"
+      ]
+    },
+    {
+      "faqId": "felt-408",
+      "variants": [
+        "комбо размер",
+        "combo size",
+        "kombo razmer",
+        "комбо хэмжээ",
+        "комбо 36 размер",
+        "комбо ямар размертай"
+      ]
+    },
+    {
+      "faqId": "felt-409",
+      "variants": [
+        "комбо загвар",
+        "combo мэдээлэл",
+        "комбо үнэ размер",
+        "kombo zagvar",
+        "комбо танилцуулга",
+        "combo une size"
+      ]
+    },
+    {
+      "faqId": "felt-410",
+      "variants": [
+        "үдээстэй үнэ",
+        "уяатай гутал хэд вэ",
+        "udeestei une",
+        "vdeestei price",
+        "хагас түрийтэй үнэ",
+        "hagas turii une"
+      ]
+    },
+    {
+      "faqId": "felt-411",
+      "variants": [
+        "үдээстэй размер",
+        "уяатай хэмжээ",
+        "udeestei size",
+        "vdeestei razmer",
+        "хагас түрийтэй размер",
+        "hagas turii hemjee"
+      ]
+    },
+    {
+      "faqId": "felt-412",
+      "variants": [
+        "үдээстэй мэдээлэл",
+        "уяатай загвар",
+        "хагас түрийтэй гутал",
+        "udeestei zagvar",
+        "үдээстэй үнэ размер",
+        "hagas turii une size"
+      ]
+    },
+    {
+      "faqId": "felt-046",
+      "variants": [
+        "захиалга хэд хоногт",
+        "захиалга 3 7 хоног",
+        "zahialga hugatsaa",
+        "хэд хоног хүлээх",
+        "захиалгын үйлдвэрлэх хугацаа",
+        "үйлдвэрлэх хугацаа хэлээч"
+      ]
+    },
+    {
+      "faqId": "felt-050",
+      "variants": [
+        "урьдчилгаа хэдэн хувь",
+        "төлбөр бүтнээр төлөх үү",
+        "100 хувь урьдчилгаа",
+        "urdchilgaa tulbur",
+        "эхлээд бүтэн төлөх",
+        "захиалга батлах төлбөр"
+      ]
+    },
+    {
+      "faqId": "felt-052",
+      "variants": [
+        "зээлийн апп байгаа юу",
+        "storepay",
+        "pocket",
+        "lendpay",
+        "сторпэй",
+        "хэсэгчлэн төлөх"
+      ]
+    },
+    {
+      "faqId": "felt-048",
+      "variants": [
+        "захиалга яаж өгөх",
+        "загвар өнгө размер хэлэх",
+        "zahialga uguh",
+        "захиалах дараалал",
+        "авах гэсэн юм",
+        "яаж захиалга өгөх вэ"
+      ]
+    }
+  ],
+  "evaluationCases": [
+    {
+      "query": "Оффисын гутал хэдэн төгрөг вэ?",
+      "expected": "felt-401"
+    },
+    {
+      "query": "office hediim be",
+      "expected": "felt-401"
+    },
+    {
+      "query": "офис загварын үнэ хэлээч",
+      "expected": "felt-401"
+    },
+    {
+      "query": "Оффис загвар 40 размер байна уу?",
+      "expected": "felt-402"
+    },
+    {
+      "query": "ofis size hed ve",
+      "expected": "felt-402"
+    },
+    {
+      "query": "оффисын размерын сонголт",
+      "expected": "felt-402"
+    },
+    {
+      "query": "Оффис загварын мэдээлэл өгөөч",
+      "expected": "felt-403"
+    },
+    {
+      "query": "office une bolon razmer",
+      "expected": "felt-403"
+    },
+    {
+      "query": "оффис үнэ болон хэмжээ",
+      "expected": "felt-403"
+    },
+    {
+      "query": "Балеринагийн гутал хэд вэ?",
+      "expected": "felt-404"
+    },
+    {
+      "query": "valerina hediim be",
+      "expected": "felt-404"
+    },
+    {
+      "query": "баллерина хэдэн төгрөг вэ",
+      "expected": "felt-404"
+    },
+    {
+      "query": "Балерина 35тай юу?",
+      "expected": "felt-405"
+    },
+    {
+      "query": "valerina hemjee hed ve",
+      "expected": "felt-405"
+    },
+    {
+      "query": "балерина 44 размер хийдэг үү?",
+      "expected": "felt-405"
+    },
+    {
+      "query": "Балерина үнэ болон размер",
+      "expected": "felt-406"
+    },
+    {
+      "query": "valerina zagvariin medeelel",
+      "expected": "felt-406"
+    },
+    {
+      "query": "балерина давхар зуузайгүй бий юу?",
+      "expected": "felt-406"
+    },
+    {
+      "query": "Комбо гутал хэдэн төгрөг вэ?",
+      "expected": "felt-407"
+    },
+    {
+      "query": "kombo hediim be",
+      "expected": "felt-407"
+    },
+    {
+      "query": "combo үнэ хэлээд өгөөч",
+      "expected": "felt-407"
+    },
+    {
+      "query": "Комбо 40той байна уу?",
+      "expected": "felt-408"
+    },
+    {
+      "query": "kombo hemjee hed ve",
+      "expected": "felt-408"
+    },
+    {
+      "query": "combo 41 размер бий юу?",
+      "expected": "felt-408"
+    },
+    {
+      "query": "Комбо загварын мэдээлэл өгөөч",
+      "expected": "felt-409"
+    },
+    {
+      "query": "kombo une bolon razmer",
+      "expected": "felt-409"
+    },
+    {
+      "query": "combo үнэ болон хэмжээ",
+      "expected": "felt-409"
+    },
+    {
+      "query": "Үдээстэй хагас түрийтэй гутал хэд вэ?",
+      "expected": "felt-410"
+    },
+    {
+      "query": "vdeestei hediim be",
+      "expected": "felt-410"
+    },
+    {
+      "query": "хагас түрийтэй хэдэн төгрөг вэ",
+      "expected": "felt-410"
+    },
+    {
+      "query": "Үдээстэй 43тай юу?",
+      "expected": "felt-411"
+    },
+    {
+      "query": "vdeestei hemjee hed ve",
+      "expected": "felt-411"
+    },
+    {
+      "query": "хагас түрийтэй 44 размер бий юу?",
+      "expected": "felt-411"
+    },
+    {
+      "query": "Үдээстэй үнэ болон размер",
+      "expected": "felt-412"
+    },
+    {
+      "query": "vdeestei zagvariin medeelel",
+      "expected": "felt-412"
+    },
+    {
+      "query": "хагас түрийтэй гутлын мэдээлэл өгөөч",
+      "expected": "felt-412"
+    },
+    {
+      "query": "Захиалга өгвөл хэд хоног хүлээх вэ?",
+      "expected": "felt-046"
+    },
+    {
+      "query": "zahialga heden honogt belen boloh ve",
+      "expected": "felt-046"
+    },
+    {
+      "query": "оёулахад хэд хоног болох вэ",
+      "expected": "felt-046"
+    },
+    {
+      "query": "Урьдчилж хэдэн хувийг нь төлдөг юм бэ?",
+      "expected": "felt-050"
+    },
+    {
+      "query": "urdchilgaa heden huvi ve",
+      "expected": "felt-050"
+    },
+    {
+      "query": "тал мөнгийг нь эхлээд өгч болох уу?",
+      "expected": "felt-050"
+    },
+    {
+      "query": "Storepay-аар төлж болох уу?",
+      "expected": "felt-052"
+    },
+    {
+      "query": "zeeliin app ashiglaj boloh uu",
+      "expected": "felt-052"
+    },
+    {
+      "query": "Pocket авдаг уу?",
+      "expected": "felt-052"
+    },
+    {
+      "query": "Захиалахдаа юу бичиж өгөх вэ?",
+      "expected": "felt-048"
+    },
+    {
+      "query": "zahialga yaj uguh yum be",
+      "expected": "felt-048"
+    },
+    {
+      "query": "гутал захиалж авмаар байна",
+      "expected": "felt-048"
+    }
+  ]
+}

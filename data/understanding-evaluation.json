@@ -103,11 +103,13 @@
     },
     {
       "query": "блерина үнэ",
-      "expected": "felt-017"
+      "expected": "felt-404",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "balerina price",
-      "expected": "felt-017"
+      "expected": "felt-404",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "хэдэн төгрөгийн үнэтэй вэ",
@@ -359,11 +361,13 @@
     },
     {
       "query": "balerina",
-      "expected": "felt-009"
+      "expected": "felt-406",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "үдээстэй загвар",
-      "expected": "felt-012"
+      "expected": "felt-412",
+      "expectationUpdatedBecause": "Model-specific price/detail confirmed by user on 2026-12-14."
     },
     {
       "query": "эрвээхэй чимэглэл",

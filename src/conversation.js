@@ -1,3 +1,4 @@
+import {resolveCatalog,catalogFollowup} from './catalog.js';
 import {fold,tokens} from './language.js';
 import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
@@ -11,7 +12,7 @@ function facetReply(record,faq){
  const chunks=record.description.split(/\n|(?<=[.!?])\s+/u).filter(Boolean);
  const lines=chunks.filter(line=>markers.some(marker=>fold(line).includes(fold(marker))));
  if(lines.length)return {text:record.title+'\n'+lines.join('\n')};
- return {text:record.title+'-ын тухай:\n'+faq.text};
+ return {text:record.title+' — энэ үзүүлэлт тусад нь баталгаажаагүй. Ажилтнаас 9152 0402 дугаараар лавлаарай.'};
 }
 export async function answerConversation(storage,event,custom,records){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
@@ -23,6 +24,7 @@ export async function answerConversation(storage,event,custom,records){
  const getRecord=id=>records.find(r=>r.id===id);
  if(/^[1-8]$/.test(query)&&context?.choices){const id=context.choices[Number(query)-1],chosen=getRecord(id);if(chosen){await remember({selected:chosen.id});return informationReply(chosen);}return {text:'Сонголтын хугацаа дууссан байна. Загварын нэрээ дахин бичнэ үү.'};}
  if(faq.kind==='greeting'||(faq.kind==='answer'&&(faq.category==='contact'||(faq.custom&&fold(text)===fold(faq.question)))))return {text:faq.text};
+ const catalogFollow=context?.catalogModel&&catalogFollowup(text)?resolveCatalog(text,custom,context.catalogModel):null;
  const candidates=rankInformation(text,records),top=candidates[0];
  const selected=context?.selected?getRecord(context.selected):null;
  const terms=tokens(text).filter(t=>!['zurag','haruul','ug','tailbar','medeelel'].includes(t));
@@ -45,5 +47,7 @@ export async function answerConversation(storage,event,custom,records){
   const options=records.slice(0,8);await remember({choices:options.map(x=>x.id)});
   return {text:'Мэдээлэл нь бүртгэлтэй загварууд (бэлэн үлдэгдлийн баталгаа биш):\n'+options.map((x,i)=>`${i+1}. ${x.title}`).join('\n')+'\nНэр эсвэл дугаарыг бичээрэй.'};
  }
+ if(faq.catalogModel){await remember({catalogModel:faq.catalogModel});return {...faq};}
+ if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow};}
  return {text:faq.text};
 }

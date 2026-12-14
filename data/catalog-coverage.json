@@ -158,18 +158,13 @@
     }
   ],
   "productFieldsToComplete": [
-    "officialName",
-    "price",
     "availableColors",
-    "sizes",
     "stock",
     "intendedUse",
     "soleMaterial",
     "lining",
     "heelConstruction",
-    "manufacturingLeadTime",
-    "careInstructions",
-    "verifiedAt"
+    "careInstructions"
   ],
   "complaintIntakeTemplate": {
     "orderReference": null,
@@ -178,5 +173,15 @@
     "actualPhoto": null,
     "staffDecision": null,
     "status": "unfilled_not_a_service_promise"
-  }
+  },
+  "confirmedCatalogFile": "confirmed-catalog.json",
+  "confirmedAsOf": "2026-12-14",
+  "confirmedFields": [
+    "modelNames",
+    "basePrices",
+    "sizeRanges",
+    "manufacturingLeadTime",
+    "advancePaymentPercent",
+    "loanAppsAvailable"
+  ]
 }

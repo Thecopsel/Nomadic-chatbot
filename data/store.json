@@ -11,9 +11,23 @@
   "orderUrl": null,
   "products": [],
   "sizeGuide": null,
-  "productionLeadTime": null,
+  "productionLeadTime": {
+    "minDays": 3,
+    "maxDays": 7,
+    "scope": "production_not_delivery",
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ]
+  },
   "deliveryPolicy": null,
-  "paymentPolicy": null,
+  "paymentPolicy": {
+    "advancePercent": 100,
+    "loanAppsAvailable": false,
+    "bankAccount": null,
+    "sourceIds": [
+      "user-catalog-2026-12-14"
+    ]
+  },
   "returnPolicy": null,
   "contacts": [],
   "generalKnowledgeEnabled": false,
@@ -64,5 +78,6 @@
     "observedAt": "2026-12-08",
     "currentManufacturerConfirmed": false,
     "conflictingIntro": "Баянзүрх дүүрэг, Улаанбаатар"
-  }
+  },
+  "confirmedCatalogFile": "confirmed-catalog.json"
 }

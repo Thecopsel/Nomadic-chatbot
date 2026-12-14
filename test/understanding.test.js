@@ -15,7 +15,7 @@ test('clarification number selects right product and follow-up price uses that p
 test('context never crosses customers and expires after thirty minutes',async()=>{const s=storage();await answerConversation(s,e('Ногоон балерина'),[],information);const other=await answerConversation(s,e('Үнэ хэд вэ?','789'),[],information);assert(!other.text.includes('120,000'));await s.put('context:123',{selected:'info:one',expires:0});assert(!(await answerConversation(s,e('Үнэ хэд вэ?'),[],information)).text.includes('120,000'));});
 test('unknown product size is not invented from a different product',async()=>{const s=storage();await answerConversation(s,e('Хөх балерина'),[],information);const size=await answerConversation(s,e('размер'),[],information);assert(!size.text.includes('36–40'));assert.match(size.text,/баталгаажаагүй/);});
 test('deleted information cannot be selected from stale context',async()=>{const s=storage();await s.put('context:123',{selected:'info:one',expires:Date.now()+10000});const reply=await answerConversation(s,e('зураг'),[],[]);assert(!reply.imageUrl);});
-test('Page facts remain qualified and source dated',()=>{assert.match(answerFor('hayag'),/Хархорум плаза/);assert.match(answerFor('хямдрал'),/2026-12-08/);assert.match(answerFor('100 хувь ноос'),/100% гараар|баталгааж/);});
+test('Page facts remain qualified and source dated',()=>{assert.match(answerFor('hayag'),/Хархорум плаза/);assert.match(answerFor('хямдрал'),/үндсэн үнээр/);assert.match(answerFor('100 хувь ноос'),/100% гараар|баталгааж/);});
 
 test('bare contact pair is answered as two business questions rather than private-data advice',()=>{assert.deepEqual(resolveMultiple('утас хаяг').recordIds,['felt-005','felt-006']);});
 

@@ -25,10 +25,10 @@ export function socialReply(text,context){
  if(is('no'))return {text:'За, өөр сонголт харъя. Ямар загвар эсвэл өнгө сонирхож байна вэ?',resetContext:true};
  if(is('ack')){
   if(context?.choices)return {text:'Жагсаалтаас загварын нэр эсвэл дугаарыг бичээрэй.'};
-  if(context?.selected)return {text:'За. Энэ загварын үнэ, размер эсвэл зургийн алийг нь үзэх вэ?'};
+  if(context?.selected||context?.catalogModel)return {text:'За. Энэ загварын үнэ, размер эсвэл зургийн алийг нь үзэх вэ?'};
   return {text:'За. Ямар загвар эсвэл мэдээлэл хэрэгтэй вэ?'};
  }
  if(is('buy'))return {text:'Ямар загвар, размер авах вэ? Захиалгаа ажилтантай 9152 0402 дугаараар баталгаажуулаарай.'};
- if(is('reference')&&!context?.selected)return {text:'Аль загварыг хэлж байна вэ? Нэр эсвэл өнгийг нь бичээрэй.'};
+ if(is('reference')&&!context?.selected&&!context?.catalogModel)return {text:'Аль загварыг хэлж байна вэ? Нэр эсвэл өнгийг нь бичээрэй.'};
  return null;
 }
