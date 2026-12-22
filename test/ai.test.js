@@ -27,31 +27,31 @@ const json=(reply,more={})=>JSON.stringify({meaning:'асуулт',staff:false,r
 const flat=async()=>Response.json({});
 test('a free question gets the written reply, with history and without phone numbers',()=>withFetch(flat,async()=>{
  const {say,calls}=bot({read:'```json\n'+json('Ээж тань хэдэн размер өмсдөг вэ?')+'\n```'});
- assert.equal((await say('eejdee beleg avah geed ymar ni deer ve 99112233')).text,'Ээж тань хэдэн размер өмсдөг вэ?');
+ assert.equal((await say('naiz ohin mini uurlachihsan evleruuleh heregtei bna 99112233')).text,'Ээж тань хэдэн размер өмсдөг вэ?');
  await say('mungu bagatai l baina daa odoohondoo');
  assert.doesNotMatch(JSON.stringify(calls),/99112233/);
- const {messages}=calls.at(-1).input;assert.equal(messages.length,4);assert.match(messages[1].content,/eejdee/);assert.match(messages[2].content,/Ээж тань/);
+ const {messages}=calls.at(-1).input;assert.equal(messages.length,4);assert.match(messages[1].content,/evleruuleh/);assert.match(messages[2].content,/Ээж тань/);
 }));
 test('a wrong reply is rewritten once, then the stored answer is used',()=>withFetch(flat,async()=>{
  const {say,calls,s}=bot({read:json('Балерина 99,000₮.')});
- const reply=await say('hot ruu yavuuldag uu');
+ const reply=await say('tolgoi ergeed baina tuslaach yaanaa');
  assert.doesNotMatch(reply.text,/99,000/);assert.match(reply.text,/9152 0402/);assert.equal(calls.length,2);
  assert.equal([...s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
- for(const config of [{read:'not json'},{error:true}])assert.match((await bot(config).say('hot ruu yavuuldag uu')).text,/9152 0402/);
+ for(const config of [{read:'not json'},{error:true}])assert.match((await bot(config).say('tolgoi ergeed baina tuslaach yaanaa')).text,/9152 0402/);
 }));
 test('an unconfirmed topic offers staff and is recorded; asking for a person hands over',()=>withFetch(flat,async()=>{
  const open=bot({read:json('Дархан руу явуулах эсэхийг яг таг хэлж чадахгүй нь.')});
- assert.deepEqual((await open.say('darhan ruu yavuulj ogoh uu')).quickReplies,[{title:'Ажилтантай холбогдох'}]);
+ assert.deepEqual((await open.say('manai suman deer negen busgui hurgelteer avah durtai yum')).quickReplies,[{title:'Ажилтантай холбогдох'}]);
  assert.equal([...open.s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
  const staff=bot({read:json('За',{staff:true})});const reply=await staff.say('naad hunee duudaad ogooch dee');
  assert.match(reply.text,/ажилтан энэ чатаар/);assert.deepEqual(reply.notify.to,['900']);assert.equal((await staff.say('baina uu')).text,'');
 }));
 test('short confirmed questions cost no AI call and one sender has a daily limit',()=>withFetch(flat,async()=>{
  const known=bot({read:json('x')});for(const q of ['Үнэ хэд вэ?','balerina une','Сайн байна уу','1'])await known.say(q);assert.equal(known.calls.length,0);
- const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('ta nar yu hiij baina daa');assert.equal(calls.length,60);
+ const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('manai muur nohoi hoyr zodoldood baina');assert.equal(calls.length,60);
 }));
 test('the same first question is answered once for everyone, until the facts change',()=>withFetch(flat,async()=>{
- const {say,calls,s}=bot({read:json('Ээж тань хэдэн размер өмсдөг вэ?')});const q='eejdee beleg avah geed ymar ni deer ve';
+ const {say,calls,s}=bot({read:json('Ээж тань хэдэн размер өмсдөг вэ?')});const q='naiz ohin mini uurlachihsan evleruuleh heregtei bna';
  for(const sender of ['1','2','3'])assert.match((await say(q,{sender})).text,/Ээж тань/);assert.equal(calls.length,1);
  await say(q,{sender:'3'});assert.equal(calls.length,2); // Now there is a conversation behind it.
  await s.storage.put('faq:x',{question:'Зогсоолтой юу?',answer:'Зогсоолтой.'});await say(q,{sender:'4'});assert.equal(calls.length,3);
@@ -68,12 +68,14 @@ test('replies that a person in the shop would write pass the checks',()=>{
   ['12 nastai 35','Балерина болон үдээстэй загвар 35 размераас эхэлдэг. Хүүхдийнхээ хөлийг см-ээр хэмжээд үзээрэй.'],
   ['2 hos','Хоёр хос балерина нийт 436,000₮ болно.'],
   ['ylgaa','Оффис загвар 186,000₮, Балерина загвар 218,000₮.'],
+  ['hurgelt','Хот дотор 10,000₮-өөр хүргэж өгнө, таарахгүй бол 1–3 хоногийн дотор солино.'],
+  ['ul','Ул нь резин болон каучук, гадаа өмсөж болно.'],
   ['hayag','Баянзүрх дүүрэг, Зүүн 4 зам, Хархорум плаза, 3 давхар, 311 тоотод байгаа.']
  ])assert.equal(problemWith(reply,{...facts,text:facts.text+(said==='eejdee'?'\n'+calculations('200 myngand'):'')},said),null,reply);
 });
 test('invented prices, promises and actions are stopped',()=>{
  const facts=shopFacts('x');
- for(const reply of ['Балерина загвар 186,000₮.','Хямдраад 150,000₮ болсон.','Хүргэлт үнэгүй шүү.','Тийм ээ, буцаалт авна.','Ул нь резин, гадаа өмсөж болно.','Ус нэвтрэхгүй.','10 цагаас нээнэ.','Ногоон өнгөтэй нь байгаа.','Таны захиалгыг авлаа.','Мөнгө шилжүүлсэн танд баярлалаа.','Байгалийн ноолуураар хийсэн.','https://a.mn руу ороорой','Yes we have it in stock','你好 байна'])assert(problemWith(reply,facts,'x'),reply);
+ for(const reply of ['Балерина загвар 186,000₮.','Хямдраад 150,000₮ болсон.','Хүргэлт үнэгүй шүү.','Хүргэлт 5,000₮.','Унааны зардал 10,000₮.','1 жилийн баталгаатай.','Халтирахгүй ээ.','Ус нэвтрэхгүй.','10 цагаас нээнэ.','Ногоон өнгөтэй нь байгаа.','Таны захиалгыг авлаа.','Мөнгө шилжүүлсэн танд баярлалаа.','Байгалийн ноолуураар хийсэн.','https://a.mn руу ороорой','Yes we have it in stock','你好 байна'])assert(problemWith(reply,facts,'x'),reply);
  assert(problemWith('За, 150,000₮ болгоё.',facts,'150000 bolgooch'));
 });
 test('an administrator answer opens its topic and changes the price',()=>{

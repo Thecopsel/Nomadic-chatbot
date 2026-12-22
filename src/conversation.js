@@ -4,7 +4,7 @@ import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
 import {rankInformation,facetWords} from './information.js';
 import {socialReply} from './dialogue.js';
-import {converse} from './chat-ai.js';
+import {converse,prepared,recentTurns} from './chat-ai.js';
 import {recordUnanswered} from './unanswered.js';
 import {catalogById,modelCards} from './catalog.js';
 import {STAFF_BUTTON} from './setup.js';
@@ -60,15 +60,24 @@ async function storedAnswer(storage,event,custom,records){
 const plain=(text,reply)=>reply.kind==='answer'&&fold(text).split(' ').length<=3&&!/баталгаажаагүй|ажилтн|лавла/i.test(reply.text);
 export async function answerConversation(storage,event,custom,records,env={},onStart){
  const key='context:'+event.sender,before=await storage.get(key),context=before?.expires>Date.now()?before:null;
+ const text=event.text,social=socialReply(text,context),selected=records.find(r=>r.id===context?.selected),model=catalogById(context?.catalogModel);
+ const keep=async(modelId)=>{const {choices,...kept}=context??{};await storage.put(key,{...kept,...(modelId?{catalogModel:modelId,selected:undefined}:{}),expires:Date.now()+TTL});await scheduleCleanup(storage,Date.now()+TTL);};
+ // A number picks from the list just shown, and an open listing keeps its own follow-ups.
+ const talk=/^[1-8]$/.test(fold(text))||selected||social&&!['greeting','thanks','bye'].includes(social.group)?null:prepared(text,{custom,records,model,turns:await recentTurns(storage,event.sender)});
+ const say=async()=>{
+  await keep(talk.model);
+  if(talk.unsure)await recordUnanswered(storage,text);
+  const shown=talk.photo?modelCards(records,custom).filter(c=>!talk.model||c.title===catalogById(talk.model).name):[];
+  return {text:talk.text,preserveDetails:true,...(shown.length?{cards:shown}:{}),...(talk.unsure?{quickReplies:[{title:STAFF_BUTTON}]}:social?.quickReplies?{quickReplies:social.quickReplies}:{})};
+ };
+ if(talk?.sure)return say();
  const {settled,...stored}=await storedAnswer(storage,event,custom,records);
  if(settled)return stored;
- const selected=records.find(r=>r.id===context?.selected);
- const written=await converse(storage,env,event.sender,event.text,{custom,records,model:selected?{name:selected.title}:catalogById(context?.catalogModel),onStart});
- if(!written)return stored;
+ const written=await converse(storage,env,event.sender,event.text,{custom,records,model:selected?{name:selected.title}:model,hints:talk?[talk.text]:[],onStart});
+ if(!written)return talk?.usable?say():stored;
  if(written.staff)return {staff:true};
  // The list the stored answer would have shown was never sent, so its numbers must not be remembered.
- const {choices,...kept}=context??{};
- await storage.put(key,{...kept,...(written.model?{catalogModel:written.model.id,selected:undefined}:{}),expires:Date.now()+TTL});await scheduleCleanup(storage,Date.now()+TTL);
+ await keep(written.model?.id);
  if(written.unsure)await recordUnanswered(storage,event.text);
  const wanted=/зураг|зургийг|харуул|үзүүл/i.test(written.meaning)?modelCards(records,custom).filter(c=>!written.model||c.title===written.model.name):[];
  return {text:written.reply,preserveDetails:true,...(wanted.length?{cards:wanted}:{}),...(written.unsure?{quickReplies:[{title:STAFF_BUTTON}]}:{})};

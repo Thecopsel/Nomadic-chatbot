@@ -19,7 +19,15 @@
       "user-catalog-2026-12-14"
     ]
   },
-  "deliveryPolicy": null,
+  "deliveryPolicy": {
+    "cityFee": 10000,
+    "currency": "MNT",
+    "ruralBy": "унаанд тавина",
+    "ruralFee": null,
+    "sourceIds": [
+      "user-policy-2026-12-22"
+    ]
+  },
   "paymentPolicy": {
     "advancePercent": 100,
     "loanAppsAvailable": false,
@@ -28,7 +36,18 @@
       "user-catalog-2026-12-14"
     ]
   },
-  "returnPolicy": null,
+  "returnPolicy": {
+    "exchange": true,
+    "refund": true,
+    "days": [
+      1,
+      3
+    ],
+    "conditions": null,
+    "sourceIds": [
+      "user-policy-2026-12-22"
+    ]
+  },
   "contacts": [],
   "generalKnowledgeEnabled": false,
   "provenance": {
@@ -36,7 +55,7 @@
     "pageUrl": "https://www.facebook.com/profile.php?id=100063886036432",
     "postsFullyReviewed": false,
     "commentsReviewed": false,
-    "note": "Always open нь хуудасны бүртгэл; дэлгүүр 24 цаг ажиллах эсэх баталгаажаагүй. Хүргэлтийн үнэ, бүс, хугацаа тодорхойгүй.",
+    "note": "Always open нь хуудасны бүртгэл; дэлгүүр 24 цаг ажиллах эсэх баталгаажаагүй. Хүргэлтийн хугацаа, унааны зардал тодорхойгүй.",
     "lastPublicReview": "2026-12-08",
     "privateMessagesReviewed": false
   },
