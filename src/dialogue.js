@@ -16,9 +16,9 @@ const sets=Object.fromEntries(Object.entries(groups).map(([key,values])=>[key,ne
 export const isStaffRequest=text=>sets.human.has(fold(text));
 export function socialReply(text,context){
  const q=fold(text),is=group=>sets[group].has(q);
- if(is('greeting'))return {text:'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Ямар загвар сонирхож байна вэ?',quickReplies:['Ямар загварууд байна','Захиалга өгөх','Хаяг хаана вэ?','Ажилтантай холбогдох'].map(title=>({title}))};
- if(is('thanks'))return {text:'Зүгээр ээ! Өөр асуух зүйл байвал хэлээрэй.'};
- if(is('bye'))return {text:'Баяртай! Сайхан өдөр өнгөрүүлээрэй.'};
+ if(is('greeting'))return {group:'greeting',text:'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Ямар загвар сонирхож байна вэ?',quickReplies:['Ямар загварууд байна','Захиалга өгөх','Хаяг хаана вэ?','Ажилтантай холбогдох'].map(title=>({title}))};
+ if(is('thanks'))return {group:'thanks',text:'Зүгээр ээ! Өөр асуух зүйл байвал хэлээрэй.'};
+ if(is('bye'))return {group:'bye',text:'Баяртай! Сайхан өдөр өнгөрүүлээрэй.'};
  if(is('identity'))return {text:'Би Nomadicstep-ийн автомат туслах. Загвар, үнэ, размерын талаар асууж болно. Ажилтантай ярилцах бол 9152 0402 дугаараар холбогдоорой.'};
  if(is('human'))return {text:'Ажилтантай 9152 0402 дугаараар холбогдоорой. Загварын нэр, асуултаа бэлдчихвэл илүү амар байх болно.'};
  if(is('unclear'))return {text:'Дахиад товч тайлбарлая. Та үнэ, размер эсвэл хүргэлтийн алийг нь асууж байна вэ?'};

@@ -2,7 +2,8 @@ import store from '../data/store.json' with {type:'json'};
 import {catalogById,catalogModels,interestReply,resolveCatalog} from './catalog.js';
 import {resolveMultiple} from './answers.js';
 import {recordUnanswered} from './unanswered.js';
-import {recognizeModel,understand} from './ai.js';
+import {recognizeModel} from './ai.js';
+import {converse} from './chat-ai.js';
 import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
 
@@ -49,34 +50,40 @@ async function postModel(storage,env,postId,picture){
  await storage.put(key,{id:model?.id??null,expires:Date.now()+86400000});
  return model;
 }
-/** Returns {text}. Empty text means the comment needs no answer (praise, tags, emoji). */
+/** The one model a post is about, from its caption or, when that names none, from its photo. */
+async function modelOfPost(storage,env,postId){
+ const post=await fetchPost(env,postId),models=catalogModels(post?.message??'');
+ if(models.length)return models.length===1?catalogById(models[0].id):null;
+ return post?.full_picture?postModel(storage,env,postId,post.full_picture):null;
+}
+const looksLikeQuestion=text=>text.includes('?')||/(?:^| )(?:ve|be|we|uu|vv|u|yu|bolohu|bnu|bga ?u|bii)$/.test(fold(text));
+/** Returns {text, publicText}: text goes to the commenter's Messenger, publicText under the comment. Both empty: no answer (tagged friends, emoji). */
 export async function commentReply(storage,env,event,custom){
  const cached=await storage.get('comment-event:'+event.commentId);if(cached)return cached.result;
- const named=catalogModels(event.text),interest=isInterest(event.text);
- let direct=interest?null:resolveMultiple(event.text,custom);
- // Only a question earns a reply: praise and tagged friends must stay unanswered.
- if(direct&&direct.kind!=='answer'&&direct.kind!=='greeting'&&(event.text.includes('?')||/(?:^| )(?:ve|be|we|uu|vv|u|yu|bolohu|bnu|bga ?u|bii)$/.test(fold(event.text)))){
-  const understood=await understand(storage,env,event.author??'comments',event.text,custom);if(understood?.kind==='answer')direct=understood;
- }
- if(!interest&&direct.kind!=='answer'){
-  if(event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
-  return {text:''};
- }
+ const none={text:''};
+ const interest=isInterest(event.text);
  const repeatKey=event.author?`commented:${event.author}:${event.postId??''}:${interest?'interest':fold(event.text).slice(0,60)}`:null;
- if(repeatKey&&(await storage.get(repeatKey))?.expires>Date.now())return {text:''};
- let answer=direct;
- // A bare "1" or "үнэ?" is about whatever the post shows.
- if(interest||(!named.length&&['pricing','sizing'].includes(direct.category))){
-  const post=await fetchPost(env,event.postId),models=catalogModels(post?.message??'');
-  let model=models.length===1?catalogById(models[0].id):null;
-  // The caption names no model: look at the photo itself.
-  if(!models.length&&post?.full_picture)model=await postModel(storage,env,event.postId,post.full_picture);
-  if(model)answer=resolveCatalog(model.name,custom,model.id);
-  else if(interest)answer=interestReply(custom);
+ if(repeatKey&&(await storage.get(repeatKey))?.expires>Date.now())return none;
+ let result=none;
+ if(interest){
+  const model=await modelOfPost(storage,env,event.postId);
+  result=privately((model?resolveCatalog(model.name,custom,model.id):null)??interestReply(custom));
+ }else{
+  const direct=resolveMultiple(event.text,custom),named=catalogModels(event.text).length;
+  const known=direct.kind==='answer';
+  const bare=known&&!named&&['pricing','sizing'].includes(direct.category),model=bare||looksLikeQuestion(event.text)&&!named?await modelOfPost(storage,env,event.postId):null;
+  const records=[...(await storage.list({prefix:'info:',limit:201})).values()];
+  const written=await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true});
+  // Only a known author gets a public thank-you: the Page's own comments must never start a loop.
+  if(written?.kind==='praise')result=event.author&&!written.unsure&&!/\d/.test(written.reply)?{text:'',publicText:written.reply.slice(0,300)}:none;
+  else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:PUBLIC_REPLY};
+  else if(!written&&known)result=privately(bare&&model?resolveCatalog(model.name,custom,model.id):direct);
+  if(written?.kind==='question'?written.unsure:!known&&!written&&event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
  }
- const result={text:`Сайн байна уу! Таны сэтгэгдлийн дагуу мэдээлэл илгээлээ.\n\n${answer.text}\n\nЗахиалах бол “Захиалга өгөх”, ажилтантай ярих бол “Ажилтантай холбогдох” гэж бичээрэй.`};
+ if(!result.text&&!result.publicText)return none;
  await storage.put('comment-event:'+event.commentId,{result,expires:Date.now()+2*86400000});
  if(repeatKey)await storage.put(repeatKey,{expires:Date.now()+REPEAT});
  await scheduleCleanup(storage,Date.now()+REPEAT);
  return result;
 }
+const privately=answer=>({text:`Сайн байна уу! Таны сэтгэгдлийн дагуу мэдээлэл илгээлээ.\n\n${answer.text}\n\nЗахиалах бол “Захиалга өгөх”, ажилтантай ярих бол “Ажилтантай холбогдох” гэж бичээрэй.`,publicText:PUBLIC_REPLY});

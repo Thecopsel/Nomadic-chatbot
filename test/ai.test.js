@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {KnowledgeBase} from '../src/admin.js';
-import {topicOptions} from '../src/answers.js';
+import {calculations,problemWith,shopFacts} from '../src/chat-ai.js';
 import {imageRequest} from '../src/ai.js';
 
 function state(){
@@ -23,30 +23,58 @@ const jpeg=()=>new Response(new Uint8Array([255,216,255,224,0,0]));
 async function withFetch(fake,run){const original=globalThis.fetch;globalThis.fetch=fake;try{return await run();}finally{globalThis.fetch=original;}}
 const photo={images:['https://scontent.fbcdn.net/a.jpg']};
 
-test('an unknown wording gets the stored answer when both models agree',async()=>{
- const {say,calls}=bot({read:'Хот руу явуулдаг уу?\nfelt_058',judged:pick('felt_058',.4)});
- const reply=await say('hot ruu yavuuldag uu 99112233');
- assert.match(reply.text,/^Орон нутагт явуулдаг уу\?/);assert.match(reply.text,/9152 0402/);
- assert.equal(calls.length,2);assert.doesNotMatch(JSON.stringify(calls),/99112233/);
+const json=(reply,more={})=>JSON.stringify({meaning:'асуулт',staff:false,reply,...more});
+const flat=async()=>Response.json({});
+test('a free question gets the written reply, with history and without phone numbers',()=>withFetch(flat,async()=>{
+ const {say,calls}=bot({read:'```json\n'+json('Ээж тань хэдэн размер өмсдөг вэ?')+'\n```'});
+ assert.equal((await say('eejdee beleg avah geed ymar ni deer ve 99112233')).text,'Ээж тань хэдэн размер өмсдөг вэ?');
+ await say('mungu bagatai l baina daa odoohondoo');
+ assert.doesNotMatch(JSON.stringify(calls),/99112233/);
+ const {messages}=calls.at(-1).input;assert.equal(messages.length,4);assert.match(messages[1].content,/eejdee/);assert.match(messages[2].content,/Ээж тань/);
+}));
+test('a wrong reply is rewritten once, then the stored answer is used',()=>withFetch(flat,async()=>{
+ const {say,calls,s}=bot({read:json('Балерина 99,000₮.')});
+ const reply=await say('hot ruu yavuuldag uu');
+ assert.doesNotMatch(reply.text,/99,000/);assert.match(reply.text,/9152 0402/);assert.equal(calls.length,2);
+ assert.equal([...s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
+ for(const config of [{read:'not json'},{error:true}])assert.match((await bot(config).say('hot ruu yavuuldag uu')).text,/9152 0402/);
+}));
+test('an unconfirmed topic offers staff and is recorded; asking for a person hands over',()=>withFetch(flat,async()=>{
+ const open=bot({read:json('Дархан руу явуулах эсэхийг яг таг хэлж чадахгүй нь.')});
+ assert.deepEqual((await open.say('darhan ruu yavuulj ogoh uu')).quickReplies,[{title:'Ажилтантай холбогдох'}]);
+ assert.equal([...open.s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
+ const staff=bot({read:json('За',{staff:true})});const reply=await staff.say('naad hunee duudaad ogooch dee');
+ assert.match(reply.text,/ажилтан энэ чатаар/);assert.deepEqual(reply.notify.to,['900']);assert.equal((await staff.say('baina uu')).text,'');
+}));
+test('short confirmed questions cost no AI call and one sender has a daily limit',()=>withFetch(flat,async()=>{
+ const known=bot({read:json('x')});for(const q of ['Үнэ хэд вэ?','balerina une','Сайн байна уу','1'])await known.say(q);assert.equal(known.calls.length,0);
+ const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('ta nar yu hiij baina daa');assert.equal(calls.length,60);
+}));
+test('replies that a person in the shop would write pass the checks',()=>{
+ const facts=shopFacts('x');
+ for(const [said,reply] of [
+  ['eejdee','Ямар сайхан санаа вэ! 200,000₮-д багтах нь Оффис загвар, 186,000₮. Ээж тань хэдэн размер өмсдөг вэ?',200000],
+  ['har ongo bga yu','Тэр өнгийг одоохондоо тодорхой хэлж чадахгүй байна. Балерина загвар олон өнгөтэй байдаг шүү.'],
+  ['bayar','Захиалга хийснээс хойш 3–7 хоногт бэлэн болдог.'],
+  ['12 nastai 35','Балерина болон үдээстэй загвар 35 размераас эхэлдэг. Хүүхдийнхээ хөлийг см-ээр хэмжээд үзээрэй.'],
+  ['2 hos','Хоёр хос балерина нийт 436,000₮ болно.'],
+  ['ylgaa','Оффис загвар 186,000₮, Балерина загвар 218,000₮.'],
+  ['hayag','Баянзүрх дүүрэг, Зүүн 4 зам, Хархорум плаза, 3 давхар, 311 тоотод байгаа.']
+ ])assert.equal(problemWith(reply,{...facts,text:facts.text+(said==='eejdee'?'\n'+calculations('200 myngand'):'')},said),null,reply);
 });
-test('model text is never shown and disagreement becomes a question',async()=>{
- const odd=await bot({read:'ХУДАЛ ҮНЭ 1₮\nfelt_046',judged:pick('felt_047')}).say('hed honogt beldej ogoh be nadad yaaraltai heregtei');
- assert.doesNotMatch(odd.text,/ХУДАЛ/);assert.match(odd.text,/• Хэд хоногт хийх вэ\?\n• Яаралтай/);
+test('invented prices, promises and actions are stopped',()=>{
+ const facts=shopFacts('x');
+ for(const reply of ['Балерина загвар 186,000₮.','Хямдраад 150,000₮ болсон.','Хүргэлт үнэгүй шүү.','Тийм ээ, буцаалт авна.','Ул нь резин, гадаа өмсөж болно.','Ус нэвтрэхгүй.','10 цагаас нээнэ.','Ногоон өнгөтэй нь байгаа.','Таны захиалгыг авлаа.','https://a.mn руу ороорой','Yes we have it in stock','你好 байна'])assert(problemWith(reply,facts,'x'),reply);
+ assert(problemWith('За, 150,000₮ болгоё.',facts,'150000 bolgooch'));
 });
-test('unsure, invalid or failing AI falls back and records the question',async()=>{
- for(const config of [{read:'x\nnone',judged:pick('felt_052',.5)},{read:'x\nfelt_999',judged:pick('felt_052')},{read:'felt_058',judged:pick('felt_058')},{read:'x\nfelt_058',judged:pick('none')},{error:true}]){
-  const {say,s}=bot(config);assert.match((await say('hot ruu yavuuldag uu')).text,/баталгаатай мэдээлэл одоогоор алга/,JSON.stringify(config));
-  assert.equal([...s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
- }
+test('an administrator answer opens its topic and changes the price',()=>{
+ const custom=[{question:'Хүргэлтийн үнэ хэд вэ?',answer:'Хот дотор хүргэлт 5,000₮.'},{question:'Оффис загвар хэд вэ?',answer:'x'}];
+ assert.equal(problemWith('Хот дотор хүргэлт 5,000₮.',shopFacts('hurgelt',custom),'hurgelt',custom),null);
 });
-test('known questions cost no AI call and one sender has a daily limit',async()=>{
- const known=bot({read:'x\nnone',judged:pick('none')});await known.say('Үнэ хэд вэ?');assert.equal(known.calls.length,0);
- const {say,calls}=bot({read:'x\nnone',judged:pick('none')});for(let i=0;i<65;i++)await say('hot ruu yavuuldag uu');assert.equal(calls.length,120);
-});
-test('administrator questions are options and replace the built-in one',()=>{
- const options=topicOptions([{id:'faq:1',question:'Үнэ хэд вэ?'},{id:'faq:2',question:'Зогсоолтой юу?'}]);
- assert(!options.some(o=>o.id==='felt-017'));assert.equal(options.at(-1).question,'Зогсоолтой юу?');
- assert.equal(new Set(options.map(o=>o.key)).size,options.length);
+test('budget, size and quantity are worked out in code',()=>{
+ assert.match(calculations('200 myngand bagtaah'),/Оффис загвар 186,000₮\. Бусад нь багтахгүй/);
+ assert.match(calculations('41 razmer bnu'),/Балерина загвар; Үдээстэй/);assert.match(calculations('tegvel 2iig avbal'),/436,000₮/);
+ assert.equal(calculations('hol mini 24.5sm'),'');
 });
 test('a customer photo gives the model, price and sizes, then a follow-up works',()=>withFetch(async()=>jpeg(),async()=>{
  const {say}=bot({judged:pick('balerina')});const reply=await say('',photo);
@@ -62,11 +90,16 @@ test('a post photo is recognised once for all its "1" comments',()=>withFetch(as
  const {comment,calls}=bot({judged:pick('lace')});
  assert.match((await comment('1')).text,/248,000/);assert.match((await comment('1',{author:'6'})).text,/248,000/);assert.equal(calls.length,1);
 }));
-test('praise in comments never reaches AI, a question does',async()=>{
- const {comment,calls}=bot({read:'Хот руу явуулдаг уу?\nfelt_058',judged:pick('felt_058')});
- assert.equal((await comment('goy yum aa')).text,'');assert.equal(calls.length,0);
- assert.match((await comment('hot ruu yavuuldag uu')).text,/Орон нутагт/);
-});
+test('comments: questions go to Messenger, praise is thanked publicly, tags stay unanswered',()=>withFetch(flat,async()=>{
+ const asked=await bot({read:json('Энэ загвар 35–43 размертай.',{kind:'question'})}).comment('tomoos ni bdag bol yag taarah l baih daa');
+ assert.match(asked.text,/35–43/);assert.match(asked.publicText,/Messenger/);
+ const praised=bot({read:json('Баярлалаа!',{kind:'praise'})});
+ assert.deepEqual(await praised.comment('goy yum aa'),{text:'',publicText:'Баярлалаа!'});
+ assert.equal((await praised.comment('goy yum aa tanai',{author:undefined})).publicText,undefined);
+ assert.deepEqual(await bot({read:json('',{kind:'other'})}).comment('Bold naash ir'),{text:''});
+ assert.deepEqual(await bot({error:true}).comment('goy yum aa'),{text:''});
+ assert.match((await bot({error:true}).comment('balerina hed ve')).text,/218,000/);
+}));
 test('reference photos are numbered after the customer photo',()=>{
  const r=imageRequest('A',[{id:'office',url:'B'},{id:'combo',url:'C'},{id:'office',url:'D'}]);
  assert.deepEqual(r.images,['A','B','C','D']);assert.match(r.questions.pick.criteria.office,/image 2 and 4/);assert.match(r.questions.pick.criteria.combo,/image 3/);

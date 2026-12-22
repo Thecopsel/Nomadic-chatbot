@@ -4,7 +4,10 @@ import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
 import {rankInformation,facetWords} from './information.js';
 import {socialReply} from './dialogue.js';
-import {understand} from './ai.js';
+import {converse} from './chat-ai.js';
+import {recordUnanswered} from './unanswered.js';
+import {catalogById,modelCards} from './catalog.js';
+import {STAFF_BUTTON} from './setup.js';
 const TTL=30*60*1000;
 const informationReply=r=>({text:r.description,...(r.imageUrl?{imageUrl:r.imageUrl}:{})});
 const categoryMarkers={pricing:['une','hyamdral','togrog'],sizing:['razmer','hemjee','sm'],delivery:['hurgelt','oron nutag'],ordering:['zahialga','tolbor','dans'],material:['material','noos','esgii']};
@@ -15,23 +18,24 @@ function facetReply(record,faq){
  if(lines.length)return {text:record.title+'\n'+lines.join('\n')};
  return {text:record.title+' — энэ үзүүлэлт тусад нь баталгаажаагүй. Ажилтнаас 9152 0402 дугаараар лавлаарай.'};
 }
-export async function answerConversation(storage,event,custom,records,env={}){
+// settled: the stored answer is complete as it is. Everything else is written by AI when it is available.
+async function storedAnswer(storage,event,custom,records){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
  const context=stored?.expires>now?stored:null;
  const text=event.text,query=fold(text);
- const social=socialReply(text,context);if(social){if(social.resetContext){await storage.put(key,{expires:0});await storage.put('reply-detail:'+event.sender,{expires:0});}return {text:social.text,preserveDetails:true,...(social.quickReplies?{quickReplies:social.quickReplies}:{})};}
+ const social=socialReply(text,context);if(social){if(social.resetContext){await storage.put(key,{expires:0});await storage.put('reply-detail:'+event.sender,{expires:0});}return {text:social.text,preserveDetails:true,settled:/^(?:greeting|thanks|bye)$/.test(social.group),...(social.quickReplies?{quickReplies:social.quickReplies}:{})};}
  const faq=resolveMultiple(text,custom);
  const remember=async data=>{await storage.put(key,{...data,expires:now+TTL});await scheduleCleanup(storage,now+TTL);};
  const getRecord=id=>records.find(r=>r.id===id);
- if(/^[1-8]$/.test(query)&&context?.choices){const id=context.choices[Number(query)-1],chosen=getRecord(id);if(chosen){await remember({selected:chosen.id});return informationReply(chosen);}return {text:'Сонголтын хугацаа дууссан байна. Загварын нэрээ дахин бичнэ үү.'};}
- if(faq.kind==='greeting'||(faq.kind==='answer'&&(faq.category==='contact'||(faq.custom&&fold(text)===fold(faq.question)))))return {text:faq.text};
+ if(/^[1-8]$/.test(query)&&context?.choices){const id=context.choices[Number(query)-1],chosen=getRecord(id);if(chosen){await remember({selected:chosen.id});return {...informationReply(chosen),settled:true};}return {settled:true,text:'Сонголтын хугацаа дууссан байна. Загварын нэрээ дахин бичнэ үү.'};}
+ if(faq.kind==='greeting'||(faq.kind==='answer'&&(faq.category==='contact'||(faq.custom&&fold(text)===fold(faq.question)))))return {text:faq.text,settled:faq.kind==='greeting'||fold(text)===fold(faq.question??'')};
  const catalogFollow=context?.catalogModel&&catalogFollowup(text)?resolveCatalog(text,custom,context.catalogModel):null;
  const candidates=rankInformation(text,records),top=candidates[0];
  const selected=context?.selected?getRecord(context.selected):null;
  const terms=tokens(text).filter(t=>!['zurag','haruul','ug','tailbar','medeelel'].includes(t));
  const followup=terms.length===0||terms.every(t=>facetWords.has(t));
  if(selected&&followup){
-  if(/zurag|zurg/.test(query)){await remember({selected:selected.id});return informationReply(selected);}
+  if(/zurag|zurg/.test(query)){await remember({selected:selected.id});return {...informationReply(selected),settled:true};}
   if(faq.kind==='answer'){await remember({selected:selected.id});return facetReply(selected,faq);}
   if(!terms.length){await remember({selected:selected.id});return informationReply(selected);}
  }
@@ -39,7 +43,7 @@ export async function answerConversation(storage,event,custom,records,env={}){
   if(top.exact||candidates.length===1||top.score-candidates[1].score>.12){
    const record=top.record;await remember({selected:record.id});
    if(!top.exact&&faq.kind==='answer'&&categoryMarkers[faq.category]&&tokens(text).some(t=>facetWords.has(t)))return facetReply(record,faq);
-   return informationReply(record);
+   return {...informationReply(record),settled:top.exact||/zurag|zurg/.test(query)};
   }
   const options=candidates.slice(0,8);await remember({choices:options.map(x=>x.record.id)});
   return {text:'Аль загварын мэдээлэл хэрэгтэй вэ? Нэр эсвэл дугаарыг бичээрэй:\n'+options.map((x,i)=>`${i+1}. ${x.record.title}`).join('\n')};
@@ -48,11 +52,24 @@ export async function answerConversation(storage,event,custom,records,env={}){
   const options=records.slice(0,8);await remember({choices:options.map(x=>x.id)});
   return {text:'Мэдээлэл нь бүртгэлтэй загварууд (бэлэн үлдэгдлийн баталгаа биш):\n'+options.map((x,i)=>`${i+1}. ${x.title}`).join('\n')+'\nНэр эсвэл дугаарыг бичээрэй.'};
  }
- if(faq.catalogModel){await remember({catalogModel:faq.catalogModel});return {...faq};}
- if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow};}
- if(faq.kind==='unknown'||faq.kind==='clarify'){
-  const understood=await understand(storage,env,event.sender,text,custom,context?.catalogModel);
-  if(understood){if(understood.catalogModel)await remember({catalogModel:understood.catalogModel});return understood;}
- }
- return {text:faq.text,kind:faq.kind};
+ if(faq.catalogModel){await remember({catalogModel:faq.catalogModel});return {...faq,settled:plain(text,faq)};}
+ if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow,settled:plain(text,catalogFollow)};}
+ return {text:faq.text,kind:faq.kind,settled:plain(text,faq)};
+}
+// A short question with a confirmed answer needs no AI: "балерина үнэ", "хаяг".
+const plain=(text,reply)=>reply.kind==='answer'&&fold(text).split(' ').length<=3&&!/баталгаажаагүй|ажилтн|лавла/i.test(reply.text);
+export async function answerConversation(storage,event,custom,records,env={},onStart){
+ const key='context:'+event.sender,before=await storage.get(key),context=before?.expires>Date.now()?before:null;
+ const {settled,...stored}=await storedAnswer(storage,event,custom,records);
+ if(settled)return stored;
+ const selected=records.find(r=>r.id===context?.selected);
+ const written=await converse(storage,env,event.sender,event.text,{custom,records,model:selected?{name:selected.title}:catalogById(context?.catalogModel),onStart});
+ if(!written)return stored;
+ if(written.staff)return {staff:true};
+ // The list the stored answer would have shown was never sent, so its numbers must not be remembered.
+ const {choices,...kept}=context??{};
+ await storage.put(key,{...kept,...(written.model?{catalogModel:written.model.id,selected:undefined}:{}),expires:Date.now()+TTL});await scheduleCleanup(storage,Date.now()+TTL);
+ if(written.unsure)await recordUnanswered(storage,event.text);
+ const wanted=/зураг|зургийг|харуул|үзүүл/i.test(written.meaning)?modelCards(records,custom).filter(c=>!written.model||c.title===written.model.name):[];
+ return {text:written.reply,preserveDetails:true,...(wanted.length?{cards:wanted}:{}),...(written.unsure?{quickReplies:[{title:STAFF_BUTTON}]}:{})};
 }

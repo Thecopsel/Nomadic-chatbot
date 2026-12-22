@@ -12,6 +12,7 @@ import {recordUnanswered} from './unanswered.js';
 import {commentReply,isInterest} from './comments.js';
 import {interestReply,modelCards} from './catalog.js';
 import {STAFF_BUTTON,BOT_BUTTON} from './setup.js';
+import {rememberTurn} from './chat-ai.js';
 import {isStaffRequest} from './dialogue.js';
 // The bot stays silent this long after a customer asks for staff, or after the latest staff reply.
 const HUMAN_PAUSE=3*60*60*1000;
@@ -107,6 +108,18 @@ export class KnowledgeBase {
    return typeof sender==='string'&&allowed.includes(sender);
   }
   const grant=await this.state.storage.get('admin:'+sender);return !!grant&&grant.expires>Date.now()&&await hasPageManagement(grant.token,this.env);}
+ /** Silences the bot for this customer and tells the administrators. */
+ async handOver(event){
+  const s=this.state.storage,now=Date.now();
+  await s.put('human:'+event.sender,{expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);
+  const admins=String(this.env.ADMIN_PSIDS??'').split(',').map(id=>id.trim()).filter(id=>/^\d+$/.test(id)&&id!==event.sender);
+  return {text:'За, ажилтан энэ чатаар хариулна. Асуух зүйлээ бичээд үлдээгээрэй. Яаралтай бол 9152 0402. Одооноос автомат хариулт түр зогслоо.',quickReplies:[{title:BOT_BUTTON}],
+   ...(this.env.ADMIN_AUTH_MODE==='psid'&&admins.length?{notify:{to:admins,text:'Нэг хэрэглэгч “'+STAFF_BUTTON+'” гэж хүслээ. Page inbox-оо шалгаарай.'}}:{})};
+ }
+ // Shows the customer that a reply is being written.
+ typing(sender){
+  return fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},body:JSON.stringify({recipient:{id:sender},sender_action:'typing_on'}),signal:AbortSignal.timeout(3000)}).catch(()=>{});
+ }
  async fetch(request){
   await this.ready;
   const p=await request.json(),s=this.state.storage,now=Date.now();
@@ -165,10 +178,7 @@ export class KnowledgeBase {
    return response({text:'Автомат туслах буцаад ирлээ. Юу асуух вэ?'});
   }
   if(isStaffRequest(text)){
-   await s.put('human:'+event.sender,{expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);
-   const admins=String(this.env.ADMIN_PSIDS??'').split(',').map(id=>id.trim()).filter(id=>/^\d+$/.test(id)&&id!==event.sender);
-   return response({text:'За, ажилтан энэ чатаар хариулна. Асуух зүйлээ бичээд үлдээгээрэй. Яаралтай бол 9152 0402. Одооноос автомат хариулт түр зогслоо.',quickReplies:[{title:BOT_BUTTON}],
-    ...(this.env.ADMIN_AUTH_MODE==='psid'&&admins.length?{notify:{to:admins,text:'Нэг хэрэглэгч “'+STAFF_BUTTON+'” гэж хүслээ. Page inbox-оо шалгаарай.'}}:{})});
+   return response(await this.handOver(event));
   }
   const detail=await detailReply(s,event);if(detail)return response(detail);
   if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar|zahialga|asuult|tohiruulah)(?:\s|$)/i.test(text)){
@@ -176,7 +186,7 @@ export class KnowledgeBase {
   }
   if(/^\/medeelel(?:\s|$)/i.test(text)||(event.images?.length??0)>0){
    const result=await handleInformation(s,this.env,event,await this.authorized(event.sender));
-   if(result)return response(result);
+   if(result){if(!text.startsWith('/'))await rememberTurn(s,event.sender,text||'(зураг илгээсэн)',result.text);return response(result);}
   }
   if(text==='/miniiid')return response({text:'Таны Messenger ID: '+event.sender});
   if(/^\/tohirgoo(?:\s|$)/i.test(text)){
@@ -206,19 +216,23 @@ export class KnowledgeBase {
   const queryEvent=target?{...event,text:target}:event;
   const choosing=(await s.get('context:'+event.sender)),listed=choosing?.expires>now&&choosing.choices;
   const drafting=(await s.get('order-draft:'+event.sender))?.expires>now;
-  if(!listed&&!drafting&&(isInterest(text)||/^zagvar une razmer$/.test(fold(text)))&&!custom.some(r=>fold(r.question)===fold(text)))
-   return response({text:interestReply(custom).text,cards:modelCards(records,custom),quickReplies:['Оффис','Балерина','Комбо','Үдээстэй','Захиалга өгөх',STAFF_BUTTON].map(title=>({title}))});
+  if(!listed&&!drafting&&(isInterest(text)||/^zagvar une razmer$/.test(fold(text)))&&!custom.some(r=>fold(r.question)===fold(text))){
+   const listing=interestReply(custom).text;await rememberTurn(s,event.sender,text,listing);
+   return response({text:listing,cards:modelCards(records,custom),quickReplies:['Оффис','Балерина','Комбо','Үдээстэй','Захиалга өгөх',STAFF_BUTTON].map(title=>({title}))});
+  }
   const order=target?null:await handleOrder(s,this.env,event,custom,records);
   if(order?.text)return response(order);
-  const {kind,...answer}=await answerConversation(s,queryEvent,custom,records,this.env);
+  const {kind,staff,...answer}=await answerConversation(s,queryEvent,custom,records,this.env,()=>this.typing(event.sender));
+  if(staff)return response(await this.handOver(event));
   if(kind==='unknown'||kind==='clarify')await recordUnanswered(s,text);
   const reply=await presentReply(s,event,answer);
+  await rememberTurn(s,event.sender,text,reply.text);
   return response(order?{...reply,text:reply.text+'\n\n'+order.reminder,quickReplies:order.quickReplies}:reply);
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','ai-use:','post-model:','miss:','comment-event:','commented:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','ai-use:','chat:','post-model:','miss:','comment-event:','commented:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }
