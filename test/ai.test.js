@@ -103,7 +103,7 @@ test('a post photo is recognised once for all its "1" comments',()=>withFetch(as
 }));
 test('comments: questions go to Messenger, praise is thanked publicly, tags stay unanswered',()=>withFetch(flat,async()=>{
  const asked=await bot({read:json('Энэ загвар 35–43 размертай.',{kind:'question'})}).comment('tomoos ni bdag bol yag taarah l baih daa');
- assert.match(asked.text,/35–43/);assert.match(asked.publicText,/Messenger/);
+ assert.match(asked.text,/35–43/);assert.match(asked.publicText,/чатаар/i);
  const plain=bot({read:json('x',{kind:'praise'})});
  assert.match((await plain.comment('goy yum aa')).publicText,/аярлалаа/);assert.equal((await plain.comment('saihan gutal ve',{author:undefined})).publicText,undefined);
  assert.deepEqual(await plain.comment('Bold Bat'),{text:''});assert.equal(plain.calls.length,0);

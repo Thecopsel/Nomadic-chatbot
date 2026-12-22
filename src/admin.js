@@ -9,7 +9,7 @@ import {detailReply,presentReply} from './presentation.js';
 import {variantTarget} from './variants.js';
 import {handleOrder,pruneClosedOrders} from './orders.js';
 import {recordUnanswered} from './unanswered.js';
-import {commentReply,isInterest} from './comments.js';
+import {commentReply,publicPause,isInterest} from './comments.js';
 import {interestReply,modelCards} from './catalog.js';
 import {STAFF_BUTTON,BOT_BUTTON} from './setup.js';
 import {rememberTurn} from './chat-ai.js';
@@ -165,6 +165,7 @@ export class KnowledgeBase {
    await s.put('human:'+p.customer,{...(paused?{}:{repliedAt:p.timestamp}),expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);return response({ok:true});
   }
   if(p.action==='comment-reply')return response(await commentReply(s,this.env,p.event,[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}))));
+  if(p.action==='public-pause')return response(await publicPause(s,p.outcome));
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
   await s.put('asked:'+event.sender,{at:event.timestamp,expires:now+3600000});await scheduleCleanup(s,now+3600000);
