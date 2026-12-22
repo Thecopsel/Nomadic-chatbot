@@ -8,8 +8,26 @@ import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
 
 const WEEK=7*86400000; // Meta accepts one private reply per comment, within seven days.
-const REPEAT=12*60*60*1000;
-export const PUBLIC_REPLY='Сайн байна уу! Мэдээллийг чатаар илгээлээ. Messenger-ээ шалгаарай.';
+const REPEAT=2*60*1000; // Only an accidental double post is ignored; someone who asks again gets an answer again.
+const THANKED=12*60*60*1000;
+// Meta blocks a Page that posts the same words under many comments (error 368).
+export const PUBLIC_REPLIES=[
+ 'Сайн байна уу! Мэдээллийг чатаар илгээлээ. Messenger-ээ шалгаарай.',
+ 'Сайн байна уу! Хариуг тань Messenger-ээр явууллаа.',
+ 'Асуусанд баярлалаа! Дэлгэрэнгүйг чатаар тань бичлээ.',
+ 'Танд Messenger-ээр хариу бичсэн шүү, хараарай.',
+ 'Сонирхсонд баярлалаа! Хариуг чат руу тань илгээлээ.',
+ 'Сайн уу! Чатаар тань мэдээллээ явууллаа, асуух зүйл байвал тэндээ бичээрэй.',
+ 'Messenger-ээ нээгээрэй, хариуг тань тэнд үлдээсэн.'
+];
+export const publicReply=commentId=>PUBLIC_REPLIES[[...String(commentId)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7)%PUBLIC_REPLIES.length];
+/** After a 368 block, public replies rest: 1 hour, doubling up to a day. Private replies go on. */
+export async function publicPause(storage,outcome){
+ const key='public-pause',row=await storage.get(key),now=Date.now();
+ if(outcome==='blocked'){const hours=Math.min(24,(row?.hours??.5)*2);await storage.put(key,{until:now+hours*3600000,hours});}
+ else if(outcome==='sent'){if(row)await storage.delete(key);}
+ return {allowed:!(row?.until>now)};
+}
 
 /** "1", "+", "Үнэ?", "мэдээлэл авъя": the reader wants the models and prices. */
 export function isInterest(text){
@@ -25,7 +43,7 @@ export function incomingComments(body,pageId){
    if(field!=='feed'||value?.item!=='comment'||(value.verb&&value.verb!=='add')||typeof value.message!=='string'||!/^[\d_]+$/.test(value.comment_id??''))continue;
    const author=String(value.from?.id??'');
    // Never answer the Page itself, or its public reply would start a loop. The Page can appear under either of its IDs.
-   if(author===pageId||author===store.pageId||value.message.trim()===PUBLIC_REPLY)continue;
+   if(author===pageId||author===store.pageId||PUBLIC_REPLIES.includes(value.message.trim()))continue;
    const created=Number(value.created_time),timestamp=Number.isFinite(created)?(created<1e12?created*1000:created):Date.now();
    if(Date.now()-timestamp>WEEK-3600000)continue;
    result.push({mid:'comment:'+value.comment_id,commentId:value.comment_id,...(/^[\d_]+$/.test(value.post_id??'')?{postId:value.post_id}:{}),...(author?{author}:{}),text:value.message.slice(0,1000),timestamp});
@@ -69,11 +87,11 @@ export async function commentReply(storage,env,event,custom){
  const none={text:''};
  const interest=isInterest(event.text);
  const repeatKey=event.author?`commented:${event.author}:${event.postId??''}:${interest?'interest':fold(event.text).slice(0,60)}`:null;
- if(repeatKey&&(await storage.get(repeatKey))?.expires>Date.now())return none;
+ if(repeatKey&&(await storage.get(repeatKey))?.expires>Date.now()){console.log('comment.repeat_skipped');return none;}
  let result=none;
  if(interest){
   const model=await modelOfPost(storage,env,event.postId);
-  result=privately((model?resolveCatalog(model.name,custom,model.id):null)??interestReply(custom));
+  result=privately(event,(model?resolveCatalog(model.name,custom,model.id):null)??interestReply(custom));
  }else{
   const direct=resolveMultiple(event.text,custom),named=catalogModels(event.text).length;
   const known=direct.kind==='answer';
@@ -81,7 +99,7 @@ export async function commentReply(storage,env,event,custom){
   if(isPraise(event.text)){
    if(!event.author)return none;
    result={text:'',publicText:THANKS[event.commentId.length?Number(event.commentId.at(-1))%THANKS.length||0:0]};
-   await storage.put('comment-event:'+event.commentId,{result,expires:Date.now()+2*86400000});if(repeatKey)await storage.put(repeatKey,{expires:Date.now()+REPEAT});await scheduleCleanup(storage,Date.now()+REPEAT);
+   await storage.put('comment-event:'+event.commentId,{result,expires:Date.now()+2*86400000});if(repeatKey)await storage.put(repeatKey,{expires:Date.now()+THANKED});await scheduleCleanup(storage,Date.now()+THANKED);
    return result;
   }
   const records=[...(await storage.list({prefix:'info:',limit:201})).values()];
@@ -91,8 +109,8 @@ export async function commentReply(storage,env,event,custom){
   const written=talk?.sure&&!talk.ids.some(id=>/^(?:greet|mood|thanks|bye|nice|love|joke|think|wait)$/.test(id))?{kind:'question',reply:talk.text,unsure:talk.unsure}:await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true,hints:talk?[talk.text]:[]})??(talk?.usable&&(known||looksLikeQuestion(event.text))?{kind:'question',reply:talk.text,unsure:talk.unsure}:null);
   // Only a known author gets a public thank-you: the Page's own comments must never start a loop.
   if(written?.kind==='praise')result=event.author&&!written.unsure&&!/\d/.test(written.reply)?{text:'',publicText:written.reply.slice(0,300)}:none;
-  else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply.replace(/^Сайн байна уу[!,.?]?\s*/,'')}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:PUBLIC_REPLY};
-  else if(!written&&known)result=privately(bare&&model?resolveCatalog(model.name,custom,model.id):direct);
+  else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply.replace(/^Сайн байна уу[!,.?]?\s*/,'')}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:publicReply(event.commentId)};
+  else if(!written&&known)result=privately(event,bare&&model?resolveCatalog(model.name,custom,model.id):direct);
   if(written?.kind==='question'?written.unsure:!known&&!written&&event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
  }
  if(!result.text&&!result.publicText)return none;
@@ -101,4 +119,4 @@ export async function commentReply(storage,env,event,custom){
  await scheduleCleanup(storage,Date.now()+REPEAT);
  return result;
 }
-const privately=answer=>({text:`Сайн байна уу! Таны сэтгэгдлийн дагуу мэдээлэл илгээлээ.\n\n${answer.text}\n\nЗахиалах бол “Захиалга өгөх”, ажилтантай ярих бол “Ажилтантай холбогдох” гэж бичээрэй.`,publicText:PUBLIC_REPLY});
+const privately=(event,answer)=>({text:`Сайн байна уу! Таны сэтгэгдлийн дагуу мэдээлэл илгээлээ.\n\n${answer.text}\n\nЗахиалах бол “Захиалга өгөх”, ажилтантай ярих бол “Ажилтантай холбогдох” гэж бичээрэй.`,publicText:publicReply(event.commentId)});

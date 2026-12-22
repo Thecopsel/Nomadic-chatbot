@@ -1,6 +1,6 @@
 import { answerFor } from './answers.js';
 import {friendlyText} from './text-format.js';
-import {incomingComments,PUBLIC_REPLY} from './comments.js';
+import {incomingComments,publicReply} from './comments.js';
 import {permissionReport} from './setup.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
@@ -72,7 +72,7 @@ export default {
     if (url.pathname === '/health' && request.method === 'GET') {
       let formatVersion='pending';
       try{if(env.KNOWLEDGE)formatVersion=(await knowledgeCall(env,'format-status')).version??'pending';}catch{}
-      return Response.json({ok:true,service:'nomadic-chatbot',revision:'talk-20261222',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+      return Response.json({ok:true,service:'nomadic-chatbot',revision:'talk-20261222-2',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     }
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
@@ -151,7 +151,7 @@ export class MessageInbox {
         if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);return this.finish('failed');}
         throw new Error('Temporary delivery failure');
       }
-      if(job.event.commentId){if(parts.length)console.log('comment.sent');const note=reply.publicText??(parts.length?PUBLIC_REPLY:'');if(note)await this.replyPublicly(job.event.commentId,note);return this.finish('sent');}
+      if(job.event.commentId){if(parts.length)console.log('comment.sent');const note=reply.publicText??(parts.length?publicReply(job.event.commentId):'');if(note)await this.replyPublicly(job.event.commentId,note);return this.finish('sent');}
       console.log('messenger.sent');await this.notify(job);return this.finish('sent');
     } catch { console.error('Messenger delivery network failure'); }
     job.attempt++;
@@ -172,12 +172,17 @@ export class MessageInbox {
   }
   // Best effort and tried once: the information itself has already been sent privately.
   async replyPublicly(commentId,message) {
+    const pause=async outcome=>this.env.KNOWLEDGE?knowledgeCall(this.env,'public-pause',{outcome}):{allowed:true};
     try{
+      if(!(await pause()).allowed){console.log('comment.public_reply_paused');return;}
       const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${commentId}/comments`,{
         method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
         body:JSON.stringify({message}),signal:AbortSignal.timeout(15000)
       });
-      if(!response.ok){let details;try{details=await response.json();}catch{}console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status,code:details?.error?.code??null,subcode:details?.error?.error_subcode??null,message:String(details?.error?.message??'').slice(0,300)}));}
+      if(response.ok){await pause('sent');return;}
+      let details;try{details=await response.json();}catch{}
+      console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status,code:details?.error?.code??null,subcode:details?.error?.error_subcode??null,message:String(details?.error?.message??'').slice(0,300)}));
+      if(details?.error?.code===368)await pause('blocked');
     }catch{console.error('comment.public_reply_failed');}
   }
   send(recipient,message) {

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {KnowledgeBase} from '../src/admin.js';
 import {MessageInbox,incomingMessages,outgoingParts} from '../src/worker.js';
-import {incomingComments,isInterest,PUBLIC_REPLY} from '../src/comments.js';
+import {incomingComments,isInterest,PUBLIC_REPLIES,publicReply} from '../src/comments.js';
 import {setupMeta,WEBHOOK_FIELDS} from '../src/setup.js';
 function state(){
  const data=new Map();
@@ -18,7 +18,7 @@ let n=0;const say=(kb,text,sender='123')=>call(kb,'reply',{sender,text,mid:`m${+
 
 test('new comments are read; edits, own replies and old ones are not',()=>{
  assert.equal(incomingComments(feed(),'456')[0].commentId,'77_88');
- for(const v of [{verb:'edited'},{verb:'remove'},{item:'reaction'},{from:{id:'456'}},{from:{id:'100063886036432'}},{message:PUBLIC_REPLY,from:undefined},{comment_id:'a/b'},{created_time:Math.floor(Date.now()/1000)-8*86400}])assert.equal(incomingComments(feed(v),'456').length,0,JSON.stringify(v));
+ for(const v of [{verb:'edited'},{verb:'remove'},{item:'reaction'},{from:{id:'456'}},{from:{id:'100063886036432'}},{message:PUBLIC_REPLIES[3],from:undefined},{comment_id:'a/b'},{created_time:Math.floor(Date.now()/1000)-8*86400}])assert.equal(incomingComments(feed(v),'456').length,0,JSON.stringify(v));
  assert.equal(incomingComments(feed(),'789').length,0);
 });
 test('interest wording covers what readers write under a post',()=>{
@@ -32,13 +32,22 @@ test('"1" gets all models; the model named in the post narrows the answer',async
  const one=await withFetch(async()=>Response.json({message:'Шинэ балерина ирлээ'}),()=>call(kb,'comment-reply',e('1_2','6')));
  assert.match(one.text,/218,000₮/);assert.match(one.text,/35–43/);assert.doesNotMatch(one.text,/186,000/);
 });
-test('questions are answered, praise is ignored, a repeated comment is not answered twice',async()=>{
- const kb=new KnowledgeBase(state(),env),e=(id,text)=>({commentId:id,author:'5',text});
+test('questions are answered, praise is ignored, only an immediate repeat is skipped',async()=>{
+ const s=state(),kb=new KnowledgeBase(s,env),e=(id,text)=>({commentId:id,author:'5',text});
  assert.match((await call(kb,'comment-reply',e('1_1','Хаяг хаана вэ?'))).text,/Зүүн 4 зам/);
  assert.equal((await call(kb,'comment-reply',e('1_2','Ямар гоё юм бэ'))).text,'');
  assert.notEqual((await call(kb,'comment-reply',e('1_3','1'))).text,'');
  assert.equal((await call(kb,'comment-reply',e('1_4','1'))).text,'');
  assert.notEqual((await call(kb,'comment-reply',e('1_3','1'))).text,'');
+ for(const [k,v] of s.storage.data)if(k==='commented:5::interest')s.storage.data.set(k,{expires:v.expires-3*60000});
+ assert.notEqual((await call(kb,'comment-reply',e('1_5','une hed we'))).text,'');
+});
+test('public replies vary, and rest after Meta blocks them while private replies continue',async()=>{
+ assert(new Set(Array.from({length:40},(_,i)=>publicReply('77_'+i))).size>=5);
+ const kb=new KnowledgeBase(state(),env),live={...env,KNOWLEDGE:{idFromName:x=>x,get:()=>({fetch:(u,o)=>kb.fetch(new Request(u,o))})}},calls=[];
+ const run=async(id,blocked)=>{const s=state();await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:id,text:'1',timestamp:Date.now()},reply:{text:'Үнэ'}});
+  await withFetch(async u=>{calls.push(String(u).split('/').at(-1));return blocked&&String(u).endsWith('/comments')?Response.json({error:{code:368}},{status:400}):Response.json({});},()=>new MessageInbox(s,live).alarm());};
+ await run('1_1',true);await run('1_2',false);assert.deepEqual(calls,['messages','comments','messages']);
 });
 test('comment is answered privately, then publicly once',async()=>{
  const s=state(),calls=[];

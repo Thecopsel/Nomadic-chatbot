@@ -61,7 +61,7 @@ test('chat and comments answer from the shop’s knowledge; AI gets only the res
   assert.match((await say('udeestei hed ve')).text,/248,000/);assert.match((await say('42 bga yu')).text,/Үдээстэй.*42/);
   const asked=await say('darhan luu yavuulah uu');assert.match(asked.text,/9152 0402/);assert.deepEqual(asked.quickReplies,[{title:'Ажилтантай холбогдох'}]);
   assert([...data.keys()].some(k=>k.startsWith('miss:')));
-  const under=await comment('uutsnii ovol dulaahan uu');assert.match(under.text,/^Сайн байна уу! /);assert.match(under.publicText,/Messenger/);
+  const under=await comment('uutsnii ovol dulaahan uu');assert.match(under.text,/^Сайн байна уу! /);assert.match(under.publicText,/Messenger|чат/i);
   assert.equal(calls.length,0);
   await say('kofe asgachihsan naiz maani uurlachihsan yanaa');assert.equal(calls.length,1);assert.match(calls[0].messages.at(-1).content,/\[Мэдээлэл: .*Кофе/);
  }finally{globalThis.fetch=original;}
