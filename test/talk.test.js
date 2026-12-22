@@ -10,7 +10,7 @@ const {records}=read('talk-knowledge.json'),cases=read('talk-evaluation.json'),o
 
 test('every prepared answer uses known words, topics and confirmed facts',()=>{
  assert.equal(new Set(records.map(r=>r.id)).size,records.length);
- const facts={...shopFacts(''),open:UNCONFIRMED.filter(t=>['delivery','payment','offers','returns'].includes(t.id))};
+ const facts={...shopFacts(''),open:UNCONFIRMED.filter(t=>['transit','payment','offers','warranty'].includes(t.id))};
  for(const r of records){
   assert(!r.topic||open.has(r.topic),r.id);
   for(const set of r.match)for(const c of set.split(' '))assert(CONCEPTS.has(c),`${r.id}: ${c}`);
@@ -33,7 +33,9 @@ test('sizes, sums and pairs are read from the message',()=>{
  assert.match(talkReply('комбо 43 байна уу').text,/орохгүй.*Балерина/s);assert.match(talkReply('2 hos hed ve').text,/372,000₮/);
 });
 test('the owner’s own answer replaces the prepared one, and a new price stops old prices',()=>{
- assert.match(prepared('хүргэлттэй юу').text,/баталгаажаагүй/);
+ assert.match(prepared('хүргэлттэй юу').text,/10,000₮/);
+ assert.match(shopFacts('x').text,/10,000₮.*резин/);assert.doesNotMatch(shopFacts('x',[{question:'Хүргэлт хэд вэ?',answer:'Хотод 5,000₮.'}]).text,/10,000/);
+ assert.doesNotMatch(prepared('hotod hurgej ogdog uu',{custom:[{question:'Хүргэлтийн үнэ хэд вэ?',answer:'Хотод 5,000₮.'}]})?.text??'',/10,000/);
  assert.equal(prepared('hurgelt hed ve',{custom:[{question:'Хүргэлтийн үнэ хэд вэ?',answer:'Хотод 5,000₮.'}]}),null);
  const custom=[{question:'Балерина загварын үнэ хэд вэ?',answer:'Шинэ үнэ 230,000₮.'}];
  assert.doesNotMatch(prepared('хямд нь аль вэ',{custom})?.text??'',/₮/);
@@ -55,7 +57,7 @@ test('chat and comments answer from the shop’s knowledge; AI gets only the res
  const original=globalThis.fetch;globalThis.fetch=async()=>Response.json({});
  try{
   const {say,comment,calls,data}=shop();
-  assert.match((await say('sain bnu gutal ugaaj bolohu')).text,/сойз/);
+  assert.match((await say('sain bnu gutal ugaaj bolohu')).text,/машинд ч угааж болно/);
   assert.match((await say('udeestei hed ve')).text,/248,000/);assert.match((await say('42 bga yu')).text,/Үдээстэй.*42/);
   const asked=await say('darhan luu yavuulah uu');assert.match(asked.text,/9152 0402/);assert.deepEqual(asked.quickReplies,[{title:'Ажилтантай холбогдох'}]);
   assert([...data.keys()].some(k=>k.startsWith('miss:')));

@@ -20,30 +20,41 @@ const money=n=>n.toLocaleString('en-US')+'₮';
 // Topics the owner has not confirmed. The bot may talk about them only while sending the customer to staff,
 // until an administrator's own answer (/tohirgoo, /medeelel) covers the topic.
 export const UNCONFIRMED=[
- {id:'delivery',topic:'хүргэлтийн үнэ, бүс, хугацаа, орон нутаг, гадаад',said:/хүргэ|хүргүүл|унаанд|унаагаар|шуудан|орон нутаг|илгээж өг/i,known:/hurg|oron nutag|unaa|shudan/},
+ {id:'transit',topic:'орон нутгийн унааны зардал, хүргэгч яг хэзээ очих, гадаад руу илгээх',said:/унааны (?:зардал|үнэ|хөлс|мөнгө)|шуудан|гадаад/i,known:/unaa|oron nutag|shudan|gadad/},
  {id:'hours',topic:'дэлгүүрийн ажлын цаг, амралтын өдөр',said:/цагаас|цаг хүртэл|цагийн хуваарь|ажлын цаг|өдөр бүр|ням гар|бямба|амралтын өдөр/i,known:/tsag/},
  {id:'payment',topic:'банкны данс, картаар төлөх, QPay',said:/данс|карт|qpay|кьюпэй|бэлнээр/i,known:/dans|kart|qpay|belner/},
- {id:'returns',topic:'солих, буцаах, баталгаат хугацаа, засвар',said:/солиулж|сольж|солих|солино|буцаа|баталгаат|баталгаатай|баталгааны|засаж|засвар/i,known:/soli|butsa|batalga|zasvar|zasa/},
+ {id:'warranty',topic:'баталгаат хугацаа, засвар, ул солих',said:/баталгаат|баталгаатай|баталгааны|засаж|засвар|ул сольж/i,known:/batalga|zasvar|zasa/},
  {id:'offers',topic:'хямдрал, урамшуулал, бөөний үнэ, НӨАТ-ын баримт',said:/хямдр|урамшуул|бөөний|нөат|баримт|үнэгүй|бэлэгтэй/i,known:/hyamdr|uramshul|bon|noat|barimt|unegui/},
  {id:'stock',topic:'бэлэн бараа, үлдэгдэл',said:/бэлэн (?:бий|байгаа|байна|гутал|бараа|хос)|үлдэгдэл|нөөцөд|яг одоо (?:бий|байгаа)/i,known:/belen|uldegdel|noots/},
- {id:'sole',topic:'улны материал, ус нэвтрэх, халтирах, гадаа болон өвөл өмсөх, жин, зузаан, доторлогоо',said:/улны|(?:^|[^\p{L}])ул(?:тай| нь)?(?=[^\p{L}]|$)|резин|арьсан|силикон|ус нэвт|усны хамг|нэвтрэхгүй|халтир|гадаа|доторлогоо|хүйтэнд/iu,known:/(?:^| )ul(?: |n|t|$)|rezin|aris|nevtr|haltir|gada|dotorlog|dulan/},
+ {id:'build',topic:'ус нэвтрэх, халтирах, хэдэн градуст өмсөх, жин, зузаан, доторлогоо',said:/арьсан|силикон|ус нэвт|усны хамг|нэвтрэхгүй|халтир|доторлогоо|градус/iu,known:/nevtr|haltir|dotorlog|gradus/},
  {id:'custom',topic:'хүүхдийн болон тусгай хэмжээ, нэр болон лого хийх, яаралтай захиалга',said:/хүүхдийн (?:гутал|размер|хэмжээ|загвар)|лого|нэр (?:бич|оёж|хатга)|яаралтай хий|тусгай хэмж/i,known:/huhd|logo|ner bich|yaralta|tusgai/},
  {id:'health',topic:'харшил, ортопед, эмчилгээ',said:/харшил|ортопед|эмчил|өвчин|эрүүл мэнд/i,known:/harshil|ortoped|emchil/},
  {id:'color',topic:'тодорхой өнгө байгаа эсэх',said:/(?:хар|цагаан|улаан|хөх|ногоон|шар|бор|хүрэн|саарал|ягаан|цэнхэр|нил)(?: өнгө\S*)? (?:нь )?(?:бий|байгаа|байна|байдаг)/i,known:/ongo/}
 ];
 
 // Facts only some questions need. They travel with the message, so the fixed instructions stay short and cacheable.
+// What the owner has confirmed. An administrator's later answer on the same subject (`known`) replaces the line.
+export const CONFIRMED=[
+ {id:'delivery',known:/hurg/,fact:'Хүргэлт: хот дотор 10,000₮, гутлын үнэ дээр нэмэгдэнэ.'},
+ {id:'rural',known:/unaa|oron nutag|shudan/,fact:'Орон нутагт унаанд тавьж явуулна.'},
+ {id:'returns',known:/soli|butsa/,fact:'1–3 хоногийн дотор солих, буцаах боломжтой.'},
+ {id:'sole',known:/(?:^| )ul(?: |n|t|$)|rezin|kauchuk/,fact:'Ул нь резин болон каучук.'},
+ {id:'outdoor',known:/gada|gadur/,fact:'Бүх гутал гадуур өмсөхөд зориулагдсан.'},
+ {id:'care',known:/ugaa/,fact:'Бүлээн усаар гараар эсвэл угаалгын машинд угааж болно.'}
+];
 const EXTRAS=[
- {when:/ugaa|ugah|tsever|cever|toos|hata|bohir|tolbo|hadgal|archil|nort|norg|soiz|zavaan/,fact:'Арчилгаа: тоосыг хуурай зөөлөн сойзоор авна, хүчтэй үрэхгүй. Угаалгын машин, хатаагч хэрэглэхгүй. Нар, халаагуураас хол, сэрүүн газар хатаана.'},
+ {when:/ugaa|ugah|tsever|cever|toos|hata|bohir|tolbo|hadgal|archil|nort|norg|soiz|zavaan/,fact:'Арчилгаа: тоосыг хуурай зөөлөн сойзоор авна, хүчтэй үрэхгүй. Халуун ус, хатаагч хэрэглэхгүй. Нар, халаагуураас хол, сэрүүн газар хатаана.'},
  {when:/hemj|razmer|(?:^| |\d)(?:sm|cm|santi)|urt|orgon|urgun|tomd|bagad|tara/,fact:'Хөлөө хэмжих: хоёр хөлийн өсгийгөөс хамгийн урт хуруу хүртэлх урт, өргөнийг см-ээр хэмжиж ажилтанд хэлбэл размерыг нь тулгана. См-ээс размер руу хөрвүүлэх хүснэгт алга.'},
  {when:/esgi|noos|dulan|amisgal|yalga|engin|sain tal|davu/,fact:'Эсгийн ерөнхий шинж: байгалийн ноосон материал, агаар нэвтрүүлдэг, дулаан тусгаарладаг (манай гутлын туршилтын дүн биш).'}
 ];
+const ownText=(custom,records)=>fold([...custom.map(r=>`${r.question} ${r.answer}`),...records.map(r=>`${r.title} ${r.description}`)].join('\n'));
 /** Everything the model may state as fact, with the administrator's own answers. */
 export function shopFacts(text,custom=[],records=[]){
  const lines=catalog.models.map(m=>{const price=effectivePrice(m.id,custom);return `${m.name}: ${price?money(price)+', ':''}размер ${m.sizeMin}–${m.sizeMax}${m.id==='balerina'?', давхар зуузайтай ба зуузайгүй хувилбартай, олон өнгөтэй':''}`;});
  lines.push('Загвар нь энэ 4. Бүгд эсгий гутал, 100% гараар оёдог.',
   'Захиалга 3–7 хоногт бэлэн болно, хүргэлт орохгүй. 100% урьдчилж төлнө, зээлийн апп болон хувааж төлөхгүй. Захиалах: загвар, размер, өнгө, утсаа бичнэ, эсвэл “Захиалга өгөх” гэнэ.',
   `Хаяг: ${store.address}. Утас: ${STAFF}.`);
+ const answered=ownText(custom,records);lines.push(CONFIRMED.filter(c=>!c.known.test(answered)).map(c=>c.fact).join(' '));
  const pictured=catalog.models.filter(m=>records.some(r=>r.imageUrl&&catalogModels(r.title).some(x=>x.id===m.id)));
  lines.push(pictured.length?`Чатаар зураг нь очих загвар: ${pictured.map(m=>m.name).join('; ')}.`:'Чатаар зураг илгээхгүй, Facebook хуудасны постоос харна.');
  let own=[...custom.map(r=>`${r.question} → ${r.answer}`),...records.map(r=>`${r.title}: ${r.description}`)];
@@ -65,9 +76,9 @@ export function prepared(text,{custom=[],records=[],model=null,turns=[]}={}){
  if((rankFaq(text,custom).find(r=>r.record.custom)?.score??0)>.6)return null;
  const listed=rankInformation(text,records)[0];
  if(listed&&(listed.exact||!catalogModels(listed.record.title).length))return null;
- const own=[...custom.map(r=>`${r.question} ${r.answer}`),...records.map(r=>`${r.title} ${r.description}`)].join('\n');
+ const own=ownText(custom,records);
  const pictured=catalog.models.filter(m=>(!model||m.id===model.id)&&records.some(r=>r.imageUrl&&catalogModels(r.title).some(x=>x.id===m.id)));
- const talk=talkReply(text,{custom,open:new Set(openTopics(own).map(t=>t.id)),pictured,model,avoid:turns.map(t=>t.replied),pick:turns.length});
+ const talk=talkReply(text,{custom,open:new Set(openTopics(own).map(t=>t.id)),replaced:new Set(CONFIRMED.filter(c=>c.known.test(own)).map(c=>c.id)),pictured,model,avoid:turns.map(t=>t.replied),pick:turns.length});
  // Several listings of one model: the customer picks which photo to see.
  if(talk?.photo&&talk.model&&records.filter(r=>catalogModels(r.title).some(m=>m.id===talk.model)).length>1)return null;
  return talk;
@@ -79,7 +90,7 @@ const openTopics=own=>{const q=fold(own);return UNCONFIRMED.filter(t=>!t.known.t
 const EXAMPLES=[
  ['ehnertee avah geed ymar ni deer ve','Ямар сайхан санаа вэ! Балерина олон өнгөтэй, 218,000₮. Түрийтэйг нь илүүд үздэг бол үдээстэй загвар 248,000₮. Эхнэр тань хэдэн размер өмсдөг вэ?'],
  ['unetei yumaa','Бүгдийг нь гараар оёдог болохоор арай үнэтэй санагдаж магадгүй л дээ. Хамгийн боломжийн нь Оффис загвар, 186,000₮.'],
- ['erdenet ruu yavuulah uu','Эрдэнэт рүү явуулах эсэхийг би яг таг хэлж чадахгүй нь, уучлаарай. Гутал захиалснаас хойш 3–7 хоногт бэлэн болно. Унааны талаар 9152 0402 дугаараас асуугаад аваарай.'],
+ ['erdenet ruu yavuulah uu','Тийм ээ, Эрдэнэт рүү унаанд тавьж явуулна. Гутал захиалснаас хойш 3–7 хоногт бэлэн болно. Унааны зардлыг 9152 0402 дугаараас асуугаад аваарай.'],
  ['mungu shiljuulchihlee','Төлбөр орсныг би эндээс харж чадахгүй. Баримтаа энэ чатад үлдээгээд, 9152 0402 дугаараар тулгаарай.']
 ];
 export function systemPrompt(facts,{comment=false}={}){

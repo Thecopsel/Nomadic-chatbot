@@ -89,7 +89,7 @@ const RULES=[
  * Finds the prepared answers for a message. `sure` means every idea in it was understood and answered,
  * so nothing is left for AI to do.
  */
-export function talkReply(text,{custom=[],open=new Set(),pictured=[],model=null,avoid=[],pick=0}={}){
+export function talkReply(text,{custom=[],open=new Set(),replaced=new Set(),pictured=[],model=null,avoid=[],pick=0}={}){
  const seen=understand(text),n=figures(text),found=new Set(seen.found);
  if(n.size&&!/ (?:nas|hunug|tsag|minut)/.test(seen.key)){found.add('sizenum');found.delete('size');}
  if(found.has('info'))found.delete('order');
@@ -104,6 +104,7 @@ export function talkReply(text,{custom=[],open=new Set(),pictured=[],model=null,
  const answerOf=intent=>{
   if(intent.compute){if(!models||(intent.compute==='detail'&&!facts.model)||(intent.compute==='fits'&&!n.size))return null;return COMPUTED[intent.compute](facts);}
   if(intent.topic&&!open.has(intent.topic))return null; // The owner has since given a real answer.
+  if(replaced.has(intent.fact))return null;
   const answers=intent.answers.map(a=>fill(a,custom)).filter(Boolean);return answers.length?answers:null;
  };
  const matches=[];

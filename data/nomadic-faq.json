@@ -131,11 +131,11 @@
       "hurgelt",
       "хүргэлт"
     ],
-    "answer": "Хуудаст Contactless delivery гэж бүртгэсэн. Үнэ, бүс, хугацааг ажилтнаар баталгаажуулна.",
+    "answer": "Тийм ээ. Хот дотор хүргэлт 10,000₮. Орон нутагт унаанд тавьж явуулна.",
     "sourceIds": [
-      "facebook-profile"
+      "user-policy-2026-12-22"
     ],
-    "status": "page_listing",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -253,11 +253,11 @@
       "угаалга",
       "ugaah"
     ],
-    "answer": "Үйлдвэрлэгчийн зааваргүйгээр машинд угааж болно гэж амлахгүй. Арчилгааны шошго болон гутлын ул, наалт, өнгөнд тохирсон зааврыг эхэлж асуугаарай.",
+    "answer": "Болно. Угаалгын машинд бүлээн усаар угаагаарай. Халуун ус хэрэглэхгүй.",
     "sourceIds": [
-      "care-label"
+      "user-policy-2026-12-22"
     ],
-    "status": "general_guidance",
+    "status": "user_provided",
     "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
@@ -413,12 +413,12 @@
     "category": "construction",
     "question": "Ул нь ямар материалтай вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Сонгосон загварын улны найрлага, зузаан, бэхэлгээг асууна.",
+    "answer": "Ул нь резин болон каучук.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -452,12 +452,12 @@
     "category": "construction",
     "question": "Гадаа өмсөж болох уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Яг загварын зориулалт, ул, цаг агаарын зааврыг асууна.",
+    "answer": "Болно. Манай бүх гутал гадуур өмсөхөд зориулагдсан, резин болон каучук ултай.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -478,12 +478,12 @@
     "category": "construction",
     "question": "Өвөл гадаа өмсөж болох уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Температурын хязгаар, мөс цас, чийг болон улны зориулалтыг асууна.",
+    "answer": "Гадуур өмсөхөд зориулагдсан. Харин хэдэн градус хүртэл гэж хэмжсэн тоо байхгүй. Их хүйтэнд дулаан оймстой өмсөөрэй.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -803,12 +803,12 @@
     "category": "delivery",
     "question": "Хүргэлтийн үнэ хэд вэ?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Дүүрэг, хороо эсвэл аймаг, сумыг хэлж хүргэлтийн үнийг асууна.",
+    "answer": "Хот дотор хүргэлт 10,000₮. Гутлын үнэ дээр нэмэгдэнэ.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -816,12 +816,12 @@
     "category": "delivery",
     "question": "Орон нутагт явуулдаг уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Аймаг, сум, авах цэг, тээвэр, төлбөр, эрсдэлийн нөхцөлийг лавлана.",
+    "answer": "Тийм ээ, орон нутагт унаанд тавьж явуулна. Унааны зардал, өдрийг 9152 0402 дугаараас тохироорой.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -868,12 +868,12 @@
     "category": "after_sales",
     "question": "Размер таарахгүй бол сольж болох уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Худалдан авахаас өмнө солих хугацаа, өмссөн эсэх, хүргэлтийн зардлыг асууна.",
+    "answer": "Болно. 1–3 хоногийн дотор солих боломжтой. Солиулах бол 9152 0402 дугаарт залгаарай.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -881,12 +881,12 @@
     "category": "after_sales",
     "question": "Буцаалт авдаг уу?",
     "aliases": [],
-    "answer": "Энэ нөхцөл, үзүүлэлт одоогоор баталгаажаагүй. Бэлэн болон тусгай захиалгын буцаалтын нөхцөл, хугацаа, төлбөрийг асууна.",
+    "answer": "Тийм ээ, 1–3 хоногийн дотор буцаах боломжтой. Буцаах бол 9152 0402 дугаарт залгаарай.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {
@@ -3604,12 +3604,12 @@
     "category": "care",
     "question": "Бүх гутлыг усанд дүрж угааж болох уу?",
     "aliases": [],
-    "answer": "Үйлдвэрлэгч зөвшөөрсөн заавар байхгүй бол усанд дүрж угаахыг зөвлөхгүй. Ул, наалт, будаг, чимэглэл нь тусдаа арчилгаа шаарддаг.",
+    "answer": "Болно. Бүлээн усаар гараар эсвэл угаалгын машинд угаана. Халуун ус хэрэглэхгүй.",
     "sourceIds": [
-      "advisory"
+      "user-policy-2026-12-22"
     ],
-    "status": "needs_confirmation",
-    "requiresStaffConfirmation": true,
+    "status": "user_provided",
+    "requiresStaffConfirmation": false,
     "isActualCustomerComment": false
   },
   {

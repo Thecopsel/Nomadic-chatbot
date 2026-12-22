@@ -67,7 +67,7 @@ assert len({re.sub(r'\W', '', r['question'].lower()) for r in footwear}) == len(
 assert all(0 < len(r['answer']) <= 650 for r in footwear)
 for r in footwear[144:400]:
     if r['status'] == 'user_provided':
-        assert {'user-catalog-2026-12-14', 'user-address-2026-12-22'} & set(r['sourceIds'])
+        assert {'user-catalog-2026-12-14', 'user-address-2026-12-22', 'user-policy-2026-12-22'} & set(r['sourceIds'])
         continue
     assert r['sourceIds'] == ['advisory']
     assert r['status'] in ('general_guidance', 'needs_confirmation')
@@ -92,7 +92,7 @@ assert confirmed['ordering']['advancePercent'] == 100
 assert confirmed['ordering']['leadTimeDays'] == [3, 7]
 assert confirmed['ordering']['loanAppsAvailable'] is False
 assert confirmed['ordering']['bankAccount'] is None
-print('OK: four user-confirmed model prices/ranges; unknown stock, bank and delivery preserved.')
+print('OK: four user-confirmed model prices/ranges; unknown stock and bank preserved.')
 
 wordings = json.loads((data / 'catalog-question-variants.json').read_text())
 assert wordings['provenance'] == 'authored_examples_not_customer_chat_import'
