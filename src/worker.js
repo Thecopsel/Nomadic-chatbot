@@ -1,5 +1,6 @@
 import { answerFor } from './answers.js';
 import {friendlyText} from './text-format.js';
+import {incomingComments,PUBLIC_REPLY} from './comments.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
 export { MediaAsset } from './media.js';
@@ -16,7 +17,9 @@ export function incomingMessages(body, pageId) {
   const result = [];
   for (const entry of body.entry) {
     if (String(entry.id) !== pageId || !Array.isArray(entry.messaging)) continue;
-    for (const event of entry.messaging) {
+    for (const incoming of entry.messaging) {
+      // A menu tap arrives as a postback; its payload is the phrase a customer would type.
+      const tap=incoming?.postback,event=tap&&typeof tap.payload==='string'?{...incoming,timestamp:Number(incoming.timestamp),message:{mid:tap.mid??`postback:${incoming.sender?.id}:${incoming.timestamp}`,text:tap.payload}}:incoming;
       const images=Array.isArray(event?.message?.attachments)?event.message.attachments.filter(a=>a?.type==='image'&&typeof a?.payload?.url==='string'&&a.payload.url.length<=8192).slice(0,10).map(a=>a.payload.url):[];
       if (event?.message?.is_echo || (typeof event?.message?.text !== 'string'&&!images.length) ||
           typeof event.message.mid !== 'string' || !/^\d+$/.test(event?.sender?.id ?? '') ||
@@ -40,6 +43,8 @@ export function humanReplies(body,pageId){
 const quickReply=button=>button.phone?{content_type:'user_phone_number'}:{content_type:'text',title:button.title.slice(0,20),payload:button.title.slice(0,20)};
 export function outgoingParts(reply){
  let remaining=friendlyText(reply.text??'');const parts=[];
+ // Photos first, so the text and its buttons stay at the bottom of the chat.
+ if(reply.cards?.length)parts.push({optional:true,attachment:{type:'template',payload:{template_type:'generic',image_aspect_ratio:'square',elements:reply.cards.slice(0,10).map(c=>({title:c.title.slice(0,80),subtitle:c.subtitle.slice(0,80),image_url:c.imageUrl}))}}});
  while(remaining.length){let end=Math.min(1800,remaining.length);if(end<remaining.length){const boundary=Math.max(remaining.lastIndexOf('\n',end),remaining.lastIndexOf(' ',end));if(boundary>500)end=boundary;const char=remaining.charCodeAt(end-1);if(char>=0xD800&&char<=0xDBFF)end--;}
   parts.push({text:remaining.slice(0,end)});remaining=remaining.slice(end).trimStart();
  }
@@ -95,9 +100,10 @@ export default {
     if (!env.META_PAGE_ACCESS_TOKEN) { console.error('webhook.missing_page_token'); return new Response('Not configured',{status:503}); }
     try {
       const events = incomingMessages(body, String(env.META_PAGE_ID));
-      console.log('webhook.accepted', JSON.stringify({entries:Array.isArray(body.entry)?body.entry.length:0,pageMatched:Array.isArray(body.entry)&&body.entry.some(e=>String(e.id)===String(env.META_PAGE_ID)),textMessages:events.length}));
+      const comments = incomingComments(body, String(env.META_PAGE_ID));
+      console.log('webhook.accepted', JSON.stringify({entries:Array.isArray(body.entry)?body.entry.length:0,pageMatched:Array.isArray(body.entry)&&body.entry.some(e=>String(e.id)===String(env.META_PAGE_ID)),textMessages:events.length,comments:comments.length}));
       if(env.KNOWLEDGE)for(const customer of humanReplies(body,String(env.META_PAGE_ID)))await knowledgeCall(env,'human-reply',{customer});
-      for (const event of events) {
+      for (const event of [...events,...comments]) {
         const id = env.INBOX.idFromName(`${env.META_PAGE_ID}:${event.mid}`);
         const response = await env.INBOX.get(id).fetch('https://inbox/accept',{method:'POST',body:JSON.stringify(event)});
         if (!response.ok) throw new Error('Inbox rejected event');
@@ -122,23 +128,27 @@ export class MessageInbox {
     const job=await this.state.storage.get('job');
     if (!job) return;
     if (job.status !== 'pending') {await this.state.storage.deleteAll();return;}
-    if (Date.now()-job.event.timestamp > 23*60*60*1000 || this.env.BOT_ENABLED !== 'true') return this.finish('expired');
+    if (Date.now()-job.event.timestamp > (job.event.commentId?7*24:23)*60*60*1000 || this.env.BOT_ENABLED !== 'true') return this.finish('expired');
     try {
       if (!job.reply) {
-        job.reply = this.env.KNOWLEDGE ? await knowledgeCall(this.env,'reply',{event:job.event}) : {text:answerFor(job.event.text)};
+        job.reply = this.env.KNOWLEDGE ? await knowledgeCall(this.env,job.event.commentId?'comment-reply':'reply',{event:job.event}) : {text:job.event.commentId?'':answerFor(job.event.text)};
         await this.state.storage.put('job',job);
       }
       // Old queued jobs may contain a string reply. New jobs can contain text + image.
       const reply=typeof job.reply==='string'?{text:job.reply}:job.reply;
       const parts=outgoingParts(reply);
       for(let i=job.sentParts??0;i<parts.length;i++){
-        const response=await this.send(job.event.sender,parts[i]);
+        const {optional,...message}=parts[i];
+        const response=await this.send(job.event.commentId?{comment_id:job.event.commentId}:{id:job.event.sender},message);
         if(response.ok){job.sentParts=i+1;await this.state.storage.put('job',job);continue;}
         let details;try{details=await response.json();}catch{}
         console.error('messenger.delivery_failed',JSON.stringify({httpStatus:response.status,part:i,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
+        // A rejected photo card must not cost the customer the text answer.
+        if(optional&&response.status<500){job.sentParts=i+1;continue;}
         if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);return this.finish('failed');}
         throw new Error('Temporary delivery failure');
       }
+      if(job.event.commentId){if(parts.length){console.log('comment.sent');await this.replyPublicly(job.event.commentId);}return this.finish('sent');}
       console.log('messenger.sent');await this.notify(job);return this.finish('sent');
     } catch { console.error('Messenger delivery network failure'); }
     job.attempt++;
@@ -152,15 +162,25 @@ export class MessageInbox {
   async notify(job) {
     for(const id of job.reply?.notify?.to??[]){
       try{
-        const response=await this.send(id,{text:job.reply.notify.text});
+        const response=await this.send({id},{text:job.reply.notify.text});
         if(!response.ok)console.error('order.notify_failed',JSON.stringify({httpStatus:response.status}));
       }catch{console.error('order.notify_failed');}
     }
   }
+  // Best effort and tried once: the information itself has already been sent privately.
+  async replyPublicly(commentId) {
+    try{
+      const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${commentId}/comments`,{
+        method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
+        body:JSON.stringify({message:PUBLIC_REPLY}),signal:AbortSignal.timeout(15000)
+      });
+      if(!response.ok)console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status}));
+    }catch{console.error('comment.public_reply_failed');}
+  }
   send(recipient,message) {
     return fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
       method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
-      body:JSON.stringify({recipient:{id:recipient},messaging_type:'RESPONSE',message}),
+      body:JSON.stringify({recipient,...(recipient.comment_id?{}:{messaging_type:'RESPONSE'}),message}),
       signal:AbortSignal.timeout(15000)
     });
   }

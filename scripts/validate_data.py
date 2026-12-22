@@ -39,7 +39,7 @@ sources = {s['id'] for s in source_rows}
 # The current Page cover independently shows this location; it is not an old-business identity.
 for r in footwear:
     if re.search('хар' + r'\s*хорум', r['answer'], re.I):
-        assert 'page-cover-2026-12-08' in r['sourceIds']
+        assert {'page-cover-2026-12-08', 'user-address-2026-12-22'} & set(r['sourceIds'])
 assert any(s['id'] == 'page-cover-2026-12-08' and s['observedAt'] == '2026-12-08' for s in source_rows)
 assert len({r['id'] for r in footwear}) == len(footwear)
 assert all(set(r['sourceIds']) <= sources for r in footwear)

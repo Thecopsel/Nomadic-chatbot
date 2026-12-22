@@ -18,7 +18,7 @@
 1. Callback URL: `https://<Cloudflare-ийн-өгсөн-worker-хаяг>/webhook`.
 2. Verify token: Cloudflare дахь `META_VERIFY_TOKEN`-ийн яг ижил утга.
 3. **Verify and save**.
-4. Холбосон Page → **Add Subscriptions** → `messages` болон `message_echoes` сонгоно. `message_echoes` байхгүй бол ажилтан хариулахад бот зогсохгүй. Энэ хувилбар `messaging_postbacks`, Instagram, сэтгэгдэлд хариулахгүй.
+4. Холбосон Page → **Add Subscriptions** → `messages` болон `message_echoes` сонгоно. `message_echoes` байхгүй бол ажилтан хариулахад бот зогсохгүй. Чатны цэсэнд `messaging_postbacks`, комментод `feed` хэрэгтэй; админы `/tohiruulah` команд бүгдийг асаана. Instagram-д хариулахгүй.
 5. Туршилтад бэлэн болмогц Cloudflare Settings → Variables дээр `BOT_ENABLED`-ийг `true` болгоод Deploy. Анхдагчаар `false` — webhook баталгаажуулж болох ч автомат хариулт илгээхгүй.
 6. App role-той туршилтын хэрэглэгчээр Page рүү “Утас хэд вэ?” гэж илгээнэ. 9152 0402 гэсэн хариу ирэхийг шалгана. App mode, Page access, `pages_messaging` эрх болон нийтийн хэрэглээнд App Review-ийн шаардлагыг Meta дээр тусад нь хангана.
 

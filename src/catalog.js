@@ -32,6 +32,21 @@ export function resolveOverview(text,custom=[]){
  const answer=cheapest?'Хамгийн хямд загвар:\n'+catalog.models.filter(m=>m.basePrice===low).map(line).join('\n'):'Манай загварууд:\n'+catalog.models.map(line).join('\n')+'\nЗахиалга 3–7 хоногт гарна. Аль загвар сонирхож байна вэ?';
  return {text:answer,kind:'answer',recordId:'catalog-overview',question:'Ямар загварууд байна?',category:'pricing',confidence:1};
 }
+/** Reply to "1": every model with price and sizes. Falls back to the administrator's own price answer when there is one. */
+export function interestReply(custom=[]){
+ const overview=resolveOverview('Ямар загварууд байна',custom);if(overview)return overview;
+ const price=overrideFor('felt-017',custom);
+ return {text:price?.answer??byId.get('felt-017').answer,kind:'answer',recordId:price?.id??'felt-017',question:byId.get('felt-017').question,category:'pricing',confidence:1};
+}
+/** One card per model that has an administrator photo. */
+export function modelCards(records,custom=[]){
+ return catalog.models.flatMap(m=>{
+  const photo=records.find(r=>r.imageUrl&&catalogModels(r.title).length===1&&catalogModels(r.title)[0].id===m.id);
+  if(!photo)return [];
+  const price=effectivePrice(m.id,custom);
+  return [{title:m.name,subtitle:`${price?price.toLocaleString('en-US')+'₮ · ':''}размер ${m.sizeMin}–${m.sizeMax}`,imageUrl:photo.imageUrl}];
+ });
+}
 function facets(text){
  const q=fold(text),ts=tokens(text),has=word=>ts.includes(word);
  const explicitPrice=has('une')||/(?:^| )(?:hedin|hedim|hediim|hed|hedve|hedeer|price|vne)(?: |$)/.test(q);
