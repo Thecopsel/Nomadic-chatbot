@@ -18,7 +18,7 @@ export async function answerConversation(storage,event,custom,records){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
  const context=stored?.expires>now?stored:null;
  const text=event.text,query=fold(text);
- const social=socialReply(text,context);if(social){if(social.resetContext){await storage.put(key,{expires:0});await storage.put('reply-detail:'+event.sender,{expires:0});}return {text:social.text,preserveDetails:true};}
+ const social=socialReply(text,context);if(social){if(social.resetContext){await storage.put(key,{expires:0});await storage.put('reply-detail:'+event.sender,{expires:0});}return {text:social.text,preserveDetails:true,...(social.quickReplies?{quickReplies:social.quickReplies}:{})};}
  const faq=resolveMultiple(text,custom);
  const remember=async data=>{await storage.put(key,{...data,expires:now+TTL});await scheduleCleanup(storage,now+TTL);};
  const getRecord=id=>records.find(r=>r.id===id);
@@ -49,5 +49,5 @@ export async function answerConversation(storage,event,custom,records){
  }
  if(faq.catalogModel){await remember({catalogModel:faq.catalogModel});return {...faq};}
  if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow};}
- return {text:faq.text};
+ return {text:faq.text,kind:faq.kind};
 }

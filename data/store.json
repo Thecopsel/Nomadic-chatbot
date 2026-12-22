@@ -3,7 +3,7 @@
   "pageUrl": "https://www.facebook.com/profile.php?id=100063886036432",
   "pageId": "100063886036432",
   "phone": "+976 9152 0402",
-  "address": "Хархорум плаза, 3 давхар, 311 тоот (Page-ийн ковер; очихын өмнө баталгаажуулна)",
+  "address": "Баянзүрх дүүрэг, Зүүн 4 зам, 13-р хорооллын урд байрлах Хархорум плаза, 3 давхар, 311 тоот",
   "hoursListing": "Always open",
   "deliveryListing": "Contactless delivery",
   "hours": null,
@@ -73,11 +73,10 @@
   },
   "addressEvidence": {
     "sourceIds": [
-      "page-cover-2026-12-08"
+      "user-address-2026-12-22"
     ],
-    "observedAt": "2026-12-08",
-    "currentManufacturerConfirmed": false,
-    "conflictingIntro": "Баянзүрх дүүрэг, Улаанбаатар"
+    "observedAt": "2026-12-22",
+    "currentManufacturerConfirmed": true
   },
   "confirmedCatalogFile": "confirmed-catalog.json"
 }

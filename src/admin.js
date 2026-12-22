@@ -1,4 +1,5 @@
-import {normalize, answerFor} from './answers.js';
+import {normalize} from './answers.js';
+import {fold} from './language.js';
 import {handleInformation} from './information.js';
 import {answerConversation} from './conversation.js';
 import {manageCommand,backupResponse} from './manage.js';
@@ -6,6 +7,14 @@ import {scheduleCleanup} from './maintenance.js';
 import {formatText,migrateStoredText} from './text-format.js';
 import {detailReply,presentReply} from './presentation.js';
 import {variantTarget} from './variants.js';
+import {handleOrder,pruneClosedOrders} from './orders.js';
+import {recordUnanswered} from './unanswered.js';
+import {commentReply,isInterest} from './comments.js';
+import {interestReply,modelCards} from './catalog.js';
+import {STAFF_BUTTON,BOT_BUTTON} from './setup.js';
+import {isStaffRequest} from './dialogue.js';
+// The bot stays silent this long after a customer asks for staff, or after the latest staff reply.
+const HUMAN_PAUSE=3*60*60*1000;
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -134,10 +143,26 @@ export class KnowledgeBase {
    const session=await s.get('session:'+p.session);if(!session||session.expires<=now||!await this.authorized(session.sender))return response({ok:false});
    return response({ok:true,records:[...(await s.list({prefix:'faq:',limit:501})).values()]});
   }
+  if(p.action==='human-reply'){
+   await s.put('human:'+p.customer,{expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);return response({ok:true});
+  }
+  if(p.action==='comment-reply')return response(await commentReply(s,this.env,p.event,[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}))));
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
+  if(!text.startsWith('/')&&(await s.get('human:'+event.sender))?.expires>now){
+   // A staff member is answering in the Page inbox. Stay silent unless the customer calls the bot back.
+   if(!/^(bot|bott|boto|bot ru butsah)$/.test(fold(text)))return response({text:''});
+   await s.delete('human:'+event.sender);
+   return response({text:'Автомат туслах буцаад ирлээ. Юу асуух вэ?'});
+  }
+  if(isStaffRequest(text)){
+   await s.put('human:'+event.sender,{expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);
+   const admins=String(this.env.ADMIN_PSIDS??'').split(',').map(id=>id.trim()).filter(id=>/^\d+$/.test(id)&&id!==event.sender);
+   return response({text:'За, ажилтан энэ чатаар хариулна. Асуух зүйлээ бичээд үлдээгээрэй. Яаралтай бол 9152 0402. Одооноос автомат хариулт түр зогслоо.',quickReplies:[{title:BOT_BUTTON}],
+    ...(this.env.ADMIN_AUTH_MODE==='psid'&&admins.length?{notify:{to:admins,text:'Нэг хэрэглэгч “'+STAFF_BUTTON+'” гэж хүслээ. Page inbox-оо шалгаарай.'}}:{})});
+  }
   const detail=await detailReply(s,event);if(detail)return response(detail);
-  if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar)(?:\s|$)/i.test(text)){
+  if(/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar|zahialga|asuult|tohiruulah)(?:\s|$)/i.test(text)){
    const managed=await manageCommand(s,this.env,event,await this.authorized(event.sender));if(managed)return response(managed);
   }
   if(/^\/medeelel(?:\s|$)/i.test(text)||(event.images?.length??0)>0){
@@ -170,15 +195,25 @@ export class KnowledgeBase {
   const records=[...(await s.list({prefix:'info:',limit:201})).entries()].map(([id,r])=>({...r,id}));
   const target=await variantTarget(s,text);
   const queryEvent=target?{...event,text:target}:event;
-  return response(await presentReply(s,event,await answerConversation(s,queryEvent,custom,records)));
+  const choosing=(await s.get('context:'+event.sender)),listed=choosing?.expires>now&&choosing.choices;
+  const drafting=(await s.get('order-draft:'+event.sender))?.expires>now;
+  if(!listed&&!drafting&&(isInterest(text)||/^zagvar une razmer$/.test(fold(text)))&&!custom.some(r=>fold(r.question)===fold(text)))
+   return response({text:interestReply(custom).text,cards:modelCards(records,custom),quickReplies:['Оффис','Балерина','Комбо','Үдээстэй','Захиалга өгөх',STAFF_BUTTON].map(title=>({title}))});
+  const order=target?null:await handleOrder(s,this.env,event,custom,records);
+  if(order?.text)return response(order);
+  const {kind,...answer}=await answerConversation(s,queryEvent,custom,records);
+  if(kind==='unknown'||kind==='clarify')await recordUnanswered(s,text);
+  const reply=await presentReply(s,event,answer);
+  return response(order?{...reply,text:reply.text+'\n\n'+order.reminder,quickReplies:order.quickReplies}:reply);
  }
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','miss:','comment-event:','commented:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }
+  await pruneClosedOrders(s,now);
   const backups=await s.list({prefix:'backup:',limit:1000});
   for(const [key,value] of backups)if(value.expires<=now){const token=key.slice(7);for(let i=0;i<value.count;i++)await s.delete(`backup-chunk:${token}:${i}`);await s.delete(key);}
   await scheduleCleanup(s,now+3600000);

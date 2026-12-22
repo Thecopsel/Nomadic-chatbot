@@ -1,10 +1,13 @@
 import {normalize,fold} from './language.js';
 import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import {scheduleCleanup,connectionAudit} from './maintenance.js';
+import {orderCommand} from './orders.js';
+import {unansweredReport} from './unanswered.js';
+import {setupMeta} from './setup.js';
 import {saveVariant} from './variants.js';
 const PAGE_SIZE=6;
-const help='Админ командууд:\n/tohirgoo "асуулт" "хариулт"\n/huvilbar "өөр бичлэг" "үндсэн асуулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID\nДэлгэрэнгүй — өмнөх урт хариуг бүтнээр үзэх';
-const commands=/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar)(?:\s|$)/i;
+const help='Админ командууд:\n/zahialga — шинэ захиалгын хүсэлт\n/asuult — ботын хариулж чадаагүй асуулт\n/tohirgoo "асуулт" "хариулт"\n/huvilbar "өөр бичлэг" "үндсэн асуулт"\n/medeelel "тайлбар" + нэг зураг\n/jagsaalt — хадгалсан мэдээлэл\n/haih "үг" — хайх\n/harah "нэр эсвэл ID" — үзэх\n/ustgah "нэр эсвэл ID" — түр устгах\n/sergeeh "нэр эсвэл ID" — сэргээх\n/export — JSON нөөц файл\n/stat — сангийн тоо\n/shalgah — холболтын шалгалт\n/tohiruulah — Meta цэс, коммент, ажилтны хариуг асаах\n/bolih — зураг хүлээхийг болих\n/miniiid — өөрийн Messenger ID\nДэлгэрэнгүй — өмнөх урт хариуг бүтнээр үзэх';
+const commands=/^\/(tuslamj|jagsaalt|haih|harah|ustgah|sergeeh|export|stat|bolih|shalgah|huvilbar|zahialga|asuult|tohiruulah)(?:\s|$)/i;
 const idFor=key=>key.replace(':','-').slice(0,key.indexOf(':')+11);
 const titleOf=r=>r.title??r.question;
 const argument=text=>{const s=text.trim();if(!s)return '';if(s[0]==='"'){try{return JSON.parse(s);}catch{throw new Error('Аргументаа давхар хашилтад зөв бичнэ үү.');}}return s;};
@@ -16,10 +19,13 @@ export async function manageCommand(storage,env,event,authorized){
  if(cmd==='tuslamj')return {text:help};
  if(cmd==='shalgah')return connectionAudit(env);
  if(cmd==='huvilbar')return saveVariant(storage,event.text);
+ if(cmd==='tohiruulah')return setupMeta(env);
+ if(cmd==='zahialga')return orderCommand(storage,event.text);
+ if(cmd==='asuult')return unansweredReport(storage,[...(await storage.list({prefix:'faq:',limit:501})).values()]);
  if(cmd==='bolih'){await storage.delete('pending-info:'+event.sender);return {text:'Зураг хүлээхийг цуцаллаа. Хадгалсан тайлбар хэвээр.'};}
  const cached=await storage.get('manage-event:'+event.mid);if(cached)return cached.result;
  const rows=await active(storage);
- if(cmd==='stat')return {text:`Үндсэн сан: ${knowledge.records.length} FAQ.\nАдмины нэмсэн FAQ: ${rows.filter(r=>r.key.startsWith('faq:')).length}\nМэдээлэл: ${rows.filter(r=>r.key.startsWith('info:')).length}\nЗурагтай мэдээлэл: ${rows.filter(r=>r.record.mediaId).length}\nСэргээх боломжтой бичлэг: ${(await storage.list({prefix:'trash:',limit:701})).size}\nБодит үнэ, үлдэгдэл нь ажилтны оруулсан мэдээллээс хамаарна.`};
+ if(cmd==='stat')return {text:`Үндсэн сан: ${knowledge.records.length} FAQ.\nАдмины нэмсэн FAQ: ${rows.filter(r=>r.key.startsWith('faq:')).length}\nМэдээлэл: ${rows.filter(r=>r.key.startsWith('info:')).length}\nЗурагтай мэдээлэл: ${rows.filter(r=>r.record.mediaId).length}\nСэргээх боломжтой бичлэг: ${(await storage.list({prefix:'trash:',limit:701})).size}\nШинэ захиалгын хүсэлт: ${[...(await storage.list({prefix:'order:'})).values()].filter(o=>o.status==='new').length}\nБодит үнэ, үлдэгдэл нь ажилтны оруулсан мэдээллээс хамаарна.`};
  if(cmd==='jagsaalt'){
   if(raw&&!/^\d+$/.test(raw))return {text:'Жишээ: /jagsaalt 2'};
   const page=Math.max(1,Number(raw||1)),max=Math.max(1,Math.ceil(rows.length/PAGE_SIZE));

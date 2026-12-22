@@ -1,7 +1,8 @@
 import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import {fold,normalize} from './language.js';
 import {formatText} from './text-format.js';
-async function variantKey(text){return 'variant:'+Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(fold(text)))),b=>b.toString(16).padStart(2,'0')).join('');}
+export async function sha256(text){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),b=>b.toString(16).padStart(2,'0')).join('');}
+async function variantKey(text){return 'variant:'+await sha256(fold(text));}
 export function parseVariantCommand(text){
  const m=text.trim().replace(/[“”]/g,'"').match(/^\/huvilbar\s+("(?:[^"\\]|\\.)*")\s+("(?:[^"\\]|\\.)*")\s*$/i);
  if(!m)throw new Error('Формат: /huvilbar "өөр бичлэг" "үндсэн асуулт"');

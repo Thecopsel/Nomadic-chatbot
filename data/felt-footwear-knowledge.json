@@ -102,13 +102,12 @@
         "hayag",
         "байршил"
       ],
-      "answer": "2026-12-08-нд шалгасан Page-ийн ковер зурагт “Хархорум плаза, 3 давхар, 311 тоот” гэж бичсэн. Intro хэсгийн ерөнхий байршил үүнтэй зөрүүтэй тул очихын өмнө 9152 0402 дугаараар одоогийн хаяг, газрын зургийн холбоосыг баталгаажуулаарай.",
+      "answer": "Баянзүрх дүүрэг, Зүүн 4 зам, 13-р хорооллын урд байрлах Хархорум плаза, 3 давхар, 311 тоот. Утас 9152 0402.",
       "sourceIds": [
-        "page-cover-2026-12-08",
-        "facebook-profile"
+        "user-address-2026-12-22"
       ],
-      "status": "page_listing",
-      "requiresStaffConfirmation": true,
+      "status": "user_provided",
+      "requiresStaffConfirmation": false,
       "isActualCustomerComment": false
     },
     {
@@ -4973,11 +4972,11 @@
       "category": "contact",
       "question": "Коверын хаяг ба Intro-гийн байршил зөрвөл алийг дагах вэ?",
       "aliases": [],
-      "answer": "Одоогийн хаяг, газрын зургийн холбоосыг ажилтнаар тулгана. Хуучин зураг эсвэл ерөнхий дүүргийн мэдээллийг дангаар нь баримтлахгүй.",
+      "answer": "Одоогийн баталсан хаяг: Баянзүрх дүүрэг, Зүүн 4 зам, 13-р хорооллын урд байрлах Хархорум плаза, 3 давхар, 311 тоот.",
       "sourceIds": [
-        "advisory"
+        "user-address-2026-12-22"
       ],
-      "status": "general_guidance",
+      "status": "user_provided",
       "requiresStaffConfirmation": false,
       "isActualCustomerComment": false
     },
