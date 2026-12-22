@@ -25,9 +25,11 @@ export function socialReply(text,context){
  if(is('complaint'))return {text:'Мэдээлэл зөрсөн бол тодруулъя. Яг аль хариулт тохироогүйг хэлж өгнө үү? Ажилтнаас лавлах бол 9152 0402.'};
  if(is('no'))return {text:'За, өөр сонголт харъя. Ямар загвар эсвэл өнгө сонирхож байна вэ?',resetContext:true};
  if(is('ack')){
-  if(context?.choices)return {text:'Жагсаалтаас загварын нэр эсвэл дугаарыг бичээрэй.'};
-  if(context?.selected||context?.catalogModel)return {text:'За. Энэ загварын үнэ, размер эсвэл зургийн алийг нь үзэх вэ?'};
-  return {text:'За. Ямар загвар эсвэл мэдээлэл хэрэгтэй вэ?'};
+  // A plain "за" needs no AI, but "тийм" may answer the bot's own question.
+  const group=/^ti+m$/.test(q)?undefined:'ack';
+  if(context?.choices)return {group,text:'Жагсаалтаас загварын нэр эсвэл дугаарыг бичээрэй.'};
+  if(context?.selected||context?.catalogModel)return {group,text:'За. Энэ загварын үнэ, размер эсвэл зургийн алийг нь үзэх вэ?'};
+  return {group,text:'За. Ямар загвар эсвэл мэдээлэл хэрэгтэй вэ?'};
  }
  if(is('buy'))return {text:'Ямар загвар, размер авах вэ? Захиалгаа ажилтантай 9152 0402 дугаараар баталгаажуулаарай.'};
  if(is('reference')&&!context?.selected&&!context?.catalogModel)return {text:'Аль загварыг хэлж байна вэ? Нэр эсвэл өнгийг нь бичээрэй.'};
