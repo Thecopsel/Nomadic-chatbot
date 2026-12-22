@@ -73,3 +73,11 @@ export function resolveMultiple(text,custom=[]){
  return unique.length===1?unique[0]:{text:unique.map(r=>r.question+'\n'+r.text).join('\n\n'),kind:'answer',recordIds:unique.map(r=>r.recordId)};
 }
 export const answerFor=text=>resolveMultiple(text).text;
+// What customers ask about. Background articles are left out: they would only distract the AI choice.
+const TOPICS=[1,2,3,4,5,6,7,8,11,14,15,17,18,19,20,21,22,23,24,28,29,30,32,40,41,42,44,45,46,47,48,49,50,51,52,53,55,56,57,58,59,60,61,62,63,64,65,66,68,73,79,80].map(n=>'felt-'+String(n).padStart(3,'0'));
+/** The questions an AI may choose between: common FAQ topics plus the administrator's own questions. */
+export function topicOptions(custom=[]){
+ const own=custom.slice(0,40).map((r,i)=>({key:'own_'+i,id:r.id,question:r.question,replaces:(baseIdentities.get(fold(r.question))??[]).map(b=>b.id)}));
+ const replaced=new Set(own.flatMap(o=>o.replaces));
+ return [...TOPICS.filter(id=>!replaced.has(id)).map(id=>({key:id.replace('-','_'),id,question:knowledge.records.find(r=>r.id===id).question})),...own];
+}

@@ -21,6 +21,10 @@
       "ADMIN_PSIDS": ""
     }
   },
+  // Workers AI in the same account: it only chooses between stored answers and models.
+  "ai": {
+    "binding": "AI"
+  },
   "durable_objects": {
     "bindings": [
       {

@@ -2,6 +2,7 @@ import store from '../data/store.json' with {type:'json'};
 import {catalogById,catalogModels,interestReply,resolveCatalog} from './catalog.js';
 import {resolveMultiple} from './answers.js';
 import {recordUnanswered} from './unanswered.js';
+import {recognizeModel,understand} from './ai.js';
 import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
 
@@ -40,11 +41,23 @@ export async function fetchPost(env,postId){
  }catch{console.error('comment.post_unavailable');}
  return null;
 }
+/** A popular post gets many comments, so its photo is looked at once a day. */
+async function postModel(storage,env,postId,picture){
+ const key='post-model:'+postId,known=await storage.get(key);
+ if(known?.expires>Date.now())return catalogById(known.id);
+ const model=(await recognizeModel(storage,env,'post:'+postId,picture,[...(await storage.list({prefix:'info:',limit:201})).values()]))?.model??null;
+ await storage.put(key,{id:model?.id??null,expires:Date.now()+86400000});
+ return model;
+}
 /** Returns {text}. Empty text means the comment needs no answer (praise, tags, emoji). */
 export async function commentReply(storage,env,event,custom){
  const cached=await storage.get('comment-event:'+event.commentId);if(cached)return cached.result;
  const named=catalogModels(event.text),interest=isInterest(event.text);
- const direct=interest?null:resolveMultiple(event.text,custom);
+ let direct=interest?null:resolveMultiple(event.text,custom);
+ // Only a question earns a reply: praise and tagged friends must stay unanswered.
+ if(direct&&direct.kind!=='answer'&&direct.kind!=='greeting'&&(event.text.includes('?')||/(?:^| )(?:ve|be|we|uu|vv|u|yu|bolohu|bnu|bga ?u|bii)$/.test(fold(event.text)))){
+  const understood=await understand(storage,env,event.author??'comments',event.text,custom);if(understood?.kind==='answer')direct=understood;
+ }
  if(!interest&&direct.kind!=='answer'){
   if(event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
   return {text:''};
@@ -55,7 +68,9 @@ export async function commentReply(storage,env,event,custom){
  // A bare "1" or "үнэ?" is about whatever the post shows.
  if(interest||(!named.length&&['pricing','sizing'].includes(direct.category))){
   const post=await fetchPost(env,event.postId),models=catalogModels(post?.message??'');
-  const model=models.length===1?catalogById(models[0].id):null;
+  let model=models.length===1?catalogById(models[0].id):null;
+  // The caption names no model: look at the photo itself.
+  if(!models.length&&post?.full_picture)model=await postModel(storage,env,event.postId,post.full_picture);
   if(model)answer=resolveCatalog(model.name,custom,model.id);
   else if(interest)answer=interestReply(custom);
  }

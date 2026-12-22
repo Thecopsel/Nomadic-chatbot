@@ -4,6 +4,7 @@ import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
 import {rankInformation,facetWords} from './information.js';
 import {socialReply} from './dialogue.js';
+import {understand} from './ai.js';
 const TTL=30*60*1000;
 const informationReply=r=>({text:r.description,...(r.imageUrl?{imageUrl:r.imageUrl}:{})});
 const categoryMarkers={pricing:['une','hyamdral','togrog'],sizing:['razmer','hemjee','sm'],delivery:['hurgelt','oron nutag'],ordering:['zahialga','tolbor','dans'],material:['material','noos','esgii']};
@@ -14,7 +15,7 @@ function facetReply(record,faq){
  if(lines.length)return {text:record.title+'\n'+lines.join('\n')};
  return {text:record.title+' — энэ үзүүлэлт тусад нь баталгаажаагүй. Ажилтнаас 9152 0402 дугаараар лавлаарай.'};
 }
-export async function answerConversation(storage,event,custom,records){
+export async function answerConversation(storage,event,custom,records,env={}){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
  const context=stored?.expires>now?stored:null;
  const text=event.text,query=fold(text);
@@ -49,5 +50,9 @@ export async function answerConversation(storage,event,custom,records){
  }
  if(faq.catalogModel){await remember({catalogModel:faq.catalogModel});return {...faq};}
  if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow};}
+ if(faq.kind==='unknown'||faq.kind==='clarify'){
+  const understood=await understand(storage,env,event.sender,text,custom,context?.catalogModel);
+  if(understood){if(understood.catalogModel)await remember({catalogModel:understood.catalogModel});return understood;}
+ }
  return {text:faq.text,kind:faq.kind};
 }

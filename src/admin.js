@@ -210,7 +210,7 @@ export class KnowledgeBase {
    return response({text:interestReply(custom).text,cards:modelCards(records,custom),quickReplies:['Оффис','Балерина','Комбо','Үдээстэй','Захиалга өгөх',STAFF_BUTTON].map(title=>({title}))});
   const order=target?null:await handleOrder(s,this.env,event,custom,records);
   if(order?.text)return response(order);
-  const {kind,...answer}=await answerConversation(s,queryEvent,custom,records);
+  const {kind,...answer}=await answerConversation(s,queryEvent,custom,records,this.env);
   if(kind==='unknown'||kind==='clarify')await recordUnanswered(s,text);
   const reply=await presentReply(s,event,answer);
   return response(order?{...reply,text:reply.text+'\n\n'+order.reminder,quickReplies:order.quickReplies}:reply);
@@ -218,7 +218,7 @@ export class KnowledgeBase {
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','miss:','comment-event:','commented:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','ai-use:','post-model:','miss:','comment-event:','commented:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }
