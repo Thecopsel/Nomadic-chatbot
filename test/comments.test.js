@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {KnowledgeBase} from '../src/admin.js';
 import {MessageInbox,incomingMessages,outgoingParts} from '../src/worker.js';
 import {incomingComments,isInterest,PUBLIC_REPLIES,NOT_DELIVERED,publicReply} from '../src/comments.js';
-import {setupMeta,WEBHOOK_FIELDS} from '../src/setup.js';
+import {pageStatus,setupMeta,WEBHOOK_FIELDS} from '../src/setup.js';
 function state(){
  const data=new Map();
  const storage={data,get:async k=>structuredClone(data.get(k)),put:async(k,v)=>data.set(k,structuredClone(v)),delete:async k=>data.delete(k),setAlarm:async()=>{},deleteAll:async()=>data.clear(),
@@ -51,12 +51,17 @@ test('a 12-hour mark left by the previous version does not silence anyone',async
  const s=state(),kb=new KnowledgeBase(s,env);await s.storage.put('commented:5::interest',{expires:Date.now()+11*3600000});
  assert.match((await call(kb,'comment-reply',{commentId:'2_1',author:'5',text:'une hed we'})).text,/₮/);
 });
+test('the Page restriction Meta reports is put in words',async()=>{
+ const said=await withFetch(async()=>Response.json({status:'restricted',restrictions:[{feature:'page_publish',description:'spam',status:'RESTRICTED',expiration_time:1763675775},{feature:'x',status:'UNRESTRICTED'}]}),()=>pageStatus(env));
+ assert.match(said,/restricted.*page_publish: spam \(2025-11-21 05:56 хүртэл\)$/);
+ assert.match(await withFetch(async()=>Response.json({error:{code:100}},{status:400}),()=>pageStatus(env)),/HTTP 400, код 100/);
+});
 test('public replies vary, and rest after Meta blocks them while private replies continue',async()=>{
  assert(new Set(Array.from({length:40},(_,i)=>publicReply('77_'+i))).size>=5);
  const kb=new KnowledgeBase(state(),env),live={...env,KNOWLEDGE:{idFromName:x=>x,get:()=>({fetch:(u,o)=>kb.fetch(new Request(u,o))})}},calls=[];
  const run=async(id,blocked)=>{const s=state();await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:id,text:'1',timestamp:Date.now()},reply:{text:'Үнэ'}});
   await withFetch(async u=>{calls.push(String(u).split('/').at(-1));return blocked&&String(u).endsWith('/comments')?Response.json({error:{code:368}},{status:400}):Response.json({});},()=>new MessageInbox(s,live).alarm());};
- await run('1_1',true);await run('1_2',false);assert.deepEqual(calls,['messages','likes','comments','messages']);
+ await run('1_1',true);await run('1_2',false);assert.deepEqual(calls,['messages','likes','comments','page_status','messages','likes','page_status']);
 });
 test('the answer goes to chat and a short line under the comment; a refused chat message is said honestly',async()=>{
  const kb=new KnowledgeBase(state(),env);

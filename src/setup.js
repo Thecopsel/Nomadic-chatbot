@@ -24,6 +24,14 @@ export async function permissionReport(env){
   return missing.length?'Токенд дутуу эрх: '+missing.join(', '):'Токены эрх: бүрэн';
  }catch(e){return 'Токены эрхийг шалгаж чадсангүй: '+safe(e);}
 }
+/** Restrictions Meta reports for the Page itself (Page Integrity API), e.g. a spam limit on comments. */
+export async function pageStatus(env){
+ try{
+  const d=await call(graph(env,env.META_PAGE_ID+'/page_status'),env.META_PAGE_ACCESS_TOKEN),p=d?.data?.[0]??d?.data??d??{};
+  const limits=(p.restrictions??[]).filter(r=>r.status!=='UNRESTRICTED').map(r=>`${r.feature}: ${r.description??''}${r.expiration_time?` (${new Date(r.expiration_time*1000+8*3600000).toISOString().slice(0,16).replace('T',' ')} хүртэл)`:''}`);
+  return `Page-ийн төлөв: ${p.status??'тодорхойгүй'}${limits.length?'. Хязгаарлалт: '+limits.join('; '):''}`.slice(0,900);
+ }catch(e){return 'Page-ийн төлөвийг шалгаж чадсангүй: '+safe(e);}
+}
 const safe=e=>/^HTTP \d/.test(e.message)?e.message:'сүлжээний алдаа';
 export async function setupMeta(env){
  if(!env.META_PAGE_ACCESS_TOKEN||!env.META_PAGE_ID||!env.META_APP_SECRET||!env.META_APP_ID||!env.META_VERIFY_TOKEN||!env.PUBLIC_ORIGIN)return {text:'Meta тохиргооны утга дутуу байна. /shalgah гэж шалгаарай.'};
@@ -44,7 +52,7 @@ export async function setupMeta(env){
   get_started:{payload:'Сайн байна уу'},
   persistent_menu:[{locale:'default',composer_input_disabled:false,call_to_actions:MENU.map(title=>({type:'postback',title,payload:title}))}]
  }));
- lines.push(await permissionReport(env));
+ lines.push(await permissionReport(env),await pageStatus(env));
  // The reply itself may be undeliverable when the token is wrong, so the outcome is also kept in the log.
  console.log('meta.setup',lines.join(' | '));
  return {text:lines.join('\n')};
