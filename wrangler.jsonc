@@ -12,6 +12,15 @@
     "ADMIN_AUTH_MODE": "psid",
     "ADMIN_PSIDS": "28323925223951083,5670946402956948"
   },
+  // Pull request previews: the bot stays off and nothing is bound to production storage.
+  "previews": {
+    "vars": {
+      "META_GRAPH_VERSION": "v25.0",
+      "BOT_ENABLED": "false",
+      "ADMIN_AUTH_MODE": "psid",
+      "ADMIN_PSIDS": ""
+    }
+  },
   "durable_objects": {
     "bindings": [
       {
