@@ -6,20 +6,22 @@ import {recognizeModel} from './ai.js';
 import {converse,prepared} from './chat-ai.js';
 import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
+import {understand} from './talk-words.js';
 
 const WEEK=7*86400000; // Meta accepts one private reply per comment, within seven days.
 const REPEAT=2*60*1000; // Only an accidental double post is ignored; someone who asks again gets an answer again.
 const THANKED=12*60*60*1000;
 // Meta blocks a Page that posts the same words under many comments (error 368).
 export const PUBLIC_REPLIES=[
- 'Сайн байна уу! Мэдээллийг чатаар илгээлээ. Messenger-ээ шалгаарай.',
- 'Сайн байна уу! Хариуг тань Messenger-ээр явууллаа.',
- 'Асуусанд баярлалаа! Дэлгэрэнгүйг чатаар тань бичлээ.',
- 'Танд Messenger-ээр хариу бичсэн шүү, хараарай.',
- 'Сонирхсонд баярлалаа! Хариуг чат руу тань илгээлээ.',
- 'Сайн уу! Чатаар тань мэдээллээ явууллаа, асуух зүйл байвал тэндээ бичээрэй.',
- 'Messenger-ээ нээгээрэй, хариуг тань тэнд үлдээсэн.'
+ 'Чатаар илгээлээ ❤️',
+ 'Сайн байна уу! Хариуг тань чатаар илгээлээ ❤️',
+ 'Асуусанд баярлалаа ❤️ Чатаар илгээлээ, хараарай.',
+ 'Танд чатаар хариу илгээлээ ❤️',
+ 'Сонирхсонд баярлалаа! Чатаар тань илгээлээ ❤️',
+ 'Сайн уу! Мэдээллээ чатаар илгээлээ ❤️ Асуух зүйл байвал тэндээ бичээрэй.',
+ '❤️ Чатаар илгээлээ, Messenger-ээ нээгээрэй.'
 ];
+export const NOT_DELIVERED='Танд чатаар бичиж чадсангүй. Бидэн рүү Messenger-ээр бичээрэй, шууд хариулъя ❤️';
 export const publicReply=commentId=>PUBLIC_REPLIES[[...String(commentId)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7)%PUBLIC_REPLIES.length];
 /** After a 368 block, public replies rest: 1 hour, doubling up to a day. Private replies go on. */
 export async function publicPause(storage,outcome){
@@ -34,19 +36,24 @@ export function isInterest(text){
  const q=fold(text);
  return /^[+➕\s]+$/u.test(String(text).trim())||/^(?:1\s?)+$/.test(q)||/^(?:neg|nig|info|inf|medelel|medeelel|une|vne|hed ve|hed|hedve|hed be|une hed ve|une ni|pm|dm|chat|chatar|chataar)(?: (?:avya|avi|avmar|yavulach|yavula|yavulna u|ogoch|ogooch|ugch|uguch|ve|be|u|yu|pls|please))*$/.test(q);
 }
+/** Facebook puts the name of the person answered in front of a reply: “Бат Болд үнэ хэд вэ”. */
+export function withoutName(text){
+ const name=/^@?\p{Lu}[\p{L}.-]+\s+\p{Lu}[\p{L}.-]+\s+(?=\S)/u.exec(text)?.[0];
+ return name&&!isInterest(name)&&!catalogModels(name).length&&!understand(name.replace(/solongo(?=\s)|солонго(?=\s)/iu,'')).found.size?text.slice(name.length):text;
+}
 export function incomingComments(body,pageId){
  if(body?.object!=='page'||!Array.isArray(body.entry))return [];
  const result=[];
  for(const entry of body.entry){
   if(String(entry.id)!==pageId||!Array.isArray(entry.changes))continue;
   for(const {field,value} of entry.changes){
-   if(field!=='feed'||value?.item!=='comment'||(value.verb&&value.verb!=='add')||typeof value.message!=='string'||!/^[\d_]+$/.test(value.comment_id??''))continue;
+   if(field!=='feed'||value?.item!=='comment'||(value.verb&&value.verb!=='add')||typeof value.message!=='string'||!/^[\d_]+$/.test(value.comment_id??'')){console.log('comment.ignored',JSON.stringify({field,item:value?.item,verb:value?.verb}));continue;}
    const author=String(value.from?.id??'');
    // Never answer the Page itself, or its public reply would start a loop. The Page can appear under either of its IDs.
-   if(author===pageId||author===store.pageId||PUBLIC_REPLIES.includes(value.message.trim()))continue;
+   if(author===pageId||author===store.pageId||[...PUBLIC_REPLIES,NOT_DELIVERED].includes(value.message.trim()))continue;
    const created=Number(value.created_time),timestamp=Number.isFinite(created)?(created<1e12?created*1000:created):Date.now();
    if(Date.now()-timestamp>WEEK-3600000)continue;
-   result.push({mid:'comment:'+value.comment_id,commentId:value.comment_id,...(/^[\d_]+$/.test(value.post_id??'')?{postId:value.post_id}:{}),...(author?{author}:{}),text:value.message.slice(0,1000),timestamp});
+   result.push({mid:'comment:'+value.comment_id,commentId:value.comment_id,...(/^[\d_]+$/.test(value.post_id??'')?{postId:value.post_id}:{}),...(author?{author}:{}),text:(value.parent_id&&value.parent_id!==value.post_id?withoutName(value.message):value.message).slice(0,1000),timestamp});
   }
  }
  return result;

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {KnowledgeBase} from '../src/admin.js';
 import {MessageInbox,incomingMessages,outgoingParts} from '../src/worker.js';
-import {incomingComments,isInterest,PUBLIC_REPLIES,publicReply} from '../src/comments.js';
+import {incomingComments,isInterest,PUBLIC_REPLIES,NOT_DELIVERED,publicReply} from '../src/comments.js';
 import {setupMeta,WEBHOOK_FIELDS} from '../src/setup.js';
 function state(){
  const data=new Map();
@@ -18,8 +18,13 @@ let n=0;const say=(kb,text,sender='123')=>call(kb,'reply',{sender,text,mid:`m${+
 
 test('new comments are read; edits, own replies and old ones are not',()=>{
  assert.equal(incomingComments(feed(),'456')[0].commentId,'77_88');
- for(const v of [{verb:'edited'},{verb:'remove'},{item:'reaction'},{from:{id:'456'}},{from:{id:'100063886036432'}},{message:PUBLIC_REPLIES[3],from:undefined},{comment_id:'a/b'},{created_time:Math.floor(Date.now()/1000)-8*86400}])assert.equal(incomingComments(feed(v),'456').length,0,JSON.stringify(v));
+ for(const v of [{verb:'edited'},{verb:'remove'},{item:'reaction'},{from:{id:'456'}},{from:{id:'100063886036432'}},{message:PUBLIC_REPLIES[3],from:undefined},{message:NOT_DELIVERED,from:undefined},{comment_id:'a/b'},{created_time:Math.floor(Date.now()/1000)-8*86400}])assert.equal(incomingComments(feed(v),'456').length,0,JSON.stringify(v));
  assert.equal(incomingComments(feed(),'789').length,0);
+});
+test('a reply under a comment is read, without the name Facebook puts first',()=>{
+ const reply=message=>incomingComments(feed({comment_id:'77_99',parent_id:'77_88',message}),'456')[0]?.text;
+ assert.equal(reply('Soko Solongo une hed we'),'une hed we');assert.equal(reply('une hed we'),'une hed we');
+ for(const q of ['Үнэ Хэд вэ','Balerina Combo hed ve','Bold Bat'])assert.equal(reply(q),q);
 });
 test('interest wording covers what readers write under a post',()=>{
  for(const q of ['1','1️⃣','11','+','Үнэ?','une','үнэ хэд вэ','мэдээлэл авъя','info','pm','чатаар'])assert(isInterest(q),q);
@@ -47,14 +52,16 @@ test('public replies vary, and rest after Meta blocks them while private replies
  const kb=new KnowledgeBase(state(),env),live={...env,KNOWLEDGE:{idFromName:x=>x,get:()=>({fetch:(u,o)=>kb.fetch(new Request(u,o))})}},calls=[];
  const run=async(id,blocked)=>{const s=state();await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:id,text:'1',timestamp:Date.now()},reply:{text:'Үнэ'}});
   await withFetch(async u=>{calls.push(String(u).split('/').at(-1));return blocked&&String(u).endsWith('/comments')?Response.json({error:{code:368}},{status:400}):Response.json({});},()=>new MessageInbox(s,live).alarm());};
- await run('1_1',true);await run('1_2',false);assert.deepEqual(calls,['messages','comments','messages']);
+ await run('1_1',true);await run('1_2',false);assert.deepEqual(calls,['messages','likes','comments','messages']);
 });
-test('comment is answered privately, then publicly once',async()=>{
- const s=state(),calls=[];
- await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:'77_88',mid:'comment:77_88',text:'1',timestamp:Date.now()},reply:{text:'Үнэ'}});
- await withFetch(async(u,o)=>{calls.push([u,JSON.parse(o.body)]);return new Response('{}',{status:calls.length===1?200:403});},()=>new MessageInbox(s,env).alarm());
- assert.deepEqual(calls[0][1],{recipient:{comment_id:'77_88'},message:{text:'Үнэ'}});
- assert.match(calls[1][0],/77_88\/comments$/);assert.equal(calls.length,2);assert.equal((await s.storage.get('job')).status,'sent');
+test('the answer goes to chat and a short line under the comment; a refused chat message is said honestly',async()=>{
+ const kb=new KnowledgeBase(state(),env);
+ const r=await call(kb,'comment-reply',{commentId:'9_1',author:'5',text:'hurgelt hed ve'});assert.match(r.text,/10,000₮/);assert(PUBLIC_REPLIES.includes(r.publicText));
+ for(const refused of [false,true]){
+  const s=state(),sent=[];await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:'9_1',text:'x',timestamp:Date.now()},reply:r});
+  await withFetch(async(u,o)=>{if(String(u).endsWith('/comments'))sent.push(JSON.parse(o.body).message);return Response.json({},{status:refused&&String(u).endsWith('/messages')?400:200});},()=>new MessageInbox(s,env).alarm());
+  assert.deepEqual(sent,[refused?NOT_DELIVERED:r.publicText]);
+ }
 });
 test('ignored comment sends nothing',async()=>{
  const s=state();await s.storage.put('job',{status:'pending',attempt:0,event:{commentId:'1_1',text:'гоё',timestamp:Date.now()},reply:{text:''}});

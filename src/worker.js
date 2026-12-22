@@ -1,6 +1,6 @@
 import { answerFor } from './answers.js';
 import {friendlyText} from './text-format.js';
-import {incomingComments,publicReply} from './comments.js';
+import {incomingComments,publicReply,NOT_DELIVERED} from './comments.js';
 import {permissionReport} from './setup.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
@@ -148,7 +148,7 @@ export class MessageInbox {
         if(response.status===400||response.status===401||response.status===403)console.error('messenger.token_check',await permissionReport(this.env));
         // A rejected photo card must not cost the customer the text answer.
         if(optional&&response.status<500){job.sentParts=i+1;continue;}
-        if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);return this.finish('failed');}
+        if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);if(job.event.commentId)await this.replyPublicly(job.event.commentId,NOT_DELIVERED);return this.finish('failed');}
         throw new Error('Temporary delivery failure');
       }
       if(job.event.commentId){if(parts.length)console.log('comment.sent');const note=reply.publicText??(parts.length?publicReply(job.event.commentId):'');if(note)await this.replyPublicly(job.event.commentId,note);return this.finish('sent');}
@@ -175,6 +175,7 @@ export class MessageInbox {
     const pause=async outcome=>this.env.KNOWLEDGE?knowledgeCall(this.env,'public-pause',{outcome}):{allowed:true};
     try{
       if(!(await pause()).allowed){console.log('comment.public_reply_paused');return;}
+      await this.like(commentId);
       const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${commentId}/comments`,{
         method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
         body:JSON.stringify({message}),signal:AbortSignal.timeout(15000)
@@ -184,6 +185,13 @@ export class MessageInbox {
       console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status,code:details?.error?.code??null,subcode:details?.error?.error_subcode??null,message:String(details?.error?.message??'').slice(0,300)}));
       if(details?.error?.code===368)await pause('blocked');
     }catch{console.error('comment.public_reply_failed');}
+  }
+  // The API lets a Page like a comment; a heart cannot be created (Comment Reactions reference: "You can't perform this operation").
+  async like(commentId) {
+    try{
+      const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${commentId}/likes`,{method:'POST',headers:{Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},signal:AbortSignal.timeout(10000)});
+      if(!response.ok){const details=await response.json().catch(()=>null);console.error('comment.like_failed',JSON.stringify({httpStatus:response.status,code:details?.error?.code??null,message:String(details?.error?.message??'').slice(0,200)}));}
+    }catch{console.error('comment.like_failed');}
   }
   send(recipient,message) {
     return fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
