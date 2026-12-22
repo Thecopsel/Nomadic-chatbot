@@ -1,4 +1,4 @@
-import {resolveCatalog,catalogModels,catalogModelForFaq,resolveConfirmedPolicy} from './catalog.js';
+import {resolveCatalog,resolveOverview,catalogModels,catalogModelForFaq,resolveConfirmedPolicy} from './catalog.js';
 import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import aliases from '../data/search-aliases.json' with {type:'json'};
 import {normalize,fold,tokens,similarity} from './language.js';
@@ -49,7 +49,7 @@ export function resolveFaq(text,custom=[]){
  const canonical=knowledge.records.find(r=>fold(r.question)===folded);
  if(canonical&&!custom.some(r=>fold(r.question)===folded))return {text:format(canonical),kind:'answer',recordId:canonical.id,question:canonical.question,category:canonical.category,...(catalogModelForFaq(canonical.id)?{catalogModel:catalogModelForFaq(canonical.id)}:{})};
  const exactCustom=custom.find(r=>fold(r.question)===folded);
- if(!exactCustom){const policy=resolveConfirmedPolicy(original,custom);if(policy)return policy;const catalog=resolveCatalog(original,custom);if(catalog)return catalog;}
+ if(!exactCustom){const policy=resolveConfirmedPolicy(original,custom);if(policy)return policy;const catalog=resolveCatalog(original,custom);if(catalog)return catalog;const overview=resolveOverview(original,custom);if(overview)return overview;}
  const cleaned=original.replace(/^(сайн\s*(?:байна\s*)?уу|sain\s*(?:baina\s*)?uu|hi|hello)[,!\s]+/i,'');
  let query=cleaned;
  const rawFold=fold(cleaned),rawTerms=tokens(cleaned,{keepFillers:true});
@@ -63,7 +63,7 @@ export function resolveFaq(text,custom=[]){
 }
 export function resolveMultiple(text,custom=[]){
  if(knowledge.records.some(r=>fold(r.question)===fold(text)))return resolveFaq(text,custom);
- const catalog=resolveCatalog(text,custom);if(catalog&&!custom.some(r=>fold(r.question)===fold(text)))return catalog;
+ const catalog=resolveCatalog(text,custom)??resolveOverview(text,custom);if(catalog&&!custom.some(r=>fold(r.question)===fold(text)))return catalog;
  let parts=String(text).split(/\s*(?:[?;\n]+|,\s*|\s+(?:болон|бас|тэгээд|ба|bolon|bas|tegeed|ba)\s+)\s*/i).filter(p=>p.trim());
  if(parts.length<2){const t=tokens(text);if(t.includes('utas')&&t.includes('hayag')&&t.length<=3&&!fold(text).includes('huviin'))parts=['утас','хаяг'];}
  if(parts.length<2||parts.length>3)return resolveFaq(text,custom);

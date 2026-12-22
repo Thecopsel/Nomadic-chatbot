@@ -28,11 +28,22 @@ export function incomingMessages(body, pageId) {
   }
   return result;
 }
+// Meta labels messages a person sends from the Page inbox with this app ID (message_echoes reference). The second is a longer variant of the same ID, accepted in case the reference has a typo.
+const PAGE_INBOX_APP_IDS=['26390203743090','263902037430900'];
+export function humanReplies(body,pageId){
+  if(body?.object!=='page'||!Array.isArray(body.entry))return [];
+  return [...new Set(body.entry.filter(e=>String(e.id)===pageId&&Array.isArray(e.messaging)).flatMap(e=>e.messaging)
+    .filter(e=>e?.message?.is_echo&&PAGE_INBOX_APP_IDS.includes(String(e.message.app_id))&&String(e?.sender?.id)===pageId&&/^\d+$/.test(e?.recipient?.id??'')&&Date.now()-e.timestamp<3600000)
+    .map(e=>e.recipient.id))];
+}
+// Tapping a button sends its title back as ordinary message text.
+const quickReply=button=>button.phone?{content_type:'user_phone_number'}:{content_type:'text',title:button.title.slice(0,20),payload:button.title.slice(0,20)};
 export function outgoingParts(reply){
  let remaining=friendlyText(reply.text??'');const parts=[];
  while(remaining.length){let end=Math.min(1800,remaining.length);if(end<remaining.length){const boundary=Math.max(remaining.lastIndexOf('\n',end),remaining.lastIndexOf(' ',end));if(boundary>500)end=boundary;const char=remaining.charCodeAt(end-1);if(char>=0xD800&&char<=0xDBFF)end--;}
   parts.push({text:remaining.slice(0,end)});remaining=remaining.slice(end).trimStart();
  }
+ if(reply.quickReplies?.length&&parts.length&&!reply.fileUrl&&!reply.imageUrl)parts.at(-1).quick_replies=reply.quickReplies.slice(0,13).map(quickReply);
  if(reply.fileUrl)parts.push({attachment:{type:'file',payload:{url:reply.fileUrl,is_reusable:true}}});
  if(reply.imageUrl)parts.push({attachment:{type:'image',payload:{url:reply.imageUrl,is_reusable:true}}});
  return parts;
@@ -54,7 +65,7 @@ export default {
     if (url.pathname === '/health' && request.method === 'GET') {
       let formatVersion='pending';
       try{if(env.KNOWLEDGE)formatVersion=(await knowledgeCall(env,'format-status')).version??'pending';}catch{}
-      return Response.json({ok:true,service:'nomadic-chatbot',revision:'confirmed-catalog-20261214',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+      return Response.json({ok:true,service:'nomadic-chatbot',revision:'orders-20261222',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     }
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
@@ -85,6 +96,7 @@ export default {
     try {
       const events = incomingMessages(body, String(env.META_PAGE_ID));
       console.log('webhook.accepted', JSON.stringify({entries:Array.isArray(body.entry)?body.entry.length:0,pageMatched:Array.isArray(body.entry)&&body.entry.some(e=>String(e.id)===String(env.META_PAGE_ID)),textMessages:events.length}));
+      if(env.KNOWLEDGE)for(const customer of humanReplies(body,String(env.META_PAGE_ID)))await knowledgeCall(env,'human-reply',{customer});
       for (const event of events) {
         const id = env.INBOX.idFromName(`${env.META_PAGE_ID}:${event.mid}`);
         const response = await env.INBOX.get(id).fetch('https://inbox/accept',{method:'POST',body:JSON.stringify(event)});
@@ -120,24 +132,36 @@ export class MessageInbox {
       const reply=typeof job.reply==='string'?{text:job.reply}:job.reply;
       const parts=outgoingParts(reply);
       for(let i=job.sentParts??0;i<parts.length;i++){
-        const response=await fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
-          method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
-          body:JSON.stringify({recipient:{id:job.event.sender},messaging_type:'RESPONSE',message:parts[i]}),
-          signal:AbortSignal.timeout(15000)
-        });
+        const response=await this.send(job.event.sender,parts[i]);
         if(response.ok){job.sentParts=i+1;await this.state.storage.put('job',job);continue;}
         let details;try{details=await response.json();}catch{}
         console.error('messenger.delivery_failed',JSON.stringify({httpStatus:response.status,part:i,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
-        if(response.status>=400&&response.status<500&&![408,429].includes(response.status))return this.finish('failed');
+        if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);return this.finish('failed');}
         throw new Error('Temporary delivery failure');
       }
-      console.log('messenger.sent');return this.finish('sent');
+      console.log('messenger.sent');await this.notify(job);return this.finish('sent');
     } catch { console.error('Messenger delivery network failure'); }
     job.attempt++;
     if (job.attempt >= 8) return this.finish('failed');
     await this.state.storage.transaction(async txn=>{
       await txn.put('job',job);
       await txn.setAlarm(Date.now()+Math.min(3600000,30000*2**job.attempt));
+    });
+  }
+  // Best effort: Meta allows this only within 24 hours of the admin's own last message. /zahialga always has the order.
+  async notify(job) {
+    for(const id of job.reply?.notify?.to??[]){
+      try{
+        const response=await this.send(id,{text:job.reply.notify.text});
+        if(!response.ok)console.error('order.notify_failed',JSON.stringify({httpStatus:response.status}));
+      }catch{console.error('order.notify_failed');}
+    }
+  }
+  send(recipient,message) {
+    return fetch(`https://graph.facebook.com/${this.env.META_GRAPH_VERSION}/${this.env.META_PAGE_ID}/messages`,{
+      method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
+      body:JSON.stringify({recipient:{id:recipient},messaging_type:'RESPONSE',message}),
+      signal:AbortSignal.timeout(15000)
     });
   }
   async finish(status) {

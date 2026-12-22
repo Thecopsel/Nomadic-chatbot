@@ -15,7 +15,7 @@ const groups={
 const sets=Object.fromEntries(Object.entries(groups).map(([key,values])=>[key,new Set(values.map(fold))]));
 export function socialReply(text,context){
  const q=fold(text),is=group=>sets[group].has(q);
- if(is('greeting'))return {text:'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Ямар загвар сонирхож байна вэ?'};
+ if(is('greeting'))return {text:'Сайн байна уу! Nomadicstep-ийн автомат туслах байна. Ямар загвар сонирхож байна вэ?',quickReplies:['Ямар загварууд байна','Захиалга өгөх','Хаяг хаана вэ?','Ажилтантай ярих'].map(title=>({title}))};
  if(is('thanks'))return {text:'Зүгээр ээ! Өөр асуух зүйл байвал хэлээрэй.'};
  if(is('bye'))return {text:'Баяртай! Сайхан өдөр өнгөрүүлээрэй.'};
  if(is('identity'))return {text:'Би Nomadicstep-ийн автомат туслах. Загвар, үнэ, размерын талаар асууж болно. Ажилтантай ярилцах бол 9152 0402 дугаараар холбогдоорой.'};
