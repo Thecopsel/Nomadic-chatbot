@@ -2,7 +2,22 @@ import {normalize,fold,tokens,similarity} from './language.js';
 import {mediaIdFor} from './media.js';
 import {scheduleCleanup} from './maintenance.js';
 import {formatText} from './text-format.js';
-const PENDING_TTL=10*60*1000;
+import {recognizeModel} from './ai.js';
+import {catalogModels,resolveCatalog} from './catalog.js';
+const PENDING_TTL=10*60*1000,CONTEXT_TTL=30*60*1000;
+const MODEL_BUTTONS=['Оффис','Балерина','Комбо','Үдээстэй'].map(title=>({title}));
+/** A customer photo: name the model with its price and sizes, or ask which one it is. */
+async function photoReply(storage,env,event){
+ const custom=[...(await storage.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}));
+ const records=[...(await storage.list({prefix:'info:',limit:201})).values()];
+ const written=catalogModels(event.text??''),seen=written.length===1?{model:written[0]}:await recognizeModel(storage,env,event.sender,event.images?.[0],records);
+ if(seen?.notShoe)return {text:'Зургийг хүлээн авлаа. Асуух зүйлээ бичнэ үү.'};
+ if(!seen&&(event.text??'').trim())return null; // The written question is answered instead.
+ if(!seen)return {text:'Зургийг хүлээн авлаа. Аль загварын үнэ, размерыг мэдэх вэ?',quickReplies:MODEL_BUTTONS};
+ await storage.put('context:'+event.sender,{catalogModel:seen.model.id,expires:Date.now()+CONTEXT_TTL});await scheduleCleanup(storage,Date.now()+CONTEXT_TTL);
+ const answer=resolveCatalog(seen.model.name,custom,seen.model.id);
+ return {text:(written.length===1?'':`Зураг дээрх гутал манай “${seen.model.name}”-тай төстэй байна.\n`)+answer.text+(written.length===1?'':'\nӨөр загвар бол доороос сонгоорой.'),quickReplies:[{title:'Захиалга өгөх'},...MODEL_BUTTONS]};
+}
 export const cleanDescription=formatText;
 export function parseInformation(text){
  const input=text.trim().replace(/[“”]/g,'"');
@@ -27,7 +42,7 @@ export async function handleInformation(storage,env,event,isAdmin){
  const text=(event.text??'').trim(),images=event.images??[],now=Date.now();
  const command=/^\/medeelel(?:\s|$)/i.test(text);
  if(!command&&!images.length)return null;
- if(!isAdmin)return {text:command?'Танд мэдээлэл нэмэх админ эрх байхгүй байна.':'Зургийг хүлээн авлаа. Энэ бот зураг танихгүй. Асуух зүйлээ бичнэ үү.'};
+ if(!isAdmin)return command?{text:'Танд мэдээлэл нэмэх админ эрх байхгүй байна.'}:photoReply(storage,env,event);
  const cached=await storage.get('info-event:'+event.mid);if(cached)return cached.result;
  if(command){
   let info;try{info=parseInformation(text);}catch(e){return {text:e.message};}

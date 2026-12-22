@@ -21,6 +21,10 @@
       "ADMIN_PSIDS": ""
     }
   },
+  // Workers AI in the same account: it writes replies from the confirmed facts and recognises models in photos.
+  "ai": {
+    "binding": "AI"
+  },
   "durable_objects": {
     "bindings": [
       {
