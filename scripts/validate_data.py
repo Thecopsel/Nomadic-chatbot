@@ -67,7 +67,7 @@ assert len({re.sub(r'\W', '', r['question'].lower()) for r in footwear}) == len(
 assert all(0 < len(r['answer']) <= 650 for r in footwear)
 for r in footwear[144:400]:
     if r['status'] == 'user_provided':
-        assert 'user-catalog-2026-12-14' in r['sourceIds']
+        assert {'user-catalog-2026-12-14', 'user-address-2026-12-22'} & set(r['sourceIds'])
         continue
     assert r['sourceIds'] == ['advisory']
     assert r['status'] in ('general_guidance', 'needs_confirmation')
