@@ -9,7 +9,7 @@ import {fold} from './language.js';
 import {understand} from './talk-words.js';
 
 const WEEK=7*86400000; // Meta accepts one private reply per comment, within seven days.
-const REPEAT=2*60*1000; // Only an accidental double post is ignored; someone who asks again gets an answer again.
+const REPEAT=30*1000; // Only an accidental double post is ignored; someone who asks again gets an answer again.
 const THANKED=12*60*60*1000;
 // Meta blocks a Page that posts the same words under many comments (error 368).
 export const PUBLIC_REPLIES=[
@@ -93,7 +93,8 @@ export async function commentReply(storage,env,event,custom){
  const cached=await storage.get('comment-event:'+event.commentId);if(cached)return cached.result;
  const none={text:''};
  const interest=isInterest(event.text);
- const repeatKey=event.author?`commented:${event.author}:${event.postId??''}:${interest?'interest':fold(event.text).slice(0,60)}`:null;
+ // Not "commented:": keys an older version stored under that prefix last 12 hours and would still silence people.
+ const repeatKey=event.author?`replied:${event.author}:${event.postId??''}:${interest?'interest':fold(event.text).slice(0,60)}`:null;
  if(repeatKey&&(await storage.get(repeatKey))?.expires>Date.now()){console.log('comment.repeat_skipped');return none;}
  let result=none;
  if(interest){

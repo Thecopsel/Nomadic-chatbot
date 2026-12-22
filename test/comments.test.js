@@ -44,8 +44,12 @@ test('questions are answered, praise is ignored, only an immediate repeat is ski
  assert.notEqual((await call(kb,'comment-reply',e('1_3','1'))).text,'');
  assert.equal((await call(kb,'comment-reply',e('1_4','1'))).text,'');
  assert.notEqual((await call(kb,'comment-reply',e('1_3','1'))).text,'');
- for(const [k,v] of s.storage.data)if(k==='commented:5::interest')s.storage.data.set(k,{expires:v.expires-3*60000});
+ for(const [k,v] of s.storage.data)if(k==='replied:5::interest')s.storage.data.set(k,{expires:v.expires-31000});
  assert.notEqual((await call(kb,'comment-reply',e('1_5','une hed we'))).text,'');
+});
+test('a 12-hour mark left by the previous version does not silence anyone',async()=>{
+ const s=state(),kb=new KnowledgeBase(s,env);await s.storage.put('commented:5::interest',{expires:Date.now()+11*3600000});
+ assert.match((await call(kb,'comment-reply',{commentId:'2_1',author:'5',text:'une hed we'})).text,/₮/);
 });
 test('public replies vary, and rest after Meta blocks them while private replies continue',async()=>{
  assert(new Set(Array.from({length:40},(_,i)=>publicReply('77_'+i))).size>=5);
