@@ -17,9 +17,9 @@ export async function allowed(storage,who){
  return true;
 }
 /** Any failure, timeout or exhausted free quota gives null, and the bot answers as it did without AI. */
-export async function run(env,model,input,timeout){
+export async function run(env,model,input,timeout,options){
  let timer;
- try{return await Promise.race([env.AI.run(model,input),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),timeout);})]);}
+ try{return await Promise.race([env.AI.run(model,input,options),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),timeout);})]);}
  catch(e){console.error('ai.failed',JSON.stringify({model,reason:String(e?.message??e).slice(0,120)}));return null;}
  finally{clearTimeout(timer);}
 }

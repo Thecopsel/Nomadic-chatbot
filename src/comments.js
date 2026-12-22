@@ -56,6 +56,12 @@ async function modelOfPost(storage,env,postId){
  if(models.length)return models.length===1?catalogById(models[0].id):null;
  return post?.full_picture?postModel(storage,env,postId,post.full_picture):null;
 }
+const PRAISE=/^(?:(?:mash|yamar|ymar|unen|yostoi|ih|sh+de|shd|daa?|da|dee|de|ve|be|ym|yum|yumaa|yuma|bna|baina|bn|ni|n|ene|tanai|gutal|gutluud|gutlud|aa?|oo?|goy\w*|goyo\w*|saihan|saihn|gaihaltai|gaihmshig|mundag|super|wow|vau|hoorhon|horhon|huurhun|amjilt|bayar|hurgey|hurgiye|hvrgie|hurgie) ?)+$/;
+const PRAISE_WORD=/(?:^| )(?:goy|saihan|saihn|gaihaltai|gaihmshig|mundag|super|wow|vau|horhon|huurhun|amjilt|bayar)/;
+/** Plain compliments and tagged friends are too common to spend AI on. */
+export const isPraise=text=>{const q=fold(text);return !text.includes('?')&&PRAISE.test(q)&&PRAISE_WORD.test(q);};
+const isTag=text=>/^(?:@?\p{Lu}[\p{L}.-]*[\s,]*){2,5}$/u.test(text.trim())&&!/^\p{Lu}+$/u.test(text.replace(/[^\p{L}]/gu,''));
+const THANKS=['Баярлалаа, ийм үг сонсоход урамтай байна!','Маш их баярлалаа!','Баярлалаа, таалагдсанд баяртай байна.'];
 const looksLikeQuestion=text=>text.includes('?')||/(?:^| )(?:ve|be|we|uu|vv|u|yu|bolohu|bnu|bga ?u|bii)$/.test(fold(text));
 /** Returns {text, publicText}: text goes to the commenter's Messenger, publicText under the comment. Both empty: no answer (tagged friends, emoji). */
 export async function commentReply(storage,env,event,custom){
@@ -71,6 +77,13 @@ export async function commentReply(storage,env,event,custom){
  }else{
   const direct=resolveMultiple(event.text,custom),named=catalogModels(event.text).length;
   const known=direct.kind==='answer';
+  if(!known&&isTag(event.text))return none;
+  if(isPraise(event.text)){
+   if(!event.author)return none;
+   result={text:'',publicText:THANKS[event.commentId.length?Number(event.commentId.at(-1))%THANKS.length||0:0]};
+   await storage.put('comment-event:'+event.commentId,{result,expires:Date.now()+2*86400000});if(repeatKey)await storage.put(repeatKey,{expires:Date.now()+REPEAT});await scheduleCleanup(storage,Date.now()+REPEAT);
+   return result;
+  }
   const bare=known&&!named&&['pricing','sizing'].includes(direct.category),model=bare||looksLikeQuestion(event.text)&&!named?await modelOfPost(storage,env,event.postId):null;
   const records=[...(await storage.list({prefix:'info:',limit:201})).values()];
   const written=await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true});

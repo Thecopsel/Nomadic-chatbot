@@ -50,6 +50,15 @@ test('short confirmed questions cost no AI call and one sender has a daily limit
  const known=bot({read:json('x')});for(const q of ['Үнэ хэд вэ?','balerina une','Сайн байна уу','1'])await known.say(q);assert.equal(known.calls.length,0);
  const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('ta nar yu hiij baina daa');assert.equal(calls.length,60);
 }));
+test('the same first question is answered once for everyone, until the facts change',()=>withFetch(flat,async()=>{
+ const {say,calls,s}=bot({read:json('Ээж тань хэдэн размер өмсдөг вэ?')});const q='eejdee beleg avah geed ymar ni deer ve';
+ for(const sender of ['1','2','3'])assert.match((await say(q,{sender})).text,/Ээж тань/);assert.equal(calls.length,1);
+ await say(q,{sender:'3'});assert.equal(calls.length,2); // Now there is a conversation behind it.
+ await s.storage.put('faq:x',{question:'Зогсоолтой юу?',answer:'Зогсоолтой.'});await say(q,{sender:'4'});assert.equal(calls.length,3);
+}));
+test('care and measuring facts are added only when the message is about them',()=>{
+ assert.equal(shopFacts('darhan ruu yavuulah uu').extras.length,0);assert.match(shopFacts('yaj ugaah ve').extras[0],/сойз/);assert.match(shopFacts('hol mini 24.5sm').extras[0],/хэмж/);
+});
 test('replies that a person in the shop would write pass the checks',()=>{
  const facts=shopFacts('x');
  for(const [said,reply] of [
@@ -64,7 +73,7 @@ test('replies that a person in the shop would write pass the checks',()=>{
 });
 test('invented prices, promises and actions are stopped',()=>{
  const facts=shopFacts('x');
- for(const reply of ['Балерина загвар 186,000₮.','Хямдраад 150,000₮ болсон.','Хүргэлт үнэгүй шүү.','Тийм ээ, буцаалт авна.','Ул нь резин, гадаа өмсөж болно.','Ус нэвтрэхгүй.','10 цагаас нээнэ.','Ногоон өнгөтэй нь байгаа.','Таны захиалгыг авлаа.','https://a.mn руу ороорой','Yes we have it in stock','你好 байна'])assert(problemWith(reply,facts,'x'),reply);
+ for(const reply of ['Балерина загвар 186,000₮.','Хямдраад 150,000₮ болсон.','Хүргэлт үнэгүй шүү.','Тийм ээ, буцаалт авна.','Ул нь резин, гадаа өмсөж болно.','Ус нэвтрэхгүй.','10 цагаас нээнэ.','Ногоон өнгөтэй нь байгаа.','Таны захиалгыг авлаа.','Мөнгө шилжүүлсэн танд баярлалаа.','Байгалийн ноолуураар хийсэн.','https://a.mn руу ороорой','Yes we have it in stock','你好 байна'])assert(problemWith(reply,facts,'x'),reply);
  assert(problemWith('За, 150,000₮ болгоё.',facts,'150000 bolgooch'));
 });
 test('an administrator answer opens its topic and changes the price',()=>{
@@ -93,11 +102,13 @@ test('a post photo is recognised once for all its "1" comments',()=>withFetch(as
 test('comments: questions go to Messenger, praise is thanked publicly, tags stay unanswered',()=>withFetch(flat,async()=>{
  const asked=await bot({read:json('Энэ загвар 35–43 размертай.',{kind:'question'})}).comment('tomoos ni bdag bol yag taarah l baih daa');
  assert.match(asked.text,/35–43/);assert.match(asked.publicText,/Messenger/);
+ const plain=bot({read:json('x',{kind:'praise'})});
+ assert.match((await plain.comment('goy yum aa')).publicText,/аярлалаа/);assert.equal((await plain.comment('saihan gutal ve',{author:undefined})).publicText,undefined);
+ assert.deepEqual(await plain.comment('Bold Bat'),{text:''});assert.equal(plain.calls.length,0);
  const praised=bot({read:json('Баярлалаа!',{kind:'praise'})});
- assert.deepEqual(await praised.comment('goy yum aa'),{text:'',publicText:'Баярлалаа!'});
- assert.equal((await praised.comment('goy yum aa tanai',{author:undefined})).publicText,undefined);
+ assert.deepEqual(await praised.comment('eejdee avch ogson ih taalagdsan'),{text:'',publicText:'Баярлалаа!'});
  assert.deepEqual(await bot({read:json('',{kind:'other'})}).comment('Bold naash ir'),{text:''});
- assert.deepEqual(await bot({error:true}).comment('goy yum aa'),{text:''});
+ assert.deepEqual(await bot({error:true}).comment('odoo ch yah ve dee hoorhii'),{text:''});
  assert.match((await bot({error:true}).comment('balerina hed ve')).text,/218,000/);
 }));
 test('reference photos are numbered after the customer photo',()=>{
