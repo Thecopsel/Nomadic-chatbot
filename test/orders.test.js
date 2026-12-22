@@ -99,9 +99,28 @@ test('bot is silent after a staff reply until called back; admin commands still 
  assert.match((await say('/zahialga',{from:'900'})).text,/алга/);
  assert.match((await say('бот')).text,/буцаад/);assert.match((await say('Үнэ хэд вэ?')).text,/186,000/);
 });
+test('the Page instant reply never silences the bot, a real staff reply does',async()=>{
+ const {kb,say}=chat();const human=delay=>kb.fetch(new Request('https://k',{method:'POST',body:JSON.stringify({action:'human-reply',customer:'123',timestamp:Date.now()+delay})}));
+ await human(1500); // reported before the bot has read the message
+ assert.match((await say('Үнэ хэд вэ?')).text,/186,000/);
+ await human(1500); // reported after it
+ assert.match((await say('Үнэ хэд вэ?')).text,/186,000/);
+ await human(60000);assert.equal((await say('Үнэ хэд вэ?')).text,'');
+ await human(1000);assert.equal((await say('Үнэ хэд вэ?')).text,'');
+});
+test('a rejected token is explained in the log without the token itself',async()=>{
+ const original=globalThis.fetch,error=console.error,logs=[];console.error=(...a)=>logs.push(a.join(' '));
+ globalThis.fetch=async url=>String(url).includes('debug_token')?Response.json({data:{is_valid:true,type:'USER',app_id:'1',scopes:[]}}):Response.json({error:{message:'Bad',code:100,error_subcode:2018019}},{status:400});
+ try{
+  const s=state(),box=new MessageInbox(s,{...env,META_PAGE_ACCESS_TOKEN:'very-secret',META_APP_ID:'1',META_APP_SECRET:'x'});
+  await s.storage.put('job',{status:'pending',attempt:0,event:{sender:'123',text:'a',mid:'m',timestamp:Date.now()},reply:{text:'Сайн уу'}});
+  await box.alarm();assert.equal((await s.storage.get('job')).status,'failed');
+ }finally{globalThis.fetch=original;console.error=error;}
+ assert.match(logs.join('\n'),/"message":"Bad"/);assert.match(logs.join('\n'),/Page токен биш \(USER\)/);assert.doesNotMatch(logs.join('\n'),/very-secret/);
+});
 test('only Page inbox echoes pause the bot',()=>{
  const body=app_id=>({object:'page',entry:[{id:'456',messaging:[{sender:{id:'456'},recipient:{id:'123'},timestamp:Date.now(),message:{is_echo:true,app_id,mid:'m'}}]}]});
- assert.deepEqual(humanReplies(body(26390203743090),'456'),['123']);
+ assert.deepEqual(humanReplies(body(26390203743090),'456').map(r=>r.customer),['123']);
  assert.deepEqual(humanReplies(body(2278101979770823),'456'),[]);assert.deepEqual(humanReplies(body(undefined),'456'),[]);
 });
 test('quick replies respect Messenger limits and never follow an attachment',()=>{

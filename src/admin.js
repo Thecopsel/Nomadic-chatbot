@@ -15,6 +15,8 @@ import {STAFF_BUTTON,BOT_BUTTON} from './setup.js';
 import {isStaffRequest} from './dialogue.js';
 // The bot stays silent this long after a customer asks for staff, or after the latest staff reply.
 const HUMAN_PAUSE=3*60*60*1000;
+// The Page's own instant reply arrives within seconds and looks like a staff message. Nobody types that fast.
+const INSTANT_REPLY=8000;
 const TTL=10*60*1000;
 const random=()=>crypto.randomUUID()+crypto.randomUUID();
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -144,12 +146,19 @@ export class KnowledgeBase {
    return response({ok:true,records:[...(await s.list({prefix:'faq:',limit:501})).values()]});
   }
   if(p.action==='human-reply'){
-   await s.put('human:'+p.customer,{expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);return response({ok:true});
+   const asked=(await s.get('asked:'+p.customer))?.at;
+   if(asked&&p.timestamp-asked<INSTANT_REPLY)return response({ok:true,ignored:true});
+   const paused=(await s.get('human:'+p.customer))?.expires>now;
+   await s.put('human:'+p.customer,{...(paused?{}:{repliedAt:p.timestamp}),expires:now+HUMAN_PAUSE});await scheduleCleanup(s,now+HUMAN_PAUSE);return response({ok:true});
   }
   if(p.action==='comment-reply')return response(await commentReply(s,this.env,p.event,[...(await s.list({prefix:'faq:',limit:501})).entries()].map(([id,r])=>({...r,id}))));
   if(p.action!=='reply')return new Response('Unknown action',{status:400});
   const event=p.event,text=(event.text??'').trim();
-  if(!text.startsWith('/')&&(await s.get('human:'+event.sender))?.expires>now){
+  await s.put('asked:'+event.sender,{at:event.timestamp,expires:now+3600000});await scheduleCleanup(s,now+3600000);
+  let human=await s.get('human:'+event.sender);
+  // The instant reply to this very message may have been reported first.
+  if(human?.repliedAt>=event.timestamp&&human.repliedAt-event.timestamp<INSTANT_REPLY){await s.delete('human:'+event.sender);human=null;}
+  if(!text.startsWith('/')&&human?.expires>now){
    // A staff member is answering in the Page inbox. Stay silent unless the customer calls the bot back.
    if(!/^(bot|bott|boto|bot ru butsah)$/.test(fold(text)))return response({text:''});
    await s.delete('human:'+event.sender);
@@ -209,7 +218,7 @@ export class KnowledgeBase {
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','miss:','comment-event:','commented:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','miss:','comment-event:','commented:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }

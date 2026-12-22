@@ -12,9 +12,14 @@ async function call(url,token,body){
  return data;
 }
 const appToken=env=>`${env.META_APP_ID}|${env.META_APP_SECRET}`;
+/** What Meta says about the stored token, in words the owner can act on. */
 export async function permissionReport(env){
  try{
-  const data=await call(graph(env,'debug_token?input_token='+encodeURIComponent(env.META_PAGE_ACCESS_TOKEN)),appToken(env));
+  const data=await call(graph(env,'debug_token?input_token='+encodeURIComponent(env.META_PAGE_ACCESS_TOKEN)),appToken(env)),token=data.data??{};
+  if(token.is_valid===false)return 'Токен хүчингүй байна. Шинэ Page токен авна уу.';
+  if(token.app_id&&String(token.app_id)!==String(env.META_APP_ID))return 'Токен өөр Meta аппынх байна. Энэ ботын аппаас Page токен авна уу.';
+  if(token.type&&token.type!=='PAGE')return `Токен нь Page токен биш (${token.type}). Messenger тохиргооны “Generate token”-оос Page токен авна уу.`;
+  if(token.profile_id&&String(token.profile_id)!==String(env.META_PAGE_ID))return 'Токен өөр Page-ийнх байна. Nomadicstep Page-ийг сонгож токен авна уу.';
   const missing=NEEDED_PERMISSIONS.filter(p=>!data.data?.scopes?.includes(p));
   return missing.length?'Токенд дутуу эрх: '+missing.join(', '):'Токены эрх: бүрэн';
  }catch(e){return 'Токены эрхийг шалгаж чадсангүй: '+safe(e);}
@@ -40,5 +45,7 @@ export async function setupMeta(env){
   persistent_menu:[{locale:'default',composer_input_disabled:false,call_to_actions:MENU.map(title=>({type:'postback',title,payload:title}))}]
  }));
  lines.push(await permissionReport(env));
+ // The reply itself may be undeliverable when the token is wrong, so the outcome is also kept in the log.
+ console.log('meta.setup',lines.join(' | '));
  return {text:lines.join('\n')};
 }

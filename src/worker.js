@@ -1,6 +1,7 @@
 import { answerFor } from './answers.js';
 import {friendlyText} from './text-format.js';
 import {incomingComments,PUBLIC_REPLY} from './comments.js';
+import {permissionReport} from './setup.js';
 import { adminRoute, knowledgeCall } from './admin.js';
 export { KnowledgeBase } from './admin.js';
 export { MediaAsset } from './media.js';
@@ -35,9 +36,10 @@ export function incomingMessages(body, pageId) {
 const PAGE_INBOX_APP_IDS=['26390203743090','263902037430900'];
 export function humanReplies(body,pageId){
   if(body?.object!=='page'||!Array.isArray(body.entry))return [];
-  return [...new Set(body.entry.filter(e=>String(e.id)===pageId&&Array.isArray(e.messaging)).flatMap(e=>e.messaging)
+  const latest=new Map(body.entry.filter(e=>String(e.id)===pageId&&Array.isArray(e.messaging)).flatMap(e=>e.messaging)
     .filter(e=>e?.message?.is_echo&&PAGE_INBOX_APP_IDS.includes(String(e.message.app_id))&&String(e?.sender?.id)===pageId&&/^\d+$/.test(e?.recipient?.id??'')&&Date.now()-e.timestamp<3600000)
-    .map(e=>e.recipient.id))];
+    .map(e=>[e.recipient.id,e.timestamp]));
+  return [...latest].map(([customer,timestamp])=>({customer,timestamp}));
 }
 // Tapping a button sends its title back as ordinary message text.
 const quickReply=button=>button.phone?{content_type:'user_phone_number'}:{content_type:'text',title:button.title.slice(0,20),payload:button.title.slice(0,20)};
@@ -70,7 +72,7 @@ export default {
     if (url.pathname === '/health' && request.method === 'GET') {
       let formatVersion='pending';
       try{if(env.KNOWLEDGE)formatVersion=(await knowledgeCall(env,'format-status')).version??'pending';}catch{}
-      return Response.json({ok:true,service:'nomadic-chatbot',revision:'orders-20261222',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
+      return Response.json({ok:true,service:'nomadic-chatbot',revision:'orders-20261222b',textFormatting:formatVersion,botEnabled:env.BOT_ENABLED === 'true',adminMode:env.ADMIN_AUTH_MODE==='psid'?'psid':'facebook',configured:{verifyToken:!!env.META_VERIFY_TOKEN,appSecret:!!env.META_APP_SECRET,pageToken:!!env.META_PAGE_ACCESS_TOKEN,pageId:/^\d+$/.test(env.META_PAGE_ID ?? ''),inbox:!!env.INBOX,knowledge:!!env.KNOWLEDGE,media:!!env.MEDIA,adminLogin:!!env.META_APP_ID&&!!env.PUBLIC_ORIGIN}});
     }
     if (url.pathname !== '/webhook') return new Response('Not found', {status:404});
     if (request.method === 'GET') {
@@ -102,7 +104,7 @@ export default {
       const events = incomingMessages(body, String(env.META_PAGE_ID));
       const comments = incomingComments(body, String(env.META_PAGE_ID));
       console.log('webhook.accepted', JSON.stringify({entries:Array.isArray(body.entry)?body.entry.length:0,pageMatched:Array.isArray(body.entry)&&body.entry.some(e=>String(e.id)===String(env.META_PAGE_ID)),textMessages:events.length,comments:comments.length}));
-      if(env.KNOWLEDGE)for(const customer of humanReplies(body,String(env.META_PAGE_ID)))await knowledgeCall(env,'human-reply',{customer});
+      if(env.KNOWLEDGE)for(const reply of humanReplies(body,String(env.META_PAGE_ID)))await knowledgeCall(env,'human-reply',reply);
       for (const event of [...events,...comments]) {
         const id = env.INBOX.idFromName(`${env.META_PAGE_ID}:${event.mid}`);
         const response = await env.INBOX.get(id).fetch('https://inbox/accept',{method:'POST',body:JSON.stringify(event)});
@@ -142,7 +144,8 @@ export class MessageInbox {
         const response=await this.send(job.event.commentId?{comment_id:job.event.commentId}:{id:job.event.sender},message);
         if(response.ok){job.sentParts=i+1;await this.state.storage.put('job',job);continue;}
         let details;try{details=await response.json();}catch{}
-        console.error('messenger.delivery_failed',JSON.stringify({httpStatus:response.status,part:i,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null}));
+        console.error('messenger.delivery_failed',JSON.stringify({httpStatus:response.status,part:i,code:Number.isInteger(details?.error?.code)?details.error.code:null,subcode:Number.isInteger(details?.error?.error_subcode)?details.error.error_subcode:null,message:String(details?.error?.message??'').slice(0,300)}));
+        if(response.status===400||response.status===401||response.status===403)console.error('messenger.token_check',await permissionReport(this.env));
         // A rejected photo card must not cost the customer the text answer.
         if(optional&&response.status<500){job.sentParts=i+1;continue;}
         if(response.status>=400&&response.status<500&&![408,429].includes(response.status)){await this.notify(job);return this.finish('failed');}
