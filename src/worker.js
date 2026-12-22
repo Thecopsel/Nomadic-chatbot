@@ -177,7 +177,7 @@ export class MessageInbox {
         method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${this.env.META_PAGE_ACCESS_TOKEN}`},
         body:JSON.stringify({message:PUBLIC_REPLY}),signal:AbortSignal.timeout(15000)
       });
-      if(!response.ok)console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status}));
+      if(!response.ok){let details;try{details=await response.json();}catch{}console.error('comment.public_reply_failed',JSON.stringify({httpStatus:response.status,code:details?.error?.code??null,subcode:details?.error?.error_subcode??null,message:String(details?.error?.message??'').slice(0,300)}));}
     }catch{console.error('comment.public_reply_failed');}
   }
   send(recipient,message) {
