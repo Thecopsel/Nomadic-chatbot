@@ -2,7 +2,7 @@ import{test}from'node:test';import assert from'node:assert/strict';import fs fro
 import{resolveMultiple,resolveFaq}from'../src/answers.js';import{answerConversation}from'../src/conversation.js';
 const corpus=JSON.parse(fs.readFileSync(new URL('../data/catalog-question-variants.json',import.meta.url)));
 for(const c of corpus.evaluationCases)test('confirmed catalog wording: '+c.query,()=>assert.equal(resolveMultiple(c.query).recordId,c.expected,JSON.stringify(resolveMultiple(c.query))));
-function storage(){const m=new Map();return{get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.set(k,structuredClone(v)),setAlarm:async()=>{}};}
+function storage(){const m=new Map();return{get:async k=>structuredClone(m.get(k)),put:async(k,v)=>m.set(k,structuredClone(v)),list:async({prefix=''}={})=>new Map([...m].filter(([k])=>k.startsWith(prefix))),setAlarm:async()=>{}};}
 const event=(text,sender='one')=>({text,sender});
 test('specific models answer both price and size without mixing ranges',()=>{const r=resolveMultiple('комбо үнэ болон размер');assert.match(r.text,/218,000₮/);assert.match(r.text,/36–40/);assert(!r.text.includes('35–43'));});
 test('delivery charge is independent from production price and days',()=>{const r=resolveMultiple('балерина хүргэлтийн үнэ');assert.match(r.text,/баталгаажаагүй/);assert(!r.text.includes('218,000'));assert(!r.text.includes('3–7'));});
@@ -14,4 +14,4 @@ test('administrator can update canonical model price and preserve wording aliase
 test('policy distinguishes payment confirmation from bank and refund details',()=>{assert.match(resolveFaq('урьдчилгаа').text,/100%/);assert.match(resolveFaq('storepay').text,/боломжгүй/);assert.match(resolveFaq('хэд хоногт хийх вэ').text,/3–7/);assert.match(resolveFaq('данс').text,/баталгаажаагүй/);assert.match(resolveFaq('буцаалт').text,/баталгаажаагүй/);});
 test('centimetres do not become numeric shoe sizes',()=>{const r=resolveMultiple('оффис 26 см хэмжээ');assert(!r.text.includes('26 размер'));assert(!r.text.includes('хүрээнд орохгүй'));});
 test('model with installment question uses payment policy rather than price',()=>{const r=resolveMultiple('комбо хувааж төлж болох уу');assert.match(r.text,/100%/);assert.match(r.text,/боломжгүй/);});
-test('negative payment requests never imply that refund is guaranteed',()=>{const r=resolveMultiple('урьдчилгаа буцаах уу');assert(!r.text.includes('баталгаажна'));assert.match(r.text,/баталгаатай мэдээлэл одоогоор алга|баталгаажаагүй/);});
+test('negative payment requests never imply that refund is guaranteed',()=>{const r=resolveMultiple('урьдчилгаа буцаах уу');assert(!r.text.includes('баталгаажна'));assert.match(r.text,/ойлгосонгүй|баталгаажаагүй/);});

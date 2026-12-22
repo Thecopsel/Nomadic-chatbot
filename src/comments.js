@@ -3,7 +3,7 @@ import {catalogById,catalogModels,interestReply,resolveCatalog} from './catalog.
 import {resolveMultiple} from './answers.js';
 import {recordUnanswered} from './unanswered.js';
 import {recognizeModel} from './ai.js';
-import {converse} from './chat-ai.js';
+import {converse,prepared} from './chat-ai.js';
 import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
 
@@ -84,12 +84,14 @@ export async function commentReply(storage,env,event,custom){
    await storage.put('comment-event:'+event.commentId,{result,expires:Date.now()+2*86400000});if(repeatKey)await storage.put(repeatKey,{expires:Date.now()+REPEAT});await scheduleCleanup(storage,Date.now()+REPEAT);
    return result;
   }
-  const bare=known&&!named&&['pricing','sizing'].includes(direct.category),model=bare||looksLikeQuestion(event.text)&&!named?await modelOfPost(storage,env,event.postId):null;
   const records=[...(await storage.list({prefix:'info:',limit:201})).values()];
-  const written=await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true});
+  const about=prepared(event.text,{custom,records}),needsModel=about?.ids.some(id=>/^c-(?:price|size|fits|color|count)$/.test(id));
+  const bare=(known||needsModel)&&!named&&(needsModel||['pricing','sizing'].includes(direct.category)),model=bare||looksLikeQuestion(event.text)&&!named&&!about?.sure?await modelOfPost(storage,env,event.postId):null;
+  const talk=about&&model?prepared(event.text,{custom,records,model}):about;
+  const written=talk?.sure&&!talk.ids.some(id=>/^(?:greet|mood|thanks|bye|nice|love|joke|think|wait)$/.test(id))?{kind:'question',reply:talk.text,unsure:talk.unsure}:await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true,hints:talk?[talk.text]:[]})??(talk?.usable&&(known||looksLikeQuestion(event.text))?{kind:'question',reply:talk.text,unsure:talk.unsure}:null);
   // Only a known author gets a public thank-you: the Page's own comments must never start a loop.
   if(written?.kind==='praise')result=event.author&&!written.unsure&&!/\d/.test(written.reply)?{text:'',publicText:written.reply.slice(0,300)}:none;
-  else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:PUBLIC_REPLY};
+  else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply.replace(/^Сайн байна уу[!,.?]?\s*/,'')}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:PUBLIC_REPLY};
   else if(!written&&known)result=privately(bare&&model?resolveCatalog(model.name,custom,model.id):direct);
   if(written?.kind==='question'?written.unsure:!known&&!written&&event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
  }

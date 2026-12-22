@@ -3,7 +3,7 @@ import knowledge from '../data/felt-footwear-knowledge.json' with {type:'json'};
 import aliases from '../data/search-aliases.json' with {type:'json'};
 import {normalize,fold,tokens,similarity} from './language.js';
 export {normalize} from './language.js';
-export const fallback='Энэ асуултад баталгаатай мэдээлэл одоогоор алга. Nomadicstep-ийн ажилтантай 9152 0402 дугаараар холбогдож тодруулаарай.';
+export const fallback='Уучлаарай, асуултыг тань бүрэн ойлгосонгүй. Арай өөрөөр, жаахан дэлгэрүүлээд бичээч. Загвар, үнэ, размер, захиалга, арчилгааг шууд хэлж өгнө. Яаралтай бол 9152 0402.';
 const generic=new Set(['gutal','gutliin','esgii','tanai','balerina','huh','nogon','bor','ulbar','har','tsagan','zagvar','zagvariin','buteegdehuun','delguur'].map(fold));
 function lookupTokens(text){return tokens(text).filter(t=>!generic.has(t)&&!['gutal','balerina','esgi'].some(g=>similarity(t,g)>=.84));}
 const baseIdentities=new Map();

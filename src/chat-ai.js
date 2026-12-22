@@ -8,6 +8,8 @@ import {allowed,run} from './ai.js';
 import {socialReply} from './dialogue.js';
 import {sha256} from './variants.js';
 import {scheduleCleanup} from './maintenance.js';
+import {figures} from './figures.js';
+import {talkReply} from './talk.js';
 
 const WRITER='@cf/google/gemma-4-26b-a4b-it';
 
@@ -18,16 +20,16 @@ const money=n=>n.toLocaleString('en-US')+'₮';
 // Topics the owner has not confirmed. The bot may talk about them only while sending the customer to staff,
 // until an administrator's own answer (/tohirgoo, /medeelel) covers the topic.
 export const UNCONFIRMED=[
- {topic:'хүргэлтийн үнэ, бүс, хугацаа, орон нутаг, гадаад',said:/хүргэ|хүргүүл|унаанд|унаагаар|шуудан|орон нутаг|илгээж өг/i,known:/hurg|oron nutag|unaa|shudan/},
- {topic:'дэлгүүрийн ажлын цаг, амралтын өдөр',said:/цагаас|цаг хүртэл|цагийн хуваарь|ажлын цаг|өдөр бүр|ням гар|бямба|амралтын өдөр/i,known:/tsag/},
- {topic:'банкны данс, картаар төлөх, QPay',said:/данс|карт|qpay|кьюпэй|бэлнээр/i,known:/dans|kart|qpay|belner/},
- {topic:'солих, буцаах, баталгаат хугацаа, засвар',said:/солиулж|сольж|солих|солино|буцаа|баталгаат|баталгаатай|баталгааны|засаж|засвар/i,known:/soli|butsa|batalga|zasvar|zasa/},
- {topic:'хямдрал, урамшуулал, бөөний үнэ, НӨАТ-ын баримт',said:/хямдр|урамшуул|бөөний|нөат|баримт|үнэгүй|бэлэгтэй/i,known:/hyamdr|uramshul|bon|noat|barimt|unegui/},
- {topic:'бэлэн бараа, үлдэгдэл',said:/бэлэн (?:бий|байгаа|байна|гутал|бараа|хос)|үлдэгдэл|нөөцөд|яг одоо (?:бий|байгаа)/i,known:/belen|uldegdel|noots/},
- {topic:'улны материал, ус нэвтрэх, халтирах, гадаа болон өвөл өмсөх, жин, зузаан, доторлогоо',said:/улны|(?:^|[^\p{L}])ул(?:тай| нь)?(?=[^\p{L}]|$)|резин|арьсан|силикон|ус нэвт|усны хамг|нэвтрэхгүй|халтир|гадаа|доторлогоо|хүйтэнд/iu,known:/(?:^| )ul(?: |n|t|$)|rezin|aris|nevtr|haltir|gada|dotorlog|dulan/},
- {topic:'хүүхдийн болон тусгай хэмжээ, нэр болон лого хийх, яаралтай захиалга',said:/хүүхдийн (?:гутал|размер|хэмжээ|загвар)|лого|нэр (?:бич|оёж|хатга)|яаралтай хий|тусгай хэмж/i,known:/huhd|logo|ner bich|yaralta|tusgai/},
- {topic:'харшил, ортопед, эмчилгээ',said:/харшил|ортопед|эмчил|өвчин|эрүүл мэнд/i,known:/harshil|ortoped|emchil/},
- {topic:'тодорхой өнгө байгаа эсэх',said:/(?:хар|цагаан|улаан|хөх|ногоон|шар|бор|хүрэн|саарал|ягаан|цэнхэр|нил)(?: өнгө\S*)? (?:нь )?(?:бий|байгаа|байна|байдаг)/i,known:/ongo/}
+ {id:'delivery',topic:'хүргэлтийн үнэ, бүс, хугацаа, орон нутаг, гадаад',said:/хүргэ|хүргүүл|унаанд|унаагаар|шуудан|орон нутаг|илгээж өг/i,known:/hurg|oron nutag|unaa|shudan/},
+ {id:'hours',topic:'дэлгүүрийн ажлын цаг, амралтын өдөр',said:/цагаас|цаг хүртэл|цагийн хуваарь|ажлын цаг|өдөр бүр|ням гар|бямба|амралтын өдөр/i,known:/tsag/},
+ {id:'payment',topic:'банкны данс, картаар төлөх, QPay',said:/данс|карт|qpay|кьюпэй|бэлнээр/i,known:/dans|kart|qpay|belner/},
+ {id:'returns',topic:'солих, буцаах, баталгаат хугацаа, засвар',said:/солиулж|сольж|солих|солино|буцаа|баталгаат|баталгаатай|баталгааны|засаж|засвар/i,known:/soli|butsa|batalga|zasvar|zasa/},
+ {id:'offers',topic:'хямдрал, урамшуулал, бөөний үнэ, НӨАТ-ын баримт',said:/хямдр|урамшуул|бөөний|нөат|баримт|үнэгүй|бэлэгтэй/i,known:/hyamdr|uramshul|bon|noat|barimt|unegui/},
+ {id:'stock',topic:'бэлэн бараа, үлдэгдэл',said:/бэлэн (?:бий|байгаа|байна|гутал|бараа|хос)|үлдэгдэл|нөөцөд|яг одоо (?:бий|байгаа)/i,known:/belen|uldegdel|noots/},
+ {id:'sole',topic:'улны материал, ус нэвтрэх, халтирах, гадаа болон өвөл өмсөх, жин, зузаан, доторлогоо',said:/улны|(?:^|[^\p{L}])ул(?:тай| нь)?(?=[^\p{L}]|$)|резин|арьсан|силикон|ус нэвт|усны хамг|нэвтрэхгүй|халтир|гадаа|доторлогоо|хүйтэнд/iu,known:/(?:^| )ul(?: |n|t|$)|rezin|aris|nevtr|haltir|gada|dotorlog|dulan/},
+ {id:'custom',topic:'хүүхдийн болон тусгай хэмжээ, нэр болон лого хийх, яаралтай захиалга',said:/хүүхдийн (?:гутал|размер|хэмжээ|загвар)|лого|нэр (?:бич|оёж|хатга)|яаралтай хий|тусгай хэмж/i,known:/huhd|logo|ner bich|yaralta|tusgai/},
+ {id:'health',topic:'харшил, ортопед, эмчилгээ',said:/харшил|ортопед|эмчил|өвчин|эрүүл мэнд/i,known:/harshil|ortoped|emchil/},
+ {id:'color',topic:'тодорхой өнгө байгаа эсэх',said:/(?:хар|цагаан|улаан|хөх|ногоон|шар|бор|хүрэн|саарал|ягаан|цэнхэр|нил)(?: өнгө\S*)? (?:нь )?(?:бий|байгаа|байна|байдаг)/i,known:/ongo/}
 ];
 
 // Facts only some questions need. They travel with the message, so the fixed instructions stay short and cacheable.
@@ -55,6 +57,22 @@ export function shopFacts(text,custom=[],records=[]){
  const q=fold(text),extras=EXTRAS.filter(e=>e.when.test(q)).map(e=>e.fact);
  return {text:lines.join('\n'),extras,open:openTopics(own.join('\n'))};
 }
+/**
+ * The shop's prepared answer for a message, or null when the owner's own answer or listing covers it.
+ * This runs before AI: a message that is fully understood here costs nothing.
+ */
+export function prepared(text,{custom=[],records=[],model=null,turns=[]}={}){
+ if((rankFaq(text,custom).find(r=>r.record.custom)?.score??0)>.6)return null;
+ const listed=rankInformation(text,records)[0];
+ if(listed&&(listed.exact||!catalogModels(listed.record.title).length))return null;
+ const own=[...custom.map(r=>`${r.question} ${r.answer}`),...records.map(r=>`${r.title} ${r.description}`)].join('\n');
+ const pictured=catalog.models.filter(m=>(!model||m.id===model.id)&&records.some(r=>r.imageUrl&&catalogModels(r.title).some(x=>x.id===m.id)));
+ const talk=talkReply(text,{custom,open:new Set(openTopics(own).map(t=>t.id)),pictured,model,avoid:turns.map(t=>t.replied),pick:turns.length});
+ // Several listings of one model: the customer picks which photo to see.
+ if(talk?.photo&&talk.model&&records.filter(r=>catalogModels(r.title).some(m=>m.id===talk.model)).length>1)return null;
+ return talk;
+}
+export async function recentTurns(storage,who){const row=await storage.get('chat:'+who);return row?.expires>Date.now()?row.turns:[];}
 const openTopics=own=>{const q=fold(own);return UNCONFIRMED.filter(t=>!t.known.test(q));};
 
 // Tone samples. They contain only confirmed facts, and show how to say "I don't know" like a person.
@@ -82,22 +100,18 @@ ${EXAMPLES.map(([q,a])=>`${q} → ${a}`).join('\n')}
 Зөвхөн ийм JSON буцаа: {"meaning":"үйлчлүүлэгчийн хэлснийг зөв кириллээр",${comment?'"kind":"question" (асуулт, сонирхол, гомдол) эсвэл "praise" (магтаал, талархал) эсвэл "other" (найзаа дуудсан, хамаагүй зүйл)':'"staff":true (зөвхөн хүн, ажилтантай ярихыг өөрөө шууд хүссэн бол) эсвэл false'},"reply":"хариулт"}`;
 }
 
-const thousands=(n,word)=>word?n*1000:n;
 /** Arithmetic the model gets wrong is worked out here and handed to it as a fact. */
 export function calculations(text,custom=[]){
- const q=String(text).toLowerCase().replace(/(\d)[ ,.](?=\d{3}(?!\d))/g,'$1'),lines=[];
+ const {budget,size,count}=figures(text),lines=[];
  const models=catalog.models.map(m=>({...m,price:effectivePrice(m.id,custom)})),priced=models.every(m=>m.price);
- const budget=[...q.matchAll(/(\d{2,7})\s*-?(мян|мнг|myan|myn|mng|m[yi]?ang|k(?![a-zа-я])|к(?![a-zа-я]))?/g)].map(m=>thousands(Number(m[1]),m[2])).find(n=>n>=50000&&n<=3000000);
  if(budget&&priced){
   const fit=models.filter(m=>m.price<=budget);
   lines.push(fit.length?`${money(budget)}-д багтах загвар: ${fit.map(m=>`${m.name} ${money(m.price)}`).join('; ')}.${fit.length<models.length?' Бусад нь багтахгүй.':''}`:`${money(budget)}-д багтах загвар алга. Хамгийн хямд нь ${money(Math.min(...models.map(m=>m.price)))}.`);
  }
- const size=[...q.matchAll(/(?<![\d.,])(\d{2})(?![\d%])/g)].map(m=>Number(m[1])).find(n=>n>=30&&n<=50);
- if(size&&!/см|sm|cm|нас|nas/.test(q)){
+ if(size&&size>=30){
   const fit=models.filter(m=>size>=m.sizeMin&&size<=m.sizeMax);
   lines.push(fit.length?`${size} размерт хийдэг загвар: ${fit.length===models.length?'бүгд':fit.map(m=>m.name).join('; ')}.`:`${size} размер бүртгэлтэй загваруудын аль нь ч биш.`);
  }
- const count=Number(q.match(/(?<!\d)([2-9]|10)\s*(?:хос|ш(?:ирхэг)?(?![а-я])|hos|sh(?:irheg)?(?![a-z])|гутал|gutal|ii?g(?![a-z])|ийг(?![а-я]))/)?.[1]);
  if(count&&priced)lines.push(`${count} хосын нийт үнэ: ${models.map(m=>`${m.name} ${money(m.price*count)}`).join('; ')}.`);
  return lines.join('\n');
 }
@@ -142,10 +156,11 @@ export function parseReply(content){
 }
 const clean=text=>text.replace(/\*\*|__|`/g,'').replace(/\s*—\s*/g,', ').trim();
 /** Writes one natural reply. Returns null when AI is unavailable or its text fails the checks; the stored answers are used then. */
-export async function converse(storage,env,who,text,{custom=[],records=[],model=null,comment=false,onStart}={}){
+export async function converse(storage,env,who,text,{custom=[],records=[],model=null,comment=false,hints=[],onStart}={}){
  if(!env.AI||!/\p{L}{2}/u.test(text)||text.length>800)return null;
- const history=comment?null:await storage.get('chat:'+who),turns=history?.expires>Date.now()?history.turns:[];
+ const turns=comment?[]:await recentTurns(storage,who);
  const facts=shopFacts(text,custom,records),sums=calculations(text,custom);
+ if(hints.length)facts.extras=hints.map(h=>h.replace(/\s+/g,' ').slice(0,450));
  const notes=[...facts.extras.map(f=>'Мэдээлэл: '+f),sums&&'Мэдээлэл: '+sums,model&&(comment?'Постын загвар: ':'Ярьж байгаа загвар: ')+model.name].filter(Boolean).map(n=>`\n[${n}]`).join('');
  const system=systemPrompt(facts,{comment}),safe=mask(text);
  // The same first question from another customer gets the same checked answer. Any change in facts changes the key.
