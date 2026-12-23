@@ -3,7 +3,7 @@ import {fold,tokens} from './language.js';
 import {resolveMultiple} from './answers.js';
 import {scheduleCleanup} from './maintenance.js';
 import {rankInformation,facetWords} from './information.js';
-import {socialReply} from './dialogue.js';
+import {clarify,socialReply} from './dialogue.js';
 import {converse,prepared,recentTurns} from './chat-ai.js';
 import {recordUnanswered} from './unanswered.js';
 import {catalogById,modelCards} from './catalog.js';
@@ -18,7 +18,7 @@ function facetReply(record,faq){
  if(lines.length)return {text:record.title+'\n'+lines.join('\n')};
  return {text:record.title+' — энэ үзүүлэлт тусад нь баталгаажаагүй. Ажилтнаас 9152 0402 дугаараар лавлаарай.'};
 }
-// settled: the stored answer is complete as it is. Everything else is written by AI when it is available.
+// settled: the stored answer is complete as it is and goes before a prepared one.
 async function storedAnswer(storage,event,custom,records){
  const now=Date.now(),key='context:'+event.sender,stored=await storage.get(key);
  const context=stored?.expires>now?stored:null;
@@ -56,25 +56,32 @@ async function storedAnswer(storage,event,custom,records){
  if(!selected&&catalogFollow){await remember({catalogModel:catalogFollow.catalogModel});return {...catalogFollow,settled:plain(text,catalogFollow)};}
  return {text:faq.text,kind:faq.kind,settled:plain(text,faq)};
 }
-// A short question with a confirmed answer needs no AI: "балерина үнэ", "хаяг".
+// A short question with a confirmed answer: "балерина үнэ", "хаяг".
 const plain=(text,reply)=>reply.kind==='answer'&&fold(text).split(' ').length<=3&&!/баталгаажаагүй|ажилтн|лавла/i.test(reply.text);
 export async function answerConversation(storage,event,custom,records,env={},onStart){
  const key='context:'+event.sender,before=await storage.get(key),context=before?.expires>Date.now()?before:null;
  const text=event.text,social=socialReply(text,context),selected=records.find(r=>r.id===context?.selected),model=catalogById(context?.catalogModel);
  const keep=async(modelId)=>{const {choices,...kept}=context??{};await storage.put(key,{...kept,...(modelId?{catalogModel:modelId,selected:undefined}:{}),expires:Date.now()+TTL});await scheduleCleanup(storage,Date.now()+TTL);};
+ const turns=await recentTurns(storage,event.sender);
  // A number picks from the list just shown, and an open listing keeps its own follow-ups.
- const talk=/^[1-8]$/.test(fold(text))||selected||social&&!['greeting','thanks','bye'].includes(social.group)?null:prepared(text,{custom,records,model,turns:await recentTurns(storage,event.sender)});
+ const talk=/^[1-8]$/.test(fold(text))||selected||social&&!['greeting','thanks','bye'].includes(social.group)?null:prepared(text,{custom,records,model,turns});
  const say=async()=>{
   await keep(talk.model);
   if(talk.unsure)await recordUnanswered(storage,text);
   const shown=talk.photo?modelCards(records,custom).filter(c=>!talk.model||c.title===catalogById(talk.model).name):[];
   return {text:talk.text,preserveDetails:true,...(shown.length?{cards:shown}:{}),...(talk.unsure?{quickReplies:[{title:STAFF_BUTTON}]}:social?.quickReplies?{quickReplies:social.quickReplies}:{})};
  };
- if(talk?.sure)return say();
+ if(talk?.sure)return talk.ids.includes('callstaff')?{staff:true}:say();
  const {settled,...stored}=await storedAnswer(storage,event,custom,records);
  if(settled)return stored;
+ // AI is the last resort: anything the shop's own knowledge can answer, even roughly, is answered from it.
+ if(talk?.usable)return say();
+ if(stored.kind!=='unknown'&&stored.kind!=='clarify')return stored;
+ if(talk?.guess)return say();
+ if(fold(text).split(' ').length<=2){await recordUnanswered(storage,text);return stored.kind==='clarify'?stored:clarify(turns.length);}
+ console.log('ai.needed',JSON.stringify({found:talk?.ids??[],unknown:talk?.unknown.length??null,left:talk?.left??[]}));
  const written=await converse(storage,env,event.sender,event.text,{custom,records,model:selected?{name:selected.title}:model,hints:talk?[talk.text]:[],onStart});
- if(!written)return talk?.usable?say():stored;
+ if(!written){await recordUnanswered(storage,text);return stored.kind==='clarify'?stored:clarify(turns.length);}
  if(written.staff)return {staff:true};
  // The list the stored answer would have shown was never sent, so its numbers must not be remembered.
  await keep(written.model?.id);

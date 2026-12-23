@@ -233,7 +233,7 @@ export class KnowledgeBase {
  async alarm(){
   const s=this.state.storage,now=Date.now();
   // Prune ephemeral login state and expired user tokens; retain FAQ indefinitely.
-  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','ai-use:','chat:','said:','post-model:','miss:','comment-event:','commented:','replied:']){
+  for(const prefix of ['ticket:','oauth:','session:','admin:','command:','pending-info:','info-event:','context:','manage-event:','reply-detail:','order-draft:','order-event:','human:','asked:','ai-use:','chat:','said:','post-model:','seen-photo:','miss:','comment-event:','commented:','replied:']){
    let startAfter;
    do{const rows=await s.list({prefix,limit:500,...(startAfter?{startAfter}:{})});if(!rows.size)break;for(const [key,value]of rows){if(value.expires<=now)await s.delete(key);}startAfter=rows.size===500?[...rows.keys()].at(-1):undefined;}while(startAfter);
   }

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {KnowledgeBase} from '../src/admin.js';
 import {calculations,problemWith,shopFacts} from '../src/chat-ai.js';
-import {imageRequest} from '../src/ai.js';
+import {imageRequest,resting,wake} from '../src/ai.js';
 
 function state(){
  const data=new Map();
@@ -14,7 +14,7 @@ const pick=(choice,p=.95)=>({answers:{pick:{choice,probabilities:{[choice]:p}}}}
 /** read: what the first model answers; judged: what the second one chooses. */
 function bot({read,judged,error}={}){
  const s=state(),calls=[];
- const AI={run:async(model,input)=>{calls.push({model,input});if(error)throw new Error('3040: capacity');return model.includes('gemma')?{choices:[{message:{content:read}}]}:judged;}};
+ const AI={run:async(model,input)=>{calls.push({model,input});if(error)throw new Error(error===true?'3040: capacity':error);return model.includes('gemma')?{choices:[{message:{content:read}}]}:judged;}};
  const kb=new KnowledgeBase(s,{META_PAGE_ID:'456',META_GRAPH_VERSION:'v25.0',ADMIN_AUTH_MODE:'psid',ADMIN_PSIDS:'900',META_PAGE_ACCESS_TOKEN:'t',AI});let n=0;
  const act=body=>kb.fetch(new Request('https://k',{method:'POST',body:JSON.stringify(body)})).then(r=>r.json());
  return {s,calls,say:(text,more={})=>act({action:'reply',event:{sender:'123',text,mid:'m'+(++n),timestamp:Date.now(),...more}}),comment:(text,more={})=>act({action:'comment-reply',event:{author:'5',commentId:'c'+(++n),postId:'456_1',text,timestamp:Date.now(),...more}})};
@@ -27,17 +27,17 @@ const json=(reply,more={})=>JSON.stringify({meaning:'асуулт',staff:false,r
 const flat=async()=>Response.json({});
 test('a free question gets the written reply, with history and without phone numbers',()=>withFetch(flat,async()=>{
  const {say,calls}=bot({read:'```json\n'+json('Ээж тань хэдэн размер өмсдөг вэ?')+'\n```'});
- assert.equal((await say('naiz ohin mini uurlachihsan evleruuleh heregtei bna 99112233')).text,'Ээж тань хэдэн размер өмсдөг вэ?');
- await say('mungu bagatai l baina daa odoohondoo');
+ assert.equal((await say('manai muur nohoi hoyr zodoldood baina 99112233')).text,'Ээж тань хэдэн размер өмсдөг вэ?');
+ await say('tegeed muur mini modond garchihaad buuhgui bna');
  assert.doesNotMatch(JSON.stringify(calls),/99112233/);
- const {messages}=calls.at(-1).input;assert.equal(messages.length,4);assert.match(messages[1].content,/evleruuleh/);assert.match(messages[2].content,/Ээж тань/);
+ const {messages}=calls.at(-1).input;assert.equal(messages.length,4);assert.match(messages[1].content,/zodoldood/);assert.match(messages[2].content,/Ээж тань/);
 }));
 test('a wrong reply is rewritten once, then the stored answer is used',()=>withFetch(flat,async()=>{
  const {say,calls,s}=bot({read:json('Балерина 99,000₮.')});
- const reply=await say('tolgoi ergeed baina tuslaach yaanaa');
- assert.doesNotMatch(reply.text,/99,000/);assert.match(reply.text,/9152 0402/);assert.equal(calls.length,2);
+ const reply=await say('manai muur nohoi hoyr zodoldood baina');
+ assert.doesNotMatch(reply.text,/99,000/);assert(reply.quickReplies.some(q=>q.title==='Ажилтантай холбогдох'));assert.equal(calls.length,2);
  assert.equal([...s.storage.data.keys()].filter(k=>k.startsWith('miss:')).length,1);
- for(const config of [{read:'not json'},{error:true}])assert.match((await bot(config).say('tolgoi ergeed baina tuslaach yaanaa')).text,/9152 0402/);
+ for(const config of [{read:'not json'},{error:true}])assert((await bot(config).say('manai muur nohoi hoyr zodoldood baina')).quickReplies.length);
 }));
 test('an unconfirmed topic offers staff and is recorded; asking for a person hands over',()=>withFetch(flat,async()=>{
  const open=bot({read:json('Дархан руу явуулах эсэхийг яг таг хэлж чадахгүй нь.')});
@@ -46,15 +46,23 @@ test('an unconfirmed topic offers staff and is recorded; asking for a person han
  const staff=bot({read:json('За',{staff:true})});const reply=await staff.say('naad hunee duudaad ogooch dee');
  assert.match(reply.text,/ажилтан энэ чатаар/);assert.deepEqual(reply.notify.to,['900']);assert.equal((await staff.say('baina uu')).text,'');
 }));
-test('short confirmed questions cost no AI call and one sender has a daily limit',()=>withFetch(flat,async()=>{
+test('short confirmed questions cost no AI call; one sender and the whole shop have a daily limit',()=>withFetch(flat,async()=>{
  const known=bot({read:json('x')});for(const q of ['Үнэ хэд вэ?','balerina une','Сайн байна уу','1'])await known.say(q);assert.equal(known.calls.length,0);
- const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('manai muur nohoi hoyr zodoldood baina');assert.equal(calls.length,60);
+ const {say,calls}=bot({read:json('За, сайн байна.')});for(let i=0;i<65;i++)await say('manai muur nohoi hoyr zodoldood baina');assert.equal(calls.length,10);
+ for(let i=0;i<70;i++)await say('manai muur nohoi hoyr zodoldood baina '+'a'.repeat(i%7+3)+i,{sender:'s'+i});assert.equal(calls.length,60);
 }));
 test('the same first question is answered once for everyone, until the facts change',()=>withFetch(flat,async()=>{
- const {say,calls,s}=bot({read:json('Ээж тань хэдэн размер өмсдөг вэ?')});const q='naiz ohin mini uurlachihsan evleruuleh heregtei bna';
+ const {say,calls,s}=bot({read:json('Ээж тань хэдэн размер өмсдөг вэ?')});const q='manai muur nohoi hoyr zodoldood baina';
  for(const sender of ['1','2','3'])assert.match((await say(q,{sender})).text,/Ээж тань/);assert.equal(calls.length,1);
  await say(q,{sender:'3'});assert.equal(calls.length,2); // Now there is a conversation behind it.
  await s.storage.put('faq:x',{question:'Зогсоолтой юу?',answer:'Зогсоолтой.'});await say(q,{sender:'4'});assert.equal(calls.length,3);
+}));
+test('after the free quota ends AI is not called again until it is renewed',()=>withFetch(flat,async()=>{
+ const b=bot({error:'4006: you have used up your daily free allocation'});
+ try{for(const i of [1,2,3]){const r=await b.say('manai muur nohoi hoyr zodoldood baina',{sender:'s'+i});assert(r.quickReplies.length);}assert.equal(b.calls.length,1);assert(resting());}finally{wake();}
+}));
+test('a photo already recognised is not looked at again',()=>withFetch(async()=>jpeg(),async()=>{
+ const b=bot({judged:pick('balerina')});for(const sender of ['1','2'])assert.match((await b.say('',{...photo,sender})).text,/Балерина/);assert.equal(b.calls.length,1);
 }));
 test('care and measuring facts are added only when the message is about them',()=>{
  assert.equal(shopFacts('darhan ruu yavuulah uu').extras.length,0);assert.match(shopFacts('yaj ugaah ve').extras[0],/сойз/);assert.match(shopFacts('hol mini 24.5sm').extras[0],/хэмж/);
@@ -107,8 +115,7 @@ test('comments: questions go to Messenger, praise is thanked publicly, tags stay
  const plain=bot({read:json('x',{kind:'praise'})});
  assert.match((await plain.comment('goy yum aa')).publicText,/аярлалаа/);assert.equal((await plain.comment('saihan gutal ve',{author:undefined})).publicText,undefined);
  assert.deepEqual(await plain.comment('Bold Bat'),{text:''});assert.equal(plain.calls.length,0);
- const praised=bot({read:json('Баярлалаа!',{kind:'praise'})});
- assert.deepEqual(await praised.comment('eejdee avch ogson ih taalagdsan'),{text:'',publicText:'Баярлалаа!'});
+ assert.match((await plain.comment('eejdee avch ogson ih taalagdsan')).publicText,/аярлалаа/);assert.equal(plain.calls.length,0);
  assert.deepEqual(await bot({read:json('',{kind:'other'})}).comment('Bold naash ir'),{text:''});
  assert.deepEqual(await bot({error:true}).comment('odoo ch yah ve dee hoorhii'),{text:''});
  assert.match((await bot({error:true}).comment('balerina hed ve')).text,/218,000/);

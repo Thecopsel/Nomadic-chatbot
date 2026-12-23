@@ -12,6 +12,9 @@ const groups={
  identity:['Чи хүн үү','Чи бот уу','Хүн үү','Бот уу','chi hun uu','chi bot uu'],
  reference:['Энэ','Тэр','Энэ нь','Тэр нь']
 };
+const NOT_CLEAR=['Яг юуг асууснаа арай өөрөөр бичээд өгөөч, би буруу ойлгочихвий. Доорхоос сонгож ч болно.','Уучлаарай, санааг тань бүрэн барьсангүй. Загвар, үнэ, размер, хүргэлтийн аль нь сонирхолтой байна вэ?','Би гутлынхаа талаар л сайн мэднэ дээ. Юу мэдмээр байгаагаа нэг өгүүлбэрээр бичээрэй, эсвэл доорхоос сонгоорой.'];
+/** Asks again like a person would, with the usual topics one tap away. */
+export const clarify=(pick=0)=>({text:NOT_CLEAR[pick%NOT_CLEAR.length],preserveDetails:true,quickReplies:['Загвар, үнэ, размер','Захиалга өгөх','Хаяг хаана вэ?','Ажилтантай холбогдох'].map(title=>({title}))});
 const sets=Object.fromEntries(Object.entries(groups).map(([key,values])=>[key,new Set(values.map(fold))]));
 export const isStaffRequest=text=>sets.human.has(fold(text));
 export function socialReply(text,context){
