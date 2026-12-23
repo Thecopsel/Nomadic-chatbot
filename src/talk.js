@@ -47,6 +47,8 @@ const COMPUTED={
   return fit.length===models.length?[`${size} размерт дөрвөн загвар бүгд бий:\n${list(fit)}\nАль нь таалагдаж байна?`]
    :fit.length?[`${size} размерт ийм загвар байна:\n${list(fit)}\nАль нь таалагдаж байна?`]:[other(models,size)];
  },
+ // Two or more sizes in one message: “37, 42 байна уу”.
+ pair:({models,model,sizes})=>[sizes.slice(0,4).map(size=>{const fit=(model?[model]:models).filter(m=>size>=m.sizeMin&&size<=m.sizeMax);return `${size} размер: ${fit.length===4?'дөрвөн загвар бүгд бий':fit.length?fit.map(short).join(', '):'бүртгэлтэй загварт алга'}.`;}).join('\n')+'\nАль загвар нь таалагдаж байна?'],
  overview:({models,model})=>model?COMPUTED.price({models,model,named:[]}):[`${models.map(m=>`${short(m)}: ${money(m.price)}, размер ${range(m)}`).join('\n')}\nТа хэдэн размер өмсдөг вэ?`],
  budget:({models,budget})=>{
   const fit=models.filter(m=>m.price<=budget);
@@ -72,8 +74,9 @@ function other(models,size){
 // Ideas too general to trust when the rest of the message was not understood.
 const VAGUE=new Set(['fast','days','stock','color','nice','think','hours','big','small','outdoor','home','order','ready','child','info','other','real','budget','sizenum']);
 // Plain facts read well one after the other. Any other mix of topics needs a reply of its own.
-const PAIRS=new Set(['c-price','c-size','c-fits','c-count','c-color','c-photo','c-detail','address','phone','hours','lead','delivery','delivery-price','rural','account','pay','material','hand','warranty','swap','back','wash','winter','summer','sole','stock','expensive','lace','child','elder','wide']);
+const PAIRS=new Set(['c-price','c-size','c-fits','c-count','c-pair','c-color','c-photo','c-detail','address','phone','hours','lead','delivery','delivery-price','rural','account','pay','material','hand','warranty','swap','back','wash','winter','summer','sole','stock','expensive','lace','child','elder','wide']);
 const RULES=[
+ ['pair','sizenum'],['pair','sizenum count'],['pair','sizenum price'],['pair','sizenum count order'],['pair','sizenum order'],['pair','sizenum between'],['pair','sizenum size'],['pair','sizenum stock'],
  ['photo','photo'],['photo','photo model'],['photo','photo give'],['photo','photo color'],
  ['price','price'],['price','hed'],['price','price model'],['price','hed model'],['price','price hed'],
  ['fits','sizenum'],['fits','sizenum size'],['fits','sizenum order'],['fits','sizenum child'],['fits','sizenum men'],['fits','sizenum women'],['fits','sizenum price'],['fits','sizenum stock'],
@@ -100,9 +103,9 @@ export function talkReply(text,{custom=[],open=new Set(),replaced=new Set(),pict
  // A wish to buy, or a model name, is only the setting when something else is asked.
  const known=n.size||n.budget,main=hard.filter(c=>!(known&&['gift','men','women','elder','couple'].includes(c))&&!['order','greet','info','real','home','thanks'].includes(c)),rest=new Set(main.length?main:hard.length>1?hard.filter(c=>c!=='greet'):hard);
  const models=priced(custom),target=named.length===1?catalogById(named[0]):named.length?null:model;
- const facts={models,model:target&&models?models.find(m=>m.id===target.id):null,named:models?models.filter(m=>named.includes(m.id)):[],size:n.size,budget:n.budget,count:n.count,pictured,color:COLORS.find(([k])=>new RegExp(` ${k}(?: |$)`).test(seen.key))?.[1]};
+ const facts={models,model:target&&models?models.find(m=>m.id===target.id):null,named:models?models.filter(m=>named.includes(m.id)):[],size:n.size,sizes:n.sizes,budget:n.budget,count:n.count,pictured,color:COLORS.find(([k])=>new RegExp(` ${k}(?: |$)`).test(seen.key))?.[1]};
  const answerOf=intent=>{
-  if(intent.compute){if(!models||(intent.compute==='detail'&&!facts.model)||(intent.compute==='fits'&&!n.size))return null;return COMPUTED[intent.compute](facts);}
+  if(intent.compute){if(!models||(intent.compute==='detail'&&!facts.model)||(intent.compute==='fits'&&(!n.size||n.sizes.length>1))||(intent.compute==='pair'&&n.sizes.length<2))return null;return COMPUTED[intent.compute](facts);}
   if(intent.topic&&!open.has(intent.topic))return null; // The owner has since given a real answer.
   if(replaced.has(intent.fact))return null;
   const answers=intent.answers.map(a=>fill(a,custom)).filter(Boolean);return answers.length?answers:null;
@@ -131,7 +134,10 @@ export function talkReply(text,{custom=[],open=new Set(),replaced=new Set(),pict
  // Only the last part keeps its closing question, and the phone number is said once.
  const joined=parts.map((p,i)=>i<parts.length-1?p.replace(/\s*[^.!?\n]*\?$/u,'')||p:p).join('\n\n');
  const words=seen.unknown.length,answered=rest.size-left.size,clear=[...rest].some(c=>!left.has(c)&&!VAGUE.has(c));
+ const negative=seen.unknown.some(w=>/chih|(?:lah|leh|h|d|s)gui/.test(w));
  return {text:found.has('greet')&&rest.size&&!rest.has('greet')&&!/^Сайн байна уу/.test(joined)?'Сайн байна уу! '+joined:joined,ids:chosen.map(c=>c.intent.id),model:facts.model?.id??null,photo:chosen.some(c=>c.intent.compute==='photo'),
-  unsure:chosen.some(c=>c.intent.topic),sure:!left.size&&(chosen.length===1||chosen.length===2&&chosen.every(c=>PAIRS.has(c.intent.id)))&&n.sizes.length<2&&(!words||words===1&&(answered>=2||clear)&&!/chih|(?:lah|leh|h|d|s)gui/.test(seen.unknown[0])),
-  usable:words<=2&&clear,unknown:seen.unknown,left:[...left]};
+  unsure:chosen.some(c=>c.intent.topic),sure:!left.size&&(chosen.length===1||chosen.length===2&&chosen.every(c=>PAIRS.has(c.intent.id)))&&(n.sizes.length<2||chosen.some(c=>c.intent.compute==='pair'))&&(!words||words===1&&(answered>=2||clear)&&!negative),
+  usable:words<=2&&clear&&!negative,
+  // Close enough to answer when nothing better is known; asking AI costs more than it adds.
+  guess:!negative&&words<=1&&answered>0,unknown:seen.unknown,left:[...left]};
 }

@@ -2,7 +2,7 @@ import store from '../data/store.json' with {type:'json'};
 import {catalogById,catalogModels,interestReply,resolveCatalog} from './catalog.js';
 import {resolveMultiple} from './answers.js';
 import {recordUnanswered} from './unanswered.js';
-import {recognizeModel} from './ai.js';
+import {nextReset,recognizeModel,resting} from './ai.js';
 import {converse,prepared} from './chat-ai.js';
 import {scheduleCleanup} from './maintenance.js';
 import {fold} from './language.js';
@@ -67,12 +67,12 @@ export async function fetchPost(env,postId){
  }catch{console.error('comment.post_unavailable');}
  return null;
 }
-/** A popular post gets many comments, so its photo is looked at once a day. */
+/** A popular post gets many comments, so its photo is looked at once; an unclear one again the next day. */
 async function postModel(storage,env,postId,picture){
  const key='post-model:'+postId,known=await storage.get(key);
  if(known?.expires>Date.now())return catalogById(known.id);
  const model=(await recognizeModel(storage,env,'post:'+postId,picture,[...(await storage.list({prefix:'info:',limit:201})).values()]))?.model??null;
- await storage.put(key,{id:model?.id??null,expires:Date.now()+86400000});
+ await storage.put(key,{id:model?.id??null,expires:model?Date.now()+30*86400000:resting()?nextReset():Date.now()+86400000});
  return model;
 }
 /** The one model a post is about, from its caption or, when that names none, from its photo. */
@@ -114,10 +114,15 @@ export async function commentReply(storage,env,event,custom){
   const about=prepared(event.text,{custom,records}),needsModel=about?.ids.some(id=>/^c-(?:price|size|fits|color|count)$/.test(id));
   const bare=(known||needsModel)&&!named&&(needsModel||['pricing','sizing'].includes(direct.category)),model=bare||looksLikeQuestion(event.text)&&!named&&!about?.sure?await modelOfPost(storage,env,event.postId):null;
   const talk=about&&model?prepared(event.text,{custom,records,model}):about;
-  const written=talk?.sure&&!talk.ids.some(id=>/^(?:greet|mood|thanks|bye|nice|love|joke|think|wait)$/.test(id))?{kind:'question',reply:talk.text,unsure:talk.unsure}:await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true,hints:talk?[talk.text]:[]})??(talk?.usable&&(known||looksLikeQuestion(event.text))?{kind:'question',reply:talk.text,unsure:talk.unsure}:null);
+  // AI is the last resort: small talk is settled here, and a short remark that asks nothing gets no answer.
+  const chat=talk?.ids.includes('nice')&&!looksLikeQuestion(event.text)?'nice':talk?.sure&&talk.ids.find(id=>/^(?:mood|thanks|bye|nice|love|joke|think|wait|laugh|noneed)$/.test(id));
+  if(chat){if(!event.author||!/^(?:thanks|nice|love)$/.test(chat))return none;}
+  else if(!known&&!talk&&!looksLikeQuestion(event.text)&&fold(event.text).split(' ').length<=3)return none;
+  const written=chat?{kind:'praise',reply:THANKS[Number(event.commentId.at(-1))%THANKS.length||0]}:(talk?.sure||talk?.usable||talk?.guess&&!known)?{kind:'question',reply:talk.text,unsure:talk.unsure}:known?null:await converse(storage,env,'comment:'+(event.author??'unknown'),event.text,{custom,records,model,comment:true,hints:talk?[talk.text]:[]});
   // Only a known author gets a public thank-you: the Page's own comments must never start a loop.
   if(written?.kind==='praise')result=event.author&&!written.unsure&&!/\d/.test(written.reply)?{text:'',publicText:written.reply.slice(0,300)}:none;
   else if(written?.kind==='question')result={text:`Сайн байна уу! ${written.reply.replace(/^Сайн байна уу[!,.?]?\s*/,'')}\n\nЭндээс үргэлжлүүлээд асуугаарай, хариулаад байя.`,publicText:publicReply(event.commentId)};
+  else if(!written&&!known&&looksLikeQuestion(event.text))result=privately(event,interestReply(custom)); // Nobody who asked is left without an answer.
   else if(!written&&known)result=privately(event,bare&&model?resolveCatalog(model.name,custom,model.id):direct);
   if(written?.kind==='question'?written.unsure:!known&&!written&&event.text.includes('?')&&direct.kind!=='greeting')await recordUnanswered(storage,event.text);
  }

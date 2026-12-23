@@ -53,7 +53,7 @@ function shop(){
  const act=body=>kb.fetch(new Request('https://k',{method:'POST',body:JSON.stringify(body)})).then(r=>r.json());
  return {data,calls,say:text=>act({action:'reply',event:{sender:'1',text,mid:'m'+(++n),timestamp:Date.now()}}),comment:text=>act({action:'comment-reply',event:{author:'5',commentId:'c'+(++n),postId:'456_1',text,timestamp:Date.now()}})};
 }
-test('chat and comments answer from the shop’s knowledge; AI gets only the rest, with the nearest answer beside it',async()=>{
+test('chat and comments answer from the shop’s knowledge; AI gets only the rest',async()=>{
  const original=globalThis.fetch;globalThis.fetch=async()=>Response.json({});
  try{
   const {say,comment,calls,data}=shop();
@@ -63,6 +63,7 @@ test('chat and comments answer from the shop’s knowledge; AI gets only the res
   assert([...data.keys()].some(k=>k.startsWith('miss:')));
   const under=await comment('uutsnii ovol dulaahan uu');assert.match(under.text,/^Сайн байна уу! /);assert.match(under.publicText,/чатаар/i);
   assert.equal(calls.length,0);
-  await say('kofe asgachihsan naiz maani uurlachihsan yanaa');assert.equal(calls.length,1);assert.match(calls[0].messages.at(-1).content,/\[Мэдээлэл: .*Кофе/);
+  await say('kofe asgachihsan yanaa');await say('blabla');assert.equal(calls.length,0);
+  await say('manai muur nohoi hoyr zodoldood baina');assert.equal(calls.length,1);
  }finally{globalThis.fetch=original;}
 });

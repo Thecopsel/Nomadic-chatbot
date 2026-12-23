@@ -3,24 +3,33 @@ import {downloadMetaImage} from './media.js';
 import {scheduleCleanup} from './maintenance.js';
 import catalog from '../data/confirmed-catalog.json' with {type:'json'};
 
+const sha256=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
 const JUDGE='clef-2',IMAGE_THRESHOLD=.7;
-const DAILY_LIMIT=60;
+const DAILY_LIMIT=10,SHOP_LIMIT=60; // Calls a day: one customer, whole shop. The account's free quota is shared with the owner's other bots.
+const PHOTO_TTL=30*86400000;
 const REFERENCES_PER_MODEL=2,REFERENCE_BYTES=6*1024*1024;
 const DAY=86400000;
 const DESCRIPTIONS={balerina:'ballet flat (балерина): low-cut felt shoe with an open instep, no laces, no shaft',lace:'laced half-boot (үдээстэй, хагас түрийтэй): felt boot with laces and a shaft that covers the ankle'};
 
-/** Counts AI calls per customer, so one sender cannot use up the daily allowance. */
+// After the free quota ends every call fails until 00:00 UTC (08:00 in Ulaanbaatar), so none is made until then.
+let restUntil=0;
+export const nextReset=(now=Date.now())=>(Math.floor(now/DAY)+1)*DAY;
+export const resting=()=>restUntil>Date.now();
+export const wake=()=>{restUntil=0;};
+/** Counts AI calls per customer and for the whole shop, so neither can use up the daily allowance. */
 export async function allowed(storage,who){
- const key='ai-use:'+who,now=Date.now(),row=await storage.get(key),used=row?.expires>now?row:{count:0,expires:now+DAY};
- if(used.count>=DAILY_LIMIT)return false;
- await storage.put(key,{...used,count:used.count+1});await scheduleCleanup(storage,used.expires);
+ if(resting())return false;
+ const now=Date.now(),read=async(key,expires)=>{const row=await storage.get(key);return row?.expires>now?row:{count:0,expires};};
+ const mine=await read('ai-use:'+who,now+DAY),shop=await read('ai-use:#shop',nextReset(now));
+ if(mine.count>=DAILY_LIMIT||shop.count>=SHOP_LIMIT)return false;
+ await storage.put('ai-use:'+who,{...mine,count:mine.count+1});await storage.put('ai-use:#shop',{...shop,count:shop.count+1});await scheduleCleanup(storage,Math.min(mine.expires,shop.expires));
  return true;
 }
 /** Any failure, timeout or exhausted free quota gives null, and the bot answers as it did without AI. */
 export async function run(env,model,input,timeout,options){
  let timer;
  try{return await Promise.race([env.AI.run(model,input,options),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('timeout')),timeout);})]);}
- catch(e){console.error('ai.failed',JSON.stringify({model,reason:String(e?.message??e).slice(0,120)}));return null;}
+ catch(e){if(/\b4006\b/.test(e?.message??''))restUntil=nextReset();console.error('ai.failed',JSON.stringify({model,reason:String(e?.message??e).slice(0,120)}));return null;}
  finally{clearTimeout(timer);}
 }
 async function judge(env,input,timeout){
@@ -59,13 +68,18 @@ export function imageRequest(image,examples){
 }
 /** Returns {model} when sure, {notShoe:true} for other pictures, or null when it cannot tell. */
 export async function recognizeModel(storage,env,who,url,records){
- if(!env.AI||!url||!await allowed(storage,who))return null;
+ if(!env.AI||!url)return null;
  let image;try{image=await downloadMetaImage(url);}catch{console.error('ai.image_unavailable');return null;}
  if(image.type==='image/gif')return null;
+ // The same photo is looked at once, whoever sends it.
+ const key='seen-photo:'+await sha256(image.bytes),known=await storage.get(key);
+ if(known?.expires>Date.now())return known.notShoe?{notShoe:true}:{model:catalogById(known.id)};
+ if(!await allowed(storage,who))return null;
  const examples=env.MEDIA?await references(env,records):[];
  const picked=await judge(env,imageRequest(dataUrl(image),examples),20000);
  console.log('ai.image',JSON.stringify({choice:picked?.choice??null,probability:picked?.probability??null,examples:examples.length}));
  if(!picked||picked.probability<IMAGE_THRESHOLD)return null;
- if(picked.choice==='not_shoe')return {notShoe:true};
- const model=catalogById(picked.choice);return model?{model}:null;
+ const notShoe=picked.choice==='not_shoe',model=notShoe?null:catalogById(picked.choice);
+ if(notShoe||model){await storage.put(key,{id:model?.id??null,notShoe,expires:Date.now()+PHOTO_TTL});await scheduleCleanup(storage,Date.now()+PHOTO_TTL);}
+ return notShoe?{notShoe}:model?{model}:null;
 }
